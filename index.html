@@ -2141,7 +2141,7 @@ body{font-size:15.5px !important;line-height:1.5 !important}
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
   if(!origFetch) return;
 
-  var DATA_V = '64374-12190533'; /* 빌드 시 장비 수로 치환 — 예전에 캐시된 core.json 을 쓰지 않도록 주소에 붙인다 */
+  var DATA_V = '64374-12190544'; /* 빌드 시 장비 수로 치환 — 예전에 캐시된 core.json 을 쓰지 않도록 주소에 붙인다 */
   function dataUrl(p){ return p + (p.indexOf('?') >= 0 ? '&' : '?') + 'v=' + DATA_V; }
   var pool = [], recs = [], meta = null;
   var recsReady = null;   /* 목록 조각(data/c/*.json) 모두 읽은 뒤 resolve */

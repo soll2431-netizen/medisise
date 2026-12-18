@@ -106,11 +106,7 @@
     <h1 class="qtitle">내 장비 팔기</h1>
     <p class="qsub">장비를 팔고 싶으시면 아래 내용을 남겨 주세요. <b>접수 후 담당자가 확인하여 메디딜러에 등록을 진행합니다.</b> 접수만으로 바로 매물이 게시되지는 않습니다.</p>
     <form id="sellForm" class="qform" autocomplete="off" method="POST" accept-charset="UTF-8">
-      <input type="hidden" name="_subject" id="fsSubject" value="[메디시세] 내 장비 팔기 접수">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" id="fsNext" value="">
-      <input type="text" name="_honey" id="fsHoney" class="qhoney" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="text" name="company_website" id="fsHoney" class="qhoney" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="qrow">
         <label>이름 <span class="req">*</span><input id="sName" name="이름" type="text" maxlength="40" placeholder="홍길동" required></label>
         <label>연락처 <span class="req">*</span><input id="sPhone" name="연락처" type="tel" maxlength="30" placeholder="010-0000-0000" required></label>
@@ -138,7 +134,7 @@
       <label>메모<textarea id="sMemo" name="메모" rows="4" maxlength="1000" placeholder="장비 상태·구성품·사진 관련 참고 사항"></textarea></label>
       <input type="hidden" name="접수경로" value="메디시세 sell.html 내 장비 팔기 탭">
       <div class="qnote qnote-photo"><b>사진 안내</b> — 이 접수 화면에서는 사진을 바로 첨부할 수 없습니다. 접수 후 담당자 안내에 따라 <a href="tel:0314215737">031-421-5737</a> 전화·문자 또는 카카오톡으로 보내 주시면 됩니다. 직접 올리시려면 <a href="https://medidealer.co.kr/sell" target="_blank" rel="noopener">메디딜러 ‘내 장비 팔기’(medidealer.co.kr/sell)</a>에서 라벨 사진과 함께 등록하실 수 있습니다.</div>
-      <div class="qprivacy">수집 항목: 이름·연락처·지역·장비 정보·메모 / 이용 목적: 매입 상담 및 메디딜러 등록 진행. 접수 내용은 메디딜러 담당자 메일로 전송됩니다.</div>
+      <div class="qprivacy">수집 항목: 이름·연락처·지역·장비 정보·메모 / 이용 목적: 매입 상담 및 메디딜러 등록 진행. 접수 내용은 메디딜러 담당자(운영 (주)리텍헬스케어)의 Google Forms로 전달됩니다.</div>
       <div class="qerr" id="sErr" aria-live="polite"></div>
       <button type="submit" class="qbtn qbtn-primary" id="sBtn">내 장비 팔기 접수하기</button>
     </form>
@@ -159,14 +155,20 @@
     <p class="qnote">메디시세 [내 장비 팔기] 탭에서 접수하시면 담당자가 확인 후 메디딜러에 등록해 드립니다(접수만으로 바로 게시되지 않습니다).</p>
   </section>
 </main>
+<iframe name="gf_sink" id="gfSink" title="접수 전송" style="display:none"></iframe>
 <footer><p>메디시세 — AI 검색과 네이버에서 찾는 의료기기 신품·중고 시세 검색 · 운영 (주)리텍헬스케어 · 메디딜러</p>
 <p><a href=/>홈</a> · <a href=/sitemap.xml>사이트맵</a> · 문의 <a href="tel:0314215737">031-421-5737</a></p></footer>
 <script>
 (function(){
 'use strict';
-/* 접수 경로: FormSubmit(https://formsubmit.co) → soll24@naver.com 메일 (정적 페이지용 무료 폼 백엔드) */
-var FS_AJAX='https://formsubmit.co/ajax/soll24@naver.com';
-var FS_FORM='https://formsubmit.co/soll24@naver.com';
+/* 접수 경로: 대표님 Google 계정(soll2431@gmail.com)의 Google Forms '메디시세 내 장비 팔기 접수'로 제출한다.
+   숨은 iframe POST 라서 CORS 없이 동작하고, 응답은 Google Forms 응답 목록에 쌓여 담당자(대표님)가 확인 후 메디딜러에 등록한다. */
+var GF_ACTION='https://docs.google.com/forms/d/e/1FAIpQLSeuJib1ynUTmRK89PPLFGc9sGK0KKl3dpk_gS4MMEu9EZQ2YQ/formResponse';
+var GF_ENTRY=[
+  ['entry.198596092','이름'],['entry.494043252','연락처'],['entry.637975503','지역'],['entry.1619459755','장비'],
+  ['entry.1148571806','제조사'],['entry.1835513165','제조연도'],['entry.2013220812','작동상태'],
+  ['entry.226687236','희망가'],['entry.1319420733','메모'],['entry.1805760756','접수경로']
+];
 /* 시세 추정 규칙 (코드에 명시): 기준 연도 2026, 연 12% 연식 감가, 신품가→중고 기준 감가 55%, 상태 계수, 최소 하한 100만원, 범위 ±15% */
 var BASE_YEAR=2026, DEP_RATE=0.12, NEW_TO_USED=0.55, FLOOR=1000000, LO_F=0.85, HI_F=1.15;
 var CONDS={
@@ -390,9 +392,7 @@ function sellPayload(){
   var cond=$('sCond').value||'', price=($('sPrice').value||'').trim(), memo=($('sMemo').value||'').trim();
   return {
     '이름':name, '연락처':phone, '지역':region, '장비':model, '제조사':mfr, '제조연도':year,
-    '작동상태':cond, '희망가':price, '메모':memo, '접수경로':'메디시세 sell.html 내 장비 팔기 탭',
-    '_subject':'[메디시세] 내 장비 팔기 접수 — '+model+(name?' / '+name:''),
-    '_template':'table', '_captcha':'false'
+    '작동상태':cond, '희망가':price, '메모':memo, '접수경로':'메디시세 sell.html 내 장비 팔기 탭'
   };
 }
 function sellSummary(){
@@ -413,13 +413,6 @@ function showSellDone(){
     +'<button type="button" class="qbtn qbtn-ghost" id="sellAgain">다시 작성</button>';
   var ag=$('sellAgain'); if(ag) ag.addEventListener('click', function(){ d.hidden=true; if(f) f.hidden=false; });
 }
-function nativeSubmit(){
-  var f=$('sellForm');
-  var p=sellPayload();
-  $('fsSubject').value=p['_subject'];
-  try{ $('fsNext').value=location.origin+'/sell.html?tab=sell&sent=1'; }catch(e){ $('fsNext').value='https://medisise.com/sell.html?tab=sell&sent=1'; }
-  f.action=FS_FORM; f.method='POST'; f.submit();
-}
 function submitSell(){
   var p=sellPayload();
   var err=$('sErr'); err.textContent='';
@@ -430,16 +423,23 @@ function submitSell(){
   if($('fsHoney') && $('fsHoney').value){ return; }
   var btn=$('sBtn'); btn.disabled=true; btn.textContent='접수 중…';
   function reset(){ btn.disabled=false; btn.textContent='내 장비 팔기 접수하기'; }
-  var ctl=(window.AbortController?new AbortController():null);
-  var tm=setTimeout(function(){ if(ctl) try{ctl.abort();}catch(e){} }, 12000);
-  fetch(FS_AJAX, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(p), signal: ctl?ctl.signal:undefined})
-    .then(function(r){ return r.text().then(function(t){ var j=null; try{ j=JSON.parse(t); }catch(e){} return {ok:r.ok, j:j}; }); })
-    .then(function(res){ clearTimeout(tm); reset();
-      if(res.ok && res.j && (res.j.success===true || res.j.success==='true')){ showSellDone(); return; }
-      var msg=(res.j&&res.j.message)?res.j.message:('HTTP '+ (res.j?'':'오류'));
-      err.textContent='접수 전송에 실패했습니다: '+msg+' — 전화 031-421-5737 로 문의해 주세요.';
-    })
-    .catch(function(){ clearTimeout(tm); reset(); nativeSubmit(); });
+  try{
+    var ifr=$('gfSink');
+    if(!ifr){ ifr=document.createElement('iframe'); ifr.name='gf_sink'; ifr.id='gfSink'; ifr.title='접수 전송'; ifr.style.display='none'; document.body.appendChild(ifr); }
+    var f=document.createElement('form');
+    f.method='POST'; f.action=GF_ACTION; f.target='gf_sink'; f.style.display='none';
+    for(var i=0;i<GF_ENTRY.length;i++){
+      var key=GF_ENTRY[i][1], val=p[key];
+      if(val==null || String(val).trim()==='') continue;
+      var inp=document.createElement('input'); inp.type='hidden'; inp.name=GF_ENTRY[i][0]; inp.value=String(val).trim(); f.appendChild(inp);
+    }
+    document.body.appendChild(f);
+    var finished=false;
+    var timer=setTimeout(function(){ if(finished) return; finished=true; reset(); err.textContent='접수 응답을 받지 못했습니다. 잠시 후 다시 시도하시거나 전화 '+'031-421-5737'+' 로 문의해 주세요.'; }, 15000);
+    ifr.onload=function(){ if(finished) return; finished=true; clearTimeout(timer); reset(); setTimeout(showSellDone, 200); };
+    f.submit();
+    setTimeout(function(){ try{ f.parentNode && f.parentNode.removeChild(f); }catch(e){} }, 1000);
+  }catch(e){ reset(); err.textContent='접수 전송에 실패했습니다. 전화 '+'031-421-5737'+' 로 문의해 주세요.'; }
 }
 
 /* ---------- 초기화 ---------- */
