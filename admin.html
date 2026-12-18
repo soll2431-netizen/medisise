@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex,nofollow">
+<title>메디시세 관리자</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+:root{
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --surface2:#f8fafd;
+  --ink:#0f172a;
+  --ink2:#334155;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --line2:#eef2f7;
+  --accent:#2563eb;
+  --accent-soft:#dbeafe;
+  --md:#059669;
+  --md-soft:#d1fae5;
+  --used:#b45309;
+  --used-soft:#fef3c7;
+  --new:#1d4ed8;
+  --new-soft:#eff6ff;
+  --brand2:#6366f1;
+  --shadow:0 2px 12px rgba(0,0,0,.05);
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#090d16; --surface:#111827; --surface2:#172033; --ink:#f1f5f9; --ink2:#cbd5e1;
+    --muted:#94a3b8; --line:#1f2937; --line2:#1a2436; --accent:#60a5fa; --accent-soft:#1e3a5f;
+    --md:#34d399; --md-soft:#064e3b; --used:#fbbf24; --used-soft:#451a03;
+    --new:#93c5fd; --new-soft:#172554; --brand2:#818cf8;
+    --shadow:0 2px 4px rgba(0,0,0,.35), 0 12px 28px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+.awrap{max-width:1480px;margin:0 auto;padding:0 20px}
+
+/* ---------- 헤더 ---------- */
+.ahead{
+  background:
+    radial-gradient(260px 140px at 92% -10%, rgba(255,255,255,.26), transparent 65%),
+    linear-gradient(135deg,#60a5fa 0%,#818cf8 55%,#a78bfa 100%);
+  color:#fff;padding:20px 0;box-shadow:0 8px 24px rgba(43,92,255,.16);
+}
+.ahead-in{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ahead-left{display:flex;align-items:center;gap:14px;min-width:0}
+.alogo{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.4);padding:5px;display:flex;align-items:center;justify-content:center;flex:none}
+.alogo img{width:100%;height:100%;border-radius:9px;display:block}
+.atitle{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.asub{font-size:13.5px;color:rgba(255,255,255,.92);margin-top:2px}
+.aback{flex:none;text-decoration:none;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700}
+.aback:hover{background:rgba(255,255,255,.28)}
+
+/* ---------- 요약 카드 4개 ---------- */
+.asum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 16px}
+.scard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px;box-shadow:var(--shadow);min-width:0}
+.scard .num{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
+.scard .lab{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:6px}
+.scard.c1 .num{color:var(--accent)}
+.scard.c2 .num{color:var(--brand2)}
+.scard.c3 .num{color:var(--ink)}
+.scard.c4 .num{color:var(--used)}
+
+/* ---------- 탭 칩 (가로 스크롤) ---------- */
+.atabs{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.atabs::-webkit-scrollbar{display:none}
+.atab{flex:none;border:1px solid transparent;background:var(--surface);color:var(--ink2);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer;transition:background .12s,color .12s}
+.atab:hover{color:var(--accent)}
+.atab[aria-selected="true"]{background:var(--accent);color:#fff}
+.atab[aria-selected="true"]:hover{color:#fff}
+
+/* ---------- 패널 ---------- */
+.apanel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow);margin-top:8px}
+.ptitle{font-size:19px;font-weight:800;letter-spacing:-.015em;margin:0 0 4px}
+.pdesc{font-size:13.5px;color:var(--muted);margin:0 0 18px}
+.subh{font-size:15px;font-weight:800;color:var(--ink2);margin:22px 0 10px;letter-spacing:-.01em}
+.subh:first-child{margin-top:0}
+
+/* 대시보드 */
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat .lbl{font-size:13px;font-weight:700;color:var(--muted)}
+.stat .val{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:34px;font-weight:800;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat.today .val{color:var(--accent)} .stat.week .val{color:var(--brand2)} .stat.all .val{color:var(--ink)}
+.mini-note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.55}
+.dtable{width:100%;border-collapse:collapse;font-size:14px}
+.dtable th,.dtable td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2)}
+.dtable th{font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.01em}
+.dtable td.num,.dtable th.num{text-align:right;font-variant-numeric:tabular-nums}
+.dtable td.num b{font-weight:700}
+.empty-box{background:var(--surface2);border:1px dashed var(--line);border-radius:14px;padding:26px 18px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+.empty-box b{display:block;color:var(--ink2);font-size:15.5px;margin-bottom:4px}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle;margin-left:6px}
+
+/* 장비관리: 카테고리 요약 */
+.catgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px}
+.catrow{display:grid;grid-template-columns:92px 1fr 78px;align-items:center;gap:10px;font-size:14.5px}
+.catrow .cl{font-weight:700;color:var(--ink2);white-space:nowrap}
+.catrow .cbar{height:8px;border-radius:999px;background:var(--line2);overflow:hidden}
+.catrow .cbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#60a5fa,#818cf8)}
+.catrow .cn{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.notice{margin-top:16px;background:var(--new-soft);border:1px solid var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink2);line-height:1.55}
+
+/* 회원·문의 / 파트너 트래픽 / 검색 키워드: 빈 목록 틀 */
+.tblwrap{overflow-x:auto}
+.ltable{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.ltable th,.ltable td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line2)}
+.ltable th{font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.01em}
+.ltable td.muted{color:var(--muted)}
+.ltable .num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* 브랜드명 검색 */
+.bsearch{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:0 16px;font-size:16px;font-weight:600;outline:0}
+.bsearch:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.bsearch::placeholder{color:var(--muted);font-weight:400}
+.bmeta{font-size:13px;color:var(--muted);margin:10px 2px 12px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.bcard{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;text-align:left;font-size:14.5px;font-weight:700;color:var(--ink);min-width:0}
+.bcard:hover{border-color:var(--accent);background:var(--accent-soft)}
+.bcard .bn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bcard .bc{flex:none;font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:16px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.bbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;cursor:pointer}
+.bbtn:hover{border-color:var(--accent);color:var(--accent)}
+.bsel{font-size:18px;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+.bsel small{font-size:13px;font-weight:600;color:var(--muted);margin-left:6px}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px;margin-top:4px}
+.dcard{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;box-shadow:var(--shadow);min-width:0}
+.dcard:hover{border-color:var(--accent);box-shadow:0 8px 22px rgba(15,23,42,.10)}
+.dc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);font-weight:600}
+.dc-badge{flex:none;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--md-soft);color:var(--md)}
+.dc-model{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin-top:6px;word-break:break-word}
+.dc-mfr{font-size:13.5px;color:var(--muted);margin:1px 0 11px}
+.dc-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dc-cell{padding:10px 8px 9px;min-width:0;border-top:3px solid var(--line)}
+.dc-cell.new{border-top-color:var(--new)} .dc-cell.md{border-top-color:var(--md)} .dc-cell.used{border-top-color:var(--used)}
+.dc-cell span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.dc-cell.new span{color:var(--new)} .dc-cell.md span{color:var(--md)} .dc-cell.used span{color:var(--used)}
+.dc-cell b{display:block;font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:16.5px;font-weight:800;line-height:1.2;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.dc-cell.new b{color:var(--new)} .dc-cell.md b{color:var(--md)} .dc-cell.used b{color:var(--used)}
+.dc-cell b.none{font-family:'Pretendard',sans-serif;font-size:13px;color:var(--muted);font-weight:700}
+.morebtn{display:block;width:100%;margin-top:14px;height:48px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);font-size:15px;font-weight:700;cursor:pointer}
+.morebtn:hover{border-color:var(--accent);color:var(--accent)}
+
+.afoot{font-size:12.5px;color:var(--muted);padding:22px 2px 30px;line-height:1.6}
+.afoot a{color:var(--accent);text-decoration:none;font-weight:600}
+
+/* ---------- 모바일 ---------- */
+@media (max-width:800px){
+  body{font-size:16px}
+  .awrap{padding:0 12px}
+  .ahead{padding:14px 0}
+  .atitle{font-size:20px}
+  .asub{font-size:12.5px}
+  .alogo{width:44px;height:44px;border-radius:12px}
+  .aback{font-size:13px;padding:8px 13px}
+  .asum{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 10px}
+  .scard{padding:14px 16px}
+  .scard .num{font-size:30px}
+  .scard .lab{font-size:12.5px;margin-top:4px}
+  .atab{font-size:13.5px;padding:8px 13px}
+  .apanel{padding:16px 15px;border-radius:14px}
+  .ptitle{font-size:17px}
+  .stats3{grid-template-columns:1fr;gap:10px}
+  .stat{padding:13px 15px}
+  .stat .val{font-size:28px}
+  .catgrid{grid-template-columns:1fr;gap:8px}
+  .catrow{grid-template-columns:76px 1fr 64px;font-size:13.5px}
+  .bgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .bcard{font-size:13.5px;padding:9px 11px}
+  .dlist{grid-template-columns:1fr;gap:12px}
+  .dc-model{font-size:17.5px}
+  .dc-cell b{font-size:14px}
+  .dc-cell span{font-size:11px}
+  .ltable{min-width:520px}
+}
+</style>
+</head>
+<body>
+
+<header class="ahead">
+  <div class="awrap ahead-in">
+    <div class="ahead-left">
+      <div class="alogo"><img src="logo.png" alt="메디시세"></div>
+      <div>
+        <div class="atitle">메디시세 관리자</div>
+        <div class="asub">의료기기 시세검색기 · 운영 현황</div>
+      </div>
+    </div>
+    <a class="aback" href="/">메디시세 사이트 →</a>
+  </div>
+</header>
+
+<main class="awrap">
+
+  <!-- 요약 카드 4개: 오늘 방문자 / 오늘 페이지뷰 / 전체 장비 / 오늘 검색 -->
+  <section class="asum" aria-label="오늘 요약">
+    <div class="scard c1"><div class="num" id="sum-today">—</div><div class="lab">오늘 방문자</div></div>
+    <div class="scard c2"><div class="num" id="sum-pv">—</div><div class="lab">오늘 페이지뷰</div></div>
+    <div class="scard c3"><div class="num" id="sum-total">14,196</div><div class="lab">전체 장비</div></div>
+    <div class="scard c4"><div class="num" id="sum-search">—</div><div class="lab">오늘 검색</div></div>
+  </section>
+
+  <!-- 탭 칩: 가로 스크롤 -->
+  <nav class="atabs" id="tabs" role="tablist" aria-label="관리자 탭"></nav>
+
+  <!-- 대시보드(트래픽) -->
+  <section class="apanel" id="panel-dashboard" role="tabpanel">
+    <h2 class="ptitle">방문자 대시보드</h2>
+    <p class="pdesc">무료 카운터(abacus.jasoncameron.dev)에서 읽어 옵니다. 관리자 페이지 방문은 카운트하지 않습니다(읽기만 함).</p>
+    <div class="stats3">
+      <div class="stat today"><div class="lbl">오늘 방문자</div><div class="val" id="d-today">—</div></div>
+      <div class="stat week"><div class="lbl">최근 7일 방문자</div><div class="val" id="d-week">—</div></div>
+      <div class="stat all"><div class="lbl">전체 방문자</div><div class="val" id="d-all">—</div></div>
+    </div>
+    <div class="mini-note">※ 카운터는 페이지가 열릴 때마다 1씩 오릅니다. 무료 카운터가 순방문자와 페이지뷰를 구분하지 않아 '오늘 방문자'와 '오늘 페이지뷰'는 같은 값(오늘 페이지 로드 수)입니다. 값이 없으면 — 로 표시됩니다.</div>
+
+    <div class="subh">최근 7일 방문자</div>
+    <div class="tblwrap">
+      <table class="dtable" id="dtable">
+        <thead><tr><th>날짜</th><th class="num">방문자(페이지뷰)</th></tr></thead>
+        <tbody><tr><td colspan="2" class="muted">불러오는 중…</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="subh">인기 장비 클릭 순위</div>
+    <div class="empty-box"><b>집계 준비 중</b>장비 클릭(상세 보기) 순위 데이터는 아직 수집하지 않습니다. 수집을 시작하면 이곳에 상위 장비가 표시됩니다.</div>
+  </section>
+
+  <!-- 장비관리 -->
+  <section class="apanel" id="panel-devices" role="tabpanel" hidden>
+    <h2 class="ptitle">장비관리</h2>
+    <p class="pdesc" id="dev-total-desc">전체 14,196건 · 카테고리별 건수 요약입니다.</p>
+    <div class="catgrid" id="catgrid"></div>
+    <div class="notice">가격 수정은 요청 시 반영합니다. · 이 화면은 보기 전용이며 편집·저장 기능은 없습니다.</div>
+  </section>
+
+  <!-- 회원·문의 -->
+  <section class="apanel" id="panel-members" role="tabpanel" hidden>
+    <h2 class="ptitle">회원·문의 <span class="pill">준비 중</span></h2>
+    <p class="pdesc">가입 회원과 상담 문의 목록이 표시될 자리입니다. 아직 연동된 데이터가 없습니다.</p>
+    <div class="tblwrap">
+      <table class="ltable">
+        <thead><tr><th>이름</th><th>유형</th><th>유입경로</th><th>날짜</th><th>연락처</th><th>관심 장비 태그</th></tr></thead>
+        <tbody><tr><td colspan="6" class="muted">아직 등록된 회원·문의가 없습니다. 문의가 들어오면 이 목록에 표시됩니다.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 파트너 트래픽 -->
+  <section class="apanel" id="panel-partner" role="tabpanel" hidden>
+    <h2 class="ptitle">파트너 트래픽 <span class="pill">집계 준비 중</span></h2>
+    <p class="pdesc">협력업체·파트너별 유입과 클릭 집계입니다. 카운터 키만 준비되어 있고 아직 값은 없습니다.</p>
+    <div class="tblwrap">
+      <table class="ltable">
+        <thead><tr><th>파트너</th><th class="num">유입</th><th class="num">클릭</th><th>카운터 키</th></tr></thead>
+        <tbody>
+          <tr><td><b>메디딜러</b></td><td class="num muted">집계 준비 중</td><td class="num muted">집계 준비 중</td><td class="muted">medisise/partner-medidealer</td></tr>
+          <tr><td><b>리텍헬스케어</b></td><td class="num muted">집계 준비 중</td><td class="num muted">집계 준비 중</td><td class="muted">medisise/partner-ritech</td></tr>
+          <tr><td><b>제휴 파트너</b></td><td class="num muted">집계 준비 중</td><td class="num muted">집계 준비 중</td><td class="muted">medisise/partner-&lt;이름&gt;</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mini-note">※ 파트너 배너·링크에 카운터 키를 붙이면 유입/클릭이 이 표에 채워집니다.</div>
+  </section>
+
+  <!-- 검색 키워드 관리 -->
+  <section class="apanel" id="panel-keywords" role="tabpanel" hidden>
+    <h2 class="ptitle">검색 키워드 관리 <span class="pill">집계 준비 중</span></h2>
+    <p class="pdesc">인기 검색어와 검색어 목록이 표시될 자리입니다. 검색어 집계는 아직 수집하지 않습니다.</p>
+    <div class="tblwrap">
+      <table class="ltable">
+        <thead><tr><th class="num">순위</th><th>검색어</th><th class="num">검색 횟수</th></tr></thead>
+        <tbody><tr><td colspan="3" class="muted">아직 수집된 검색어가 없습니다. 집계를 시작하면 인기 검색어 순위가 이곳에 표시됩니다.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 브랜드명 검색 -->
+  <section class="apanel" id="panel-brands" role="tabpanel" hidden>
+    <h2 class="ptitle">브랜드명 검색</h2>
+    <p class="pdesc">제조사·브랜드 이름으로 보유 장비를 찾습니다. 브랜드를 누르면 그 브랜드 장비만 걸러 보여 줍니다.</p>
+    <input id="brandSearch" class="bsearch" type="search" placeholder="브랜드명 검색 (예: GE, Philips, 삼성메디슨)" aria-label="브랜드명 검색" autocomplete="off">
+    <div class="bmeta" id="brandMeta"></div>
+    <div id="brandListView">
+      <div class="bgrid" id="brandGrid"></div>
+      <button type="button" class="morebtn" id="brandMore" hidden>브랜드 더 보기</button>
+    </div>
+    <div id="brandDetailView" hidden>
+      <div class="bbar">
+        <button type="button" class="bbtn" id="brandBack">← 전체 브랜드</button>
+        <span class="bsel" id="brandSel"></span>
+      </div>
+      <div class="dlist" id="deviceList"></div>
+      <button type="button" class="morebtn" id="deviceMore" hidden>장비 더 보기</button>
+    </div>
+  </section>
+
+  <div class="afoot">
+    메디시세 관리자 · <a href="/">사이트 첫 화면</a> · <a href="https://medidealer.co.kr/" target="_blank" rel="noopener">메디딜러</a><br>
+    방문자 수: abacus.jasoncameron.dev 공개 카운터 · 장비 데이터: 사이트 데이터 파일(data/core.json) 기준
+  </div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var BASE = 'https://abacus.jasoncameron.dev/get/medisise/';
+  var $ = function(id){ return document.getElementById(id); };
+  function fmtNum(n){ return (n == null) ? '—' : Number(n).toLocaleString('ko-KR'); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function won(v){ if(v == null || isNaN(v)) return null; return Math.round(Number(v)).toLocaleString('ko-KR') + '원'; }
+  function ymd(d){ return String(d.getFullYear()) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); }
+  function dayOffset(n){ var d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate() - n); return d; }
+  function dayKey(n){ return 'site-' + ymd(dayOffset(n)); }
+
+  /* ---------- 탭 ---------- */
+  var TABS = [
+    { id: 'dashboard', label: '대시보드', panel: 'panel-dashboard' },
+    { id: 'devices',   label: '장비관리', panel: 'panel-devices' },
+    { id: 'members',   label: '회원·문의', panel: 'panel-members' },
+    { id: 'partner-traffic', label: '파트너 트래픽', panel: 'panel-partner' },
+    { id: 'keywords',  label: '검색 키워드 관리', panel: 'panel-keywords' },
+    { id: 'brands',    label: '브랜드명 검색', panel: 'panel-brands' }
+  ];
+  var ALIAS = { traffic: 'dashboard', 'partner': 'partner-traffic', 'brand': 'brands', 'brand-search': 'brands', 'search': 'keywords' };
+
+  function renderTabs(){
+    $('tabs').innerHTML = TABS.map(function(t){
+      return '<button type="button" class="atab" role="tab" id="tab-' + t.id + '" data-tab="' + t.id + '" aria-selected="false">' + esc(t.label) + '</button>';
+    }).join('');
+    $('tabs').addEventListener('click', function(ev){
+      var b = ev.target.closest('.atab'); if(!b) return;
+      location.hash = '#' + b.getAttribute('data-tab');
+    });
+  }
+  function currentTabId(){
+    var h = (location.hash || '').replace(/^#/, '');
+    if(ALIAS[h]) h = ALIAS[h];
+    for(var i=0;i<TABS.length;i++) if(TABS[i].id === h) return h;
+    return 'dashboard';
+  }
+  function showTab(){
+    var id = currentTabId();
+    TABS.forEach(function(t){
+      var tab = $('tab-' + t.id), panel = $(t.panel);
+      var on = (t.id === id);
+      if(tab) tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      if(panel) panel.hidden = !on;
+    });
+    var act = $('tab-' + id);
+    if(act && act.scrollIntoView) { try{ act.scrollIntoView({block:'nearest', inline:'nearest'}); }catch(e){} }
+  }
+
+  /* ---------- 방문자 카운터: admin 은 get 만 호출(hit 안 함) ---------- */
+  function getCount(key){
+    return fetch(BASE + key, { cache: 'no-store' })
+      .then(function(r){ if(!r.ok) return null; return r.json().then(function(j){ return (j && typeof j.value === 'number') ? j.value : null; }); })
+      .catch(function(){ return null; });
+  }
+  function loadTraffic(){
+    var jobs = [ getCount('site') ];
+    for(var i=0;i<7;i++) jobs.push(getCount(dayKey(i)));
+    Promise.all(jobs).then(function(res){
+      var total = res[0];
+      var days = res.slice(1); /* 0 = 오늘 … 6 = 6일 전 */
+      var anyDay = days.some(function(v){ return v != null; });
+      var week = anyDay ? days.reduce(function(a,b){ return a + (b || 0); }, 0) : null;
+      var today = days[0];
+      $('sum-today').textContent = fmtNum(today);
+      $('sum-pv').textContent = fmtNum(today);
+      $('sum-search').textContent = '—';
+      $('d-today').textContent = fmtNum(today);
+      $('d-week').textContent = fmtNum(week);
+      $('d-all').textContent = fmtNum(total);
+      var rows = '';
+      for(var k=0;k<7;k++){
+        var d = dayOffset(k);
+        var lab = (d.getMonth() + 1) + '월 ' + d.getDate() + '일' + (k === 0 ? ' (오늘)' : '');
+        rows += '<tr><td>' + lab + '</td><td class="num"><b>' + (days[k] == null ? 0 : days[k].toLocaleString('ko-KR')) + '</b></td></tr>';
+      }
+      var tb = $('dtable').querySelector('tbody');
+      if(tb) tb.innerHTML = rows;
+    });
+  }
+
+  /* ---------- core.json: 전체 장비·카테고리·브랜드 ---------- */
+  var core = null;
+  function loadCore(){
+    fetch('data/core.json', { cache: 'force-cache' }).then(function(r){ if(!r.ok) throw new Error('core ' + r.status); return r.json(); })
+      .then(function(d){
+        core = d;
+        var meta = d.meta || {};
+        if(meta.total != null){
+          $('sum-total').textContent = fmtNum(meta.total);
+          $('dev-total-desc').textContent = '전체 ' + fmtNum(meta.total) + '건 · 카테고리별 건수 요약입니다.';
+        }
+        renderCats(meta);
+        buildBrands();
+      }).catch(function(){
+        $('catgrid').innerHTML = '<div class="empty-box">장비 데이터를 불러오지 못했습니다.</div>';
+        $('brandMeta').textContent = '브랜드 데이터를 불러오지 못했습니다.';
+      });
+  }
+  function renderCats(meta){
+    var cats = (meta && meta.categories) || [];
+    var max = 0;
+    cats.forEach(function(c){ if(c.n > max) max = c.n; });
+    $('catgrid').innerHTML = cats.map(function(c){
+      var w = max ? Math.round(c.n / max * 100) : 0;
+      return '<div class="catrow"><span class="cl">' + esc(c.label || c.key) + '</span>' +
+             '<span class="cbar"><i style="width:' + w + '%;"></i></span>' +
+             '<span class="cn">' + fmtNum(c.n) + '</span></div>';
+    }).join('');
+  }
+
+  /* ---------- 브랜드명 검색 ---------- */
+  var brands = [];         /* [{name, n}] 건수 많은 순 */
+  var brandIndexOf = {};   /* name -> [rec idx...] */
+  var brandSel = null;
+  var brandQuery = '';
+  var brandLimit = 48;
+  var deviceLimit = 24;
+
+  function mfrName(rec){ var i = rec[2]; if(typeof i !== 'number' || i < 0) return ''; return core.pool[i] || ''; }
+  function isJunkBrand(n){ return !n || n === '(미상)' || n === '미상' || n === '제조사 미표기'; }
+
+  function buildBrands(){
+    var pool = core.pool || [], recs = core.recs || [];
+    var map = {};
+    for(var i=0;i<recs.length;i++){
+      var nm = mfrName(recs[i]);
+      if(isJunkBrand(nm)) continue;
+      if(!map[nm]) map[nm] = { name: nm, n: 0, idx: [] };
+      map[nm].n++; map[nm].idx.push(i);
+    }
+    brands = Object.keys(map).map(function(k){ return map[k]; }).sort(function(a,b){ return b.n - a.n || a.name.localeCompare(b.name, 'ko'); });
+    var totalNamed = brands.reduce(function(a,b){ return a + b.n; }, 0);
+    $('brandMeta').textContent = '브랜드 ' + brands.length.toLocaleString('ko-KR') + '개 · 브랜드 표기 장비 ' + totalNamed.toLocaleString('ko-KR') + '대 (건수 많은 순)';
+    renderBrandList();
+  }
+
+  function renderBrandList(){
+    brandLimit = 48;
+    brandSel = null;
+    $('brandDetailView').hidden = true;
+    $('brandListView').hidden = false;
+    filterBrands();
+  }
+  function filterBrands(){
+    var q = brandQuery.trim().toLowerCase();
+    var list = brands.filter(function(b){ return !q || b.name.toLowerCase().indexOf(q) >= 0; });
+    var shown = list.slice(0, brandLimit);
+    if(!shown.length){
+      $('brandGrid').innerHTML = '<div class="empty-box" style="grid-column:1/-1"><b>검색 결과가 없습니다.</b>다른 브랜드명으로 검색해 보세요.</div>';
+      $('brandMore').hidden = true;
+      return;
+    }
+    $('brandGrid').innerHTML = shown.map(function(b){
+      return '<button type="button" class="bcard" data-brand="' + esc(b.name) + '"><span class="bn">' + esc(b.name) + '</span><span class="bc">' + b.n.toLocaleString('ko-KR') + '</span></button>';
+    }).join('');
+    var more = $('brandMore');
+    more.hidden = list.length <= brandLimit;
+    more.textContent = '브랜드 더 보기 (' + shown.length.toLocaleString('ko-KR') + ' / ' + list.length.toLocaleString('ko-KR') + ')';
+  }
+
+  function renderDevices(){
+    if(!brandSel) return;
+    var b = null;
+    for(var i=0;i<brands.length;i++) if(brands[i].name === brandSel){ b = brands[i]; break; }
+    if(!b) return;
+    var recs = core.recs || [], pool = core.pool || [];
+    var idxs = b.idx.slice().sort(function(x,y){ return (recs[y][5] || -1) - (recs[x][5] || -1); });
+    var shown = idxs.slice(0, deviceLimit);
+    $('brandSel').innerHTML = esc(b.name) + '<small>장비 ' + b.n.toLocaleString('ko-KR') + '대</small>';
+    $('deviceList').innerHTML = shown.map(function(ix){
+      var r = recs[ix];
+      var id = r[0], model = r[1] || '(모델명 없음)';
+      var cat = (typeof r[3] === 'number' && r[3] >= 0) ? (pool[r[3]] || '') : '';
+      var sub = (typeof r[4] === 'number' && r[4] >= 0) ? (pool[r[4]] || '') : '';
+      var md = r[8], used = r[9], nw = r[10];
+      var mdBadge = (md && md[0] > 0) ? '<span class="dc-badge">판매중' + (md[0] > 1 ? ' ' + md[0] : '') + '</span>' : '';
+      var nwT = null, mdT = null, usT = null;
+      if(nw){ var nv = nw[0] != null ? nw[0] : (nw[1] != null ? nw[1] : nw[2]); nwT = (nv == null) ? null : (won(nv) + (nw[0] == null ? '~' : '')); }
+      if(md){ if(md[0] > 0 && md[1] != null) mdT = won(md[1]); else if(md[3] != null) mdT = won(md[3]); }
+      if(used){ var uv = used[0] != null ? used[0] : (used[1] != null ? used[1] : used[2]); usT = (uv == null) ? null : (won(uv) + (used[0] == null ? '~' : '')); }
+      return '<a class="dcard" href="/#d' + id + '" title="메디시세 상세 열기">' +
+        '<div class="dc-top"><span>' + esc([cat, sub].filter(Boolean).join(' · ')) + '</span>' + mdBadge + '</div>' +
+        '<div class="dc-model">' + esc(model) + '</div>' +
+        '<div class="dc-mfr">' + esc(b.name) + '</div>' +
+        '<div class="dc-trio">' +
+          '<div class="dc-cell new"><span>신품가</span>' + (nwT ? '<b>' + esc(nwT) + '</b>' : '<b class="none">미확인</b>') + '</div>' +
+          '<div class="dc-cell md"><span>메디딜러 판매가</span>' + (mdT ? '<b>' + esc(mdT) + '</b>' : '<b class="none">미확인</b>') + '</div>' +
+          '<div class="dc-cell used"><span>중고 시세</span>' + (usT ? '<b>' + esc(usT) + '</b>' : '<b class="none">미확인</b>') + '</div>' +
+        '</div></a>';
+    }).join('');
+    var more = $('deviceMore');
+    more.hidden = idxs.length <= deviceLimit;
+    more.textContent = '장비 더 보기 (' + shown.length.toLocaleString('ko-KR') + ' / ' + b.n.toLocaleString('ko-KR') + ')';
+  }
+
+  function bindBrands(){
+    $('brandSearch').addEventListener('input', function(){
+      brandQuery = this.value || '';
+      if(brandSel){ brandSel = null; $('brandDetailView').hidden = true; $('brandListView').hidden = false; }
+      brandLimit = 48;
+      filterBrands();
+    });
+    $('brandGrid').addEventListener('click', function(ev){
+      var b = ev.target.closest('.bcard'); if(!b) return;
+      brandSel = b.getAttribute('data-brand');
+      deviceLimit = 24;
+      $('brandListView').hidden = true;
+      $('brandDetailView').hidden = false;
+      renderDevices();
+    });
+    $('brandMore').addEventListener('click', function(){ brandLimit += 96; filterBrands(); });
+    $('brandBack').addEventListener('click', function(){
+      brandSel = null;
+      $('brandDetailView').hidden = true;
+      $('brandListView').hidden = false;
+      filterBrands();
+    });
+    $('deviceMore').addEventListener('click', function(){ deviceLimit += 24; renderDevices(); });
+  }
+
+  /* ---------- boot ---------- */
+  renderTabs();
+  showTab();
+  window.addEventListener('hashchange', showTab);
+  bindBrands();
+  loadTraffic();
+  loadCore();
+})();
+</script>
+</body>
+</html>
