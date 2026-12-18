@@ -1276,30 +1276,35 @@ a.pill-link:active{transform:scale(.97)}
   .pcard .pdesc{font-size:12.5px !important}
 }
 
-/* ---------- 21. 헤더 제목 글씨체 — Gmarket Sans(Bold/Medium), 부드러운 결 ----------
+/* ---------- 21. 헤더 제목 글씨체 — 티머니 둥근바람(TmoneyRoundWind), 볼륨감 있는 둥근 제목 ----------
    [제목 폰트 교체] 아래 두 @font-face 의 src URL·굵기만 바꾸면 헤더 제목('메디시세' + '| 의료기기 시세검색기')과
    한 줄 카피에만 새 폰트가 적용된다(본문·카드·칩은 그대로). 제목 전용 이름 'MedisiseTitle' 을 쓴다.
-   원본: https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff , GmarketSansMedium.woff
-   (Pretendard ExtraBold 800 → Gmarket Sans Bold 700 / Medium 500, 자간 -0.03em → -0.01em 로 부드럽게) */
+   원본: https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/TmoneyRoundWindExtraBold.woff , TmoneyRoundWindRegular.woff
+   (2026-12-18 대표님 선택: 2안 티머니 둥근바람 + 볼륨감) */
 @font-face{
   font-family:'MedisiseTitle';font-weight:700;font-style:normal;font-display:swap;
-  src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff) format('woff');
+  src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/TmoneyRoundWindExtraBold.woff) format('woff');
 }
 @font-face{
   font-family:'MedisiseTitle';font-weight:500;font-style:normal;font-display:swap;
-  src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff) format('woff');
+  src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/TmoneyRoundWindRegular.woff) format('woff');
 }
 .hero-strip .htitle,
 .hero-strip .htitle .hbrand,
 .hero-strip .htitle .htitle-sub{
-  font-family:'MedisiseTitle','Gmarket Sans','Pretendard','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;
+  font-family:'MedisiseTitle','TmoneyRoundWind','Pretendard','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;
   letter-spacing:-.01em !important;
 }
 .hero-strip .htitle{font-weight:700 !important}
-.hero-strip .htitle .hbrand{font-weight:700 !important}
-.hero-strip .htitle .htitle-sub{font-weight:500 !important;letter-spacing:0 !important}
+.hero-strip .htitle .hbrand{
+  font-weight:700 !important;
+  -webkit-text-stroke:1.1px rgba(255,255,255,.95);
+  paint-order:stroke fill;
+  text-shadow:0 2px 0 rgba(60,70,170,.45), 0 5px 12px rgba(35,45,130,.35);
+}
+.hero-strip .htitle .htitle-sub{font-weight:500 !important;letter-spacing:0 !important;text-shadow:0 1px 4px rgba(35,45,130,.25)}
 .hero-strip .hsub{
-  font-family:'MedisiseTitle','Gmarket Sans','Pretendard','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;
+  font-family:'MedisiseTitle','TmoneyRoundWind','Pretendard','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;
   font-weight:500 !important;
   letter-spacing:-.005em !important;
 }
@@ -2129,10 +2134,14 @@ a.pill-link:active{transform:scale(.97)}
     return origFetch(url, opts);
   };
 
-  /* 허가번호 배지 → 식약처 의료기기안심책방 '품목·업체검색' 딥링크 (2026-12-18 실제 브라우저로 검증) */
+  /* 허가번호 배지 → 식약처 의료기기안심책방 '품목·업체검색' 딥링크 (2026-12-18 실제 브라우저로 검증)
+     심평원 표의 '제허05-726호'가 식약처에는 '제인05-726호'로 등록된 경우가 있어(제허/제인, 수허/수인,
+     띄어쓰기 차이) 연도-일련번호 숫자 부분(05-726)만 추출해 조회한다. */
   window.licSearchUrl = function(lic){
     var v = String(lic == null ? '' : lic).trim();
-    return 'https://emedi.mfds.go.kr/search/data/MNU20237?itemNoFullname=' + encodeURIComponent(v) +
+    var m = v.match(/(\d{2}-\d+)/);
+    var q = m ? m[1] : v;
+    return 'https://emedi.mfds.go.kr/search/data/MNU20237?itemNoFullname=' + encodeURIComponent(q) +
       '&searchYn=true&searchOn=Y&tabGubun=1&chkList=1';
   };
 
