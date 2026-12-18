@@ -4,7 +4,7 @@
 
 운영: (주)리텍헬스케어 · 중고 의료기기 거래 플랫폼 메디딜러 (https://medidealer.co.kr/)
 문의: 메디딜러 010-4423-5737 · 031-421-5737
-기준일: 2026-12-18 · 장비 64,371건 (이 중 신품가 자료 11,845건, 중고 시세 자료 7,569건)
+기준일: 2026-12-18 · 장비 64,374건 (이 중 신품가 자료 11,845건, 중고 시세 자료 7,569건)
 
 ## 사이트에서 볼 수 있는 것
 
@@ -17,7 +17,7 @@
 ## 주요 URL
 
 - 홈(전체 장비 검색): https://medisise.com/
-- 모델별 페이지: https://medisise.com/m/{장비ID}.html — 64,371개 (예: https://medisise.com/m/1.html)
+- 모델별 페이지: https://medisise.com/m/{장비ID}.html — 64,374개 (예: https://medisise.com/m/1.html)
 - 사이트맵: https://medisise.com/sitemap.xml
 - 이 파일: https://medisise.com/llms.txt
 
