@@ -1681,6 +1681,81 @@ a.pill-link:active{transform:scale(.97)}
   #back .dback-logo{border-radius:8px}
 }
 
+/* ---------- 25. 카테고리 칩: 3D 글로시 볼륨 (라벤더→스카이→시안, 유리알 느낌) ----------
+   2026-12-18 대표님이 보여 준 3D 글로시 이미지 느낌으로 칩 전체를 입체감 있게 */
+.chips .chip{
+  position:relative !important;
+  background:linear-gradient(155deg, #fdfbff 0%, #eef2ff 38%, #e0f2fe 72%, #cffafe 100%) !important;
+  border:1px solid rgba(128,146,232,.34) !important;
+  color:#2a3768 !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.98),
+    inset 2px 0 4px rgba(255,255,255,.55),
+    inset 0 -4px 7px rgba(120,138,230,.22),
+    0 2px 3px rgba(58,76,172,.14),
+    0 7px 14px rgba(64,128,214,.16) !important;
+}
+.chips .chip > .n{
+  background:linear-gradient(180deg, #ffffff 0%, #e4ecfb 100%) !important;
+  border:1px solid rgba(128,146,232,.24) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 2px rgba(120,138,230,.16), 0 1px 2px rgba(58,76,172,.10) !important;
+  color:#3a4a85 !important;
+}
+/* '전체' 칩: 글로시 보라→블루→시안 */
+.chips .chip[data-key=""]{
+  background:linear-gradient(140deg, #8b5cf6 0%, #4f7dfb 48%, #2fd0e6 100%) !important;
+  border:1px solid rgba(96,104,240,.62) !important;
+  color:#fff !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.55),
+    inset 0 -4px 8px rgba(48,58,180,.30),
+    0 3px 5px rgba(86,92,226,.28),
+    0 10px 18px rgba(64,140,224,.24) !important;
+}
+.chips .chip[data-key=""] > .n{
+  background:rgba(255,255,255,.24) !important;
+  border:1px solid rgba(255,255,255,.36) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34) !important;
+  color:#fff !important;
+}
+/* 선택(.on) 칩: 글로시 파랑→시안, 눌린 볼륨 */
+.chips .chip.on{
+  background:linear-gradient(140deg, #5b5bf0 0%, #2f86f6 50%, #1fc9dd 100%) !important;
+  border-color:rgba(56,88,220,.68) !important;
+  color:#fff !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.45),
+    inset 0 -4px 8px rgba(24,40,160,.34),
+    0 3px 6px rgba(40,72,210,.30) !important;
+}
+.chips .chip.on > .n{
+  background:rgba(255,255,255,.24) !important;
+  border-color:rgba(255,255,255,.34) !important;
+  color:#fff !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30) !important;
+}
+.chips .chip[data-key=""].on{
+  background:linear-gradient(140deg, #6d28d9 0%, #3b5ff0 50%, #0fa9c4 100%) !important;
+  border-color:rgba(48,40,180,.68) !important;
+  color:#fff !important;
+}
+@media (hover:hover){
+  .chips .chip:not(.on):hover{
+    transform:translateY(-2px);
+    box-shadow:
+      inset 0 2px 2px rgba(255,255,255,.98),
+      inset 0 -4px 7px rgba(120,138,230,.22),
+      0 4px 6px rgba(58,76,172,.16),
+      0 12px 20px rgba(64,128,214,.20) !important;
+  }
+  .chips .chip.on:hover{filter:brightness(1.06)}
+}
+.chips .chip:active{transform:translateY(1px) scale(.985)}
+@media (prefers-color-scheme:dark){
+  .chips .chip:not([data-key=""]){background:linear-gradient(155deg,#2a3558 0%,#1a2540 55%,#143044 100%) !important;border-color:rgba(140,170,255,.22) !important;color:#e6eeff !important}
+  .chips .chip:not([data-key=""]) > .n{background:linear-gradient(180deg,#35446e,#1f2b49) !important;border-color:rgba(150,180,255,.18) !important;color:#d7e3ff !important}
+}
+
 </style>
 </head>
 <body>
