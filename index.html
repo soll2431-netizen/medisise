@@ -1,0 +1,1983 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="logo.png">
+<title>의료기기시세검색기(신품에서중고까지) - 메디시세</title>
+<style>
+:root{
+  --bg:#f4f7fb;
+  --bg-grad1:rgba(79,70,229,.08);
+  --bg-grad2:rgba(14,165,233,.08);
+  --surface:#ffffff;
+  --surface2:#f8fafd;
+  --topbg:rgba(255,255,255,.86);
+  --ink:#0f172a;
+  --ink2:#334155;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --line2:#eef2f7;
+  --accent:#2563eb;
+  --accent-ink:#ffffff;
+  --accent-soft:#dbeafe;
+  --md:#059669;
+  --md-soft:#d1fae5;
+  --used:#b45309;
+  --used-soft:#fef3c7;
+  --new:#1d4ed8;
+  --new-soft:#eff6ff;
+  --danger:#dc2626;
+  --disc:#c2410c;
+  --disc-soft:#ffedd5;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#090d16;
+    --bg-grad1:rgba(99,102,241,.14);
+    --bg-grad2:rgba(56,189,248,.10);
+    --surface:#111827;
+    --surface2:#172033;
+    --topbg:rgba(17,24,39,.86);
+    --ink:#f1f5f9;
+    --ink2:#cbd5e1;
+    --muted:#94a3b8;
+    --line:#1f2937;
+    --line2:#1a2436;
+    --accent:#60a5fa;
+    --accent-ink:#09111e;
+    --accent-soft:#1e3a5f;
+    --md:#34d399;
+    --md-soft:#064e3b;
+    --used:#fbbf24;
+    --used-soft:#451a03;
+    --new:#93c5fd;
+    --new-soft:#172554;
+    --danger:#f87171;
+    --disc:#fdba74;
+    --disc-soft:#431407;
+    --shadow:0 2px 4px rgba(0,0,0,.35), 0 12px 28px rgba(0,0,0,.45);
+  }
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#06110f;
+    --bg-grad1:rgba(60,224,164,.12);
+    --bg-grad2:rgba(125,185,255,.08);
+    --surface:#0d211d;
+    --surface2:#112a25;
+    --topbg:rgba(6,17,15,.88);
+    --ink:#e7f4ef;
+    --ink2:#b9d2ca;
+    --muted:#7f9a92;
+    --line:#1d3a33;
+    --line2:#16302a;
+    --accent:#3ce0a4;
+    --accent-ink:#04120e;
+    --accent-soft:#123a2f;
+    --md:#49e2aa;
+    --md-soft:#0f3a2d;
+    --used:#ffb454;
+    --used-soft:#3a2a10;
+    --new:#7db9ff;
+    --new-soft:#122944;
+    --danger:#ff8a80;
+    --disc:#ffb38f;
+    --disc-soft:#3c2318;
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 8px 22px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(900px 420px at 12% -8%, var(--bg-grad1), transparent 60%),
+    radial-gradient(800px 420px at 100% 0%, var(--bg-grad2), transparent 55%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  font-size:15px;
+  line-height:1.45;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body.detail-open{overflow:hidden}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+.wrap{width:100%;max-width:860px;margin:0 auto;padding:0 14px}
+
+/* ---------- header ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:var(--topbg);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.topbar-in{display:flex;align-items:center;gap:10px;padding:10px 14px 8px;max-width:860px;margin:0 auto}
+.mark{width:30px;height:30px;flex:none;color:var(--accent)}
+.brandblock{min-width:0;flex:1}
+h1{
+  margin:0;font-size:15px;line-height:1.22;font-weight:700;letter-spacing:-.01em;
+  display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px;
+}
+h1 .agent{color:var(--accent);font-weight:800}
+h1 .dash{color:var(--muted);font-weight:500}
+.subline{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted);margin-top:2px}
+.stamp{font-family:'Barlow Condensed','Pretendard',sans-serif;letter-spacing:.04em;font-size:12px}
+
+/* ---------- search ---------- */
+.searchrow{position:relative;margin-top:14px}
+.searchbox{
+  display:flex;align-items:center;gap:8px;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
+  padding:0 12px;height:50px;box-shadow:var(--shadow);
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.searchbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.searchbox svg{width:20px;height:20px;flex:none;color:var(--muted)}
+#q{
+  flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);
+  font-size:16px;font-weight:500;height:100%;
+  -webkit-appearance:none;appearance:none;
+}
+#q::placeholder{color:var(--muted);opacity:.85;font-weight:400;font-size:14px}
+#q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;display:none}
+#clearq{
+  flex:none;border:0;background:var(--surface2);color:var(--ink2);
+  width:24px;height:24px;border-radius:50%;font-size:12px;line-height:24px;cursor:pointer;padding:0;
+}
+#clearq[hidden]{display:none}
+
+/* ---------- chips ---------- */
+.chips-row{margin:12px 0 0;padding:0 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;width:100%;padding-bottom:2px}
+.chip{
+  flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink2);
+  border-radius:999px;padding:7px 12px 6px;font-size:13px;font-weight:600;cursor:pointer;
+  display:flex;align-items:baseline;gap:5px;white-space:nowrap;
+  transition:background .12s,color .12s,border-color .12s;
+}
+.chip .n{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:12px;color:var(--muted);letter-spacing:.02em;font-weight:600}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip.on .n{color:var(--accent-ink);opacity:.8}
+
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.switch{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch .track{
+  width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;flex:none;
+  transition:background .15s;
+}
+.switch .track::after{
+  content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s;
+}
+.switch input:checked + .track{background:var(--md)}
+.switch input:checked + .track::after{transform:translateX(16px)}
+.switch input:focus-visible + .track{outline:2px solid var(--accent);outline-offset:2px}
+#sort{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink2);
+  height:34px;border-radius:10px;padding:0 8px;font-size:13px;font-weight:600;
+  -webkit-appearance:none;appearance:none;padding-right:24px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 13px) 14px, calc(100% - 8px) 14px;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+}
+
+/* ---------- recent / overview ---------- */
+.block{margin-top:14px}
+.rrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:8px}
+.rlabel{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.02em;margin-right:2px}
+.rchip{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink2);
+  border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer;max-width:92px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.rclear{border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:4px}
+.overview{
+  margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px 14px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+}
+.ovitem .ovn{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:22px;font-weight:700;line-height:1.05;letter-spacing:.01em}
+.ovitem .ovl{font-size:11px;color:var(--muted);margin-top:2px}
+.ovitem.md .ovn{color:var(--md)} .ovitem.new .ovn{color:var(--new)} .ovitem.used .ovn{color:var(--used)}
+
+/* ---------- result head ---------- */
+.reshead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:16px 2px 8px;font-size:12.5px;color:var(--muted)}
+#rescount{font-weight:700;color:var(--ink2)}
+#resnote{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bar{height:2px;border-radius:2px;background:var(--line);overflow:hidden;margin:-5px 2px 8px;opacity:0;transition:opacity .15s}
+.bar.on{opacity:1}
+.bar i{display:block;height:100%;width:35%;background:var(--accent);border-radius:2px;animation:slide 1.1s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}
+
+/* ---------- cards ---------- */
+.results{display:grid;grid-template-columns:1fr;gap:11px;transition:opacity .15s}
+.results.single{grid-template-columns:1fr !important}
+.results.single .card{padding:20px 22px 18px !important}
+.results.single .card .model{font-size:20px !important}
+.results.single .cell .amt{font-size:22px}
+.results.loading{opacity:.45}
+.card{
+  position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:13px 14px 12px;box-shadow:var(--shadow);cursor:pointer;
+  transition:transform .1s ease, border-color .15s ease;
+  min-width:0;
+}
+.card:active{transform:scale(.988)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card-top{display:flex;align-items:center;gap:8px;min-width:0}
+.catline{font-size:11px;color:var(--muted);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.catline b{color:var(--ink2);font-weight:700}
+.badge{
+  flex:none;font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px;letter-spacing:.01em;
+  white-space:nowrap;
+}
+.badge.sale{background:var(--md-soft);color:var(--md)}
+.badge.sold{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.badge.disc{background:var(--disc-soft);color:var(--disc);font-weight:800}
+.model{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.28;margin-top:5px;word-break:break-word}
+.mfr{font-size:12px;color:var(--muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trio{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-top:10px;
+  border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--surface2);
+}
+.cell{padding:8px 8px 7px;min-width:0;background:var(--surface)}
+.cell + .cell{border-left:1px solid var(--line2)}
+.cell .lbl{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.01em;white-space:nowrap}
+.cell .lbl i{display:inline-block;width:6px;height:6px;border-radius:50%;flex:none}
+.cell.md .lbl i{background:var(--md)} .cell.used .lbl i{background:var(--used)} .cell.new .lbl i{background:var(--new)}
+.cell .amt{
+  display:block;font-family:'Barlow Condensed','Pretendard',sans-serif;
+  font-size:clamp(17px,5vw,22px);font-weight:700;line-height:1.08;letter-spacing:.005em;
+  margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-variant-numeric:tabular-nums;
+}
+.cell.md .amt{color:var(--md)} .cell.used .amt{color:var(--used)} .cell.new .amt{color:var(--new)}
+.cell .amt.none{color:var(--muted);opacity:.75;font-family:'Pretendard',sans-serif;font-size:13px;font-weight:600;letter-spacing:0;padding:3px 0}
+.cell .amt.tiny{font-size:clamp(13px,3.6vw,16px)}
+.cell .amt.rng{font-size:clamp(13px,3.8vw,17px)}
+.cell .sub{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.25;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.cell .disc{display:block;font-size:10px;font-weight:800;line-height:1.25;margin-top:2px;color:var(--disc);letter-spacing:-.01em;white-space:normal;word-break:keep-all}
+.cell.nocell{background:var(--surface2)}
+.offers{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line2)}
+.offers .olbl{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-right:1px}
+.sel{display:inline-flex;align-items:baseline;gap:4px;background:var(--surface2);border:1px solid var(--line2);border-radius:8px;padding:3px 7px 3px 5px;font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:13px;font-weight:700;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sel .sc{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--used);background:var(--used-soft);border-radius:5px;padding:1px 5px 0;line-height:1.35;flex:none}
+.sel em{font-family:'Pretendard',sans-serif;font-style:normal;font-size:9.5px;font-weight:700;color:var(--new);margin-left:1px}
+.sel.rest{background:transparent;border-style:dashed;color:var(--muted);font-family:'Pretendard',sans-serif;font-size:11.5px;font-weight:600;padding:4px 8px}
+.sellsum{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+.sellsum .sel{font-size:14px;padding:5px 9px 5px 6px}
+.scode{display:inline-block;font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--used);background:var(--used-soft);border-radius:5px;padding:1px 5px;margin-right:5px;line-height:1.4;vertical-align:1px}
+.disc-tag{font-size:12px;font-weight:800;color:var(--disc);letter-spacing:0}
+.pill.disc{background:var(--disc-soft);border-color:transparent;color:var(--disc)}
+.card-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:11.5px;color:var(--muted)}
+.card-meta span{white-space:nowrap}
+.card-meta b{color:var(--ink2);font-weight:600}
+
+.more{
+  display:block;width:100%;margin:14px 0 0;height:46px;border-radius:13px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink2);
+  font-weight:700;font-size:14px;cursor:pointer;
+}
+.more:active{background:var(--surface2)}
+#empty{
+  text-align:center;padding:34px 16px 26px;color:var(--muted);font-size:13.5px;
+  background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);margin-top:6px;
+}
+#empty b{display:block;color:var(--ink2);font-size:15px;margin-bottom:6px}
+.footnote{margin-top:22px;padding:0 2px calc(28px + env(safe-area-inset-bottom));font-size:11px;color:var(--muted);line-height:1.55}
+.footnote a{color:var(--accent);text-decoration:none;font-weight:600}
+
+/* ---------- detail overlay ---------- */
+.detail{
+  position:fixed;inset:0;z-index:60;background:var(--bg);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+}
+.detail[hidden]{display:none}
+.dhead{
+  position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;
+  padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background:var(--topbg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+#back{
+  display:flex;align-items:center;gap:4px;height:36px;padding:0 12px 0 8px;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink2);font-weight:700;font-size:13.5px;cursor:pointer;
+}
+.dhead .dt{font-size:13px;font-weight:700;color:var(--ink2);flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dwrap{max-width:860px;margin:0 auto;padding:14px 14px calc(46px + env(safe-area-inset-bottom))}
+.dhero{padding:4px 2px 2px}
+.dcat{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.01em}
+.dmodel{font-size:23px;font-weight:800;line-height:1.22;margin:4px 0 0;letter-spacing:-.015em;word-break:break-word}
+.dmfr{font-size:13.5px;color:var(--ink2);margin-top:4px;font-weight:500}
+.dstat{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.pill{
+  display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
+  border-radius:999px;padding:3px 9px;background:var(--surface);border:1px solid var(--line);color:var(--ink2);
+}
+.pill.sale{background:var(--md-soft);border-color:transparent;color:var(--md)}
+.pill.sold{background:var(--surface2);color:var(--muted)}
+.pill.newitem{background:var(--new-soft);border-color:transparent;color:var(--new)}
+
+.dsec{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;box-shadow:var(--shadow)}
+.dsec h3{
+  margin:0 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--ink2);
+  display:flex;align-items:center;gap:7px;
+}
+.dsec h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.dsec.md h3::before{background:var(--md)} .dsec.used h3::before{background:var(--used)} .dsec.new h3::before{background:var(--new)}
+.dsec .none-note{font-size:13px;color:var(--muted);padding:4px 0 2px}
+
+.listing{border:1px solid var(--line2);border-radius:12px;padding:11px 12px;background:var(--surface2)}
+.listing + .listing{margin-top:8px}
+.l-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.l-status{font-size:11.5px;color:var(--muted)}
+.l-name{font-size:14.5px;font-weight:700;margin-top:5px;line-height:1.3;word-break:break-word}
+.l-price{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:26px;font-weight:700;line-height:1.12;color:var(--md);margin-top:2px;font-variant-numeric:tabular-nums}
+.l-price .orig{font-size:15px;color:var(--muted);text-decoration:line-through;margin-left:6px;font-weight:600}
+.l-price .promo{display:inline-block;font-family:'Pretendard',sans-serif;font-size:11.5px;font-weight:700;color:#fff;background:var(--md);border-radius:6px;padding:1px 7px;margin-left:7px;vertical-align:middle;letter-spacing:0}
+.l-spec{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--muted);margin-top:5px}
+.l-spec span{white-space:nowrap}
+.l-desc{
+  margin-top:8px;font-size:12.5px;color:var(--ink2);line-height:1.55;white-space:pre-wrap;word-break:break-word;
+  background:var(--surface);border:1px dashed var(--line);border-radius:9px;padding:8px 9px;
+}
+.l-link-slot{margin-top:9px}
+.l-link{
+  display:inline-flex;align-items:center;gap:5px;text-decoration:none;
+  background:var(--md);color:#fff;font-weight:700;font-size:13px;
+  padding:8px 13px;border-radius:10px;
+}
+.l-link.ghost{background:var(--surface);color:var(--ink2);border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){ .l-link{color:#052018} .l-link.ghost{color:var(--ink)} .l-price .promo{color:#052018} }
+
+.useditem{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;background:var(--surface2)}
+.useditem + .useditem{margin-top:8px}
+.u-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.u-src{font-size:12.5px;font-weight:700;color:var(--ink2);min-width:0}
+.u-date{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:11.5px;color:var(--muted);white-space:nowrap;letter-spacing:.03em}
+.u-val{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:24px;font-weight:700;color:var(--used);line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.u-val .u-kind{font-family:'Pretendard',sans-serif;font-size:11.5px;font-weight:700;color:var(--ink2);margin-left:6px;vertical-align:middle;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.u-range{font-size:12px;color:var(--ink2);margin-top:2px;font-variant-numeric:tabular-nums}
+.u-note{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5;word-break:break-word}
+
+.newbox .nmain{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:28px;font-weight:700;color:var(--new);line-height:1.1;font-variant-numeric:tabular-nums}
+.newbox .nlabel{font-size:12px;color:var(--ink2);font-weight:600;margin-top:2px}
+.newbox .nsub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 0;font-size:12.5px}
+.dl dt{color:var(--muted);white-space:nowrap}
+.dl dd{margin:0;color:var(--ink);font-weight:500;word-break:break-word;font-variant-numeric:tabular-nums}
+.newx{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.newx div{font-size:12px;color:var(--ink2);display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding-top:5px}
+.newx div span:first-child{color:var(--muted)}
+.newx div span:last-child{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+
+.srclist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.srclist li{font-size:12px;color:var(--ink2);padding-left:13px;position:relative;line-height:1.45}
+.srclist li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--muted)}
+
+/* ---------- admin ---------- */
+.admtoggle{
+  flex:none;height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink2);font-size:12px;font-weight:800;cursor:pointer;letter-spacing:.01em;
+}
+.admtoggle.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.admtoggle.mini{height:30px;padding:0 10px;font-size:11.5px}
+.dsec.admin{border-color:var(--used)}
+.dsec.admin h3::before{background:var(--used)}
+.adm-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.adm-chk{display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer}
+.adm-chk input{width:17px;height:17px;accent-color:var(--accent)}
+.adm-inline-l{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.adm-in{width:100%;margin-top:3px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:7px 8px;font:inherit;font-size:14px;font-variant-numeric:tabular-nums;min-width:0;-webkit-appearance:none;appearance:none}
+.adm-in:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.adm-inline-l .adm-in{width:74px;margin-top:0}
+.adm-sub{font-size:11.5px;font-weight:800;color:var(--muted);margin:13px 0 6px;letter-spacing:.02em}
+.adm-sub::before{content:"▪ ";color:var(--used)}
+.adm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px}
+.adm-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 7px}
+.adm-grid label,.adm-grid3 label,.adm-notel{display:block;font-size:10.5px;font-weight:700;color:var(--muted);min-width:0}
+.adm-item{border:1px solid var(--line2);border-radius:10px;padding:4px;background:var(--surface2);margin-top:6px}
+.adm-it-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:12px;font-weight:700;color:var(--ink2);min-width:0}
+.adm-it-h > span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-it-h .adm-kind{font-size:11px;color:var(--muted);font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-code-l{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.adm-code-l .adm-in{width:84px;margin-top:0;padding:4px;font-size:13px}
+.adm-del{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--surface);color:var(--danger);border-radius:7px;padding:3px 8px;font-size:11px;font-weight:700;cursor:pointer}
+.adm-add{display:block;width:100%;margin-top:7px;height:36px;border-radius:9px;border:1px dashed var(--line);background:var(--surface);color:var(--ink2);font-size:12.5px;font-weight:700;cursor:pointer}
+.adm-notel{margin-top:6px}
+.adm-empty{font-size:12px;color:var(--muted);padding:2px 0}
+.adm-bar{display:flex;align-items:center;gap:10px;margin-top:13px;padding-top:11px;border-top:1px solid var(--line2)}
+.adm-save{flex:none;background:var(--accent);color:var(--accent-ink);border:0;border-radius:11px;padding:11px 22px;font-size:14px;font-weight:800;cursor:pointer}
+.adm-save:disabled{opacity:.6}
+.adm-msg{font-size:12px;font-weight:700;color:var(--used);min-width:0;word-break:keep-all}
+.adm-edited{font-size:11px;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:0}
+
+@media (min-width:700px){
+  .results{grid-template-columns:1fr 1fr}
+  .cell .amt{font-size:22px}
+  .dmodel{font-size:27px}
+}
+@media (max-width:359px){
+  .cell .amt{font-size:15px}
+  .cell{padding:7px 6px 6px}
+}
+
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 14px}
+.topbar-in{max-width:1120px}
+.main-layout{display:block}
+.main-col{min-width:0;overflow:hidden}
+.partners{margin:6px 0 10px;margin-left:auto;max-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px}
+.partners-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.partners-hd .ptit{font-size:9px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:4px}
+.partners-hd .adtag{font-size:9px;font-weight:700;padding:1px 4px;border-radius:4px;background:var(--line2);color:var(--muted)}
+.partners-hd .psub{font-size:10px;color:var(--muted)}
+.plist{display:flex;flex-direction:column;gap:2px}
+.pcard{display:flex;align-items:center;gap:6px;padding:2px 4px;border-radius:7px;border:1px solid var(--line2);background:var(--surface2);text-decoration:none;color:var(--ink)}
+.pcard.vip{background:linear-gradient(135deg,#0a7a5c 0%,#145c8a 100%);border-color:transparent;color:#fff}
+.pnum{width:12px;height:12px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;flex-shrink:0;background:var(--line2);color:var(--ink2)}
+.pcard.vip .pnum{background:rgba(255,255,255,.24);color:#fff}
+.pbody{min-width:0;flex:1}
+.pname{font-size:9.5px;font-weight:700;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbadge{font-size:9px;font-weight:700;padding:0 4px;border-radius:999px;background:rgba(255,255,255,.22);color:#fff}
+.pdesc{display:none}
+.pgo{font-size:9.5px;font-weight:700;color:#0a7a5c;flex-shrink:0}
+.pcard.vip .pgo{color:#fff}
+@media (min-width:720px){
+  .main-layout{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px;align-items:start}
+  .partners{position:sticky;top:76px;margin:0;max-width:none;width:100%;padding:4px}
+  .pdesc{display:none}
+  .pcard.vip .pdesc{color:rgba(255,255,255,.88)}
+}
+
+
+/* ---------- polish 2026-12-18 ---------- */
+.topbar{box-shadow:0 1px 12px rgba(15,23,42,.04)}
+.searchbox{border-radius:16px;height:52px;border-width:1.5px;box-shadow:0 4px 18px rgba(37,99,235,.06)}
+.searchbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft), 0 6px 20px rgba(37,99,235,.10)}
+.card{border-radius:18px;box-shadow:0 2px 8px rgba(15,23,42,.04);transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease}
+@media (hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,23,42,.08);border-color:var(--accent)}}
+.cell{border-radius:12px;transition:background .15s ease}
+.cell .amt{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cell.md{border:1px solid rgba(5,150,105,.18)}
+.cell.new{border:1px solid rgba(29,78,216,.14)}
+.pcard.vip{background:linear-gradient(135deg,#3b82f6 0%,#6366f1 100%);box-shadow:0 4px 14px rgba(99,102,241,.22)}
+.l-link{border-radius:10px;font-weight:700}
+.dhero{border-radius:18px;background:linear-gradient(180deg,var(--surface) 0%,var(--surface2) 100%);box-shadow:var(--shadow)}
+.dsec{border-radius:18px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.nmain{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+
+
+/* ---------- visual upgrade v2 ---------- */
+.hero-strip{
+  margin:2px 0 8px;
+  padding:11px 14px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#60a5fa 0%,#818cf8 55%,#a78bfa 100%);
+  border:1px solid rgba(255,255,255,.28);
+  color:#ffffff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  box-shadow:0 6px 20px rgba(99,102,241,.18);
+}
+.hero-strip .htxt{min-width:0}
+.hero-strip .htitle{font-size:15px;font-weight:800;letter-spacing:-.02em;color:#ffffff;display:flex;align-items:center;gap:7px}
+.hero-strip .hsub{font-size:12px;color:rgba(255,255,255,.92);margin-top:3px}
+.hero-strip .hcta{
+  flex-shrink:0;text-decoration:none;
+  background:rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.4);color:#ffffff;
+  padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;
+}
+@media (prefers-color-scheme:dark){
+  .hero-strip{background:linear-gradient(135deg,#172554 0%,#1e1b4b 55%,#31102f 100%);border-color:#2e3a68;color:#f1f5f9}
+  .hero-strip .htitle{color:#f8fafc}
+  .hero-strip .hsub{color:#cbd5e1}
+  .hero-strip .hcta{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff}
+}
+.chip{border-radius:999px !important;padding:6px 13px !important;font-weight:600 !important}
+.chip[aria-selected="true"],.chip.on{
+  background:linear-gradient(135deg,#3b82f6,#6366f1) !important;
+  color:#fff !important;border-color:transparent !important;
+  box-shadow:0 4px 12px rgba(37,99,235,.25);
+}
+.cell.new{border-top:3px solid var(--new) !important}
+.cell.md{border-top:3px solid var(--md) !important}
+.cell.used{border-top:3px solid var(--used) !important}
+.badge.sale::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:4px;vertical-align:middle}
+
+
+.pmodal-bg{position:fixed;inset:0;z-index:80;background:rgba(15,23,42,.52);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+.pmodal{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 48px rgba(0,0,0,.28);color:var(--ink)}
+.pmodal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pmodal-hd h2{margin:0;font-size:16px;font-weight:800}
+.pmodal-close{border:0;background:var(--surface2);color:var(--ink2);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px}
+.pmodal-item{padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line2);margin-bottom:8px}
+.pmodal-item b{display:block;font-size:13.5px;margin-bottom:3px}
+.pmodal-item p{margin:0;font-size:12px;color:var(--ink2);line-height:1.45}
+.pmodal-contact{margin-top:12px;padding:12px;border-radius:12px;background:linear-gradient(135deg,#60a5fa,#818cf8);color:#fff;text-align:center}
+.pmodal-contact .clbl{font-size:11.5px;opacity:.92}
+.pmodal-contact a{display:inline-block;margin-top:4px;font-size:15px;font-weight:800;color:#fff;text-decoration:none}
+
+
+.kakao-fab{
+  position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;
+  display:flex;align-items:center;gap:6px;
+  padding:10px 14px;border-radius:999px;
+  background:#FEE500;color:#191919;text-decoration:none;
+  font-size:13px;font-weight:800;letter-spacing:-.02em;
+  box-shadow:0 6px 20px rgba(0,0,0,.20);
+  border:1px solid rgba(0,0,0,.06);
+}
+.kakao-fab svg{width:18px;height:18px;flex-shrink:0}
+
+
+.kakao-greet-card{
+  position:fixed;right:14px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:59;
+  width:268px;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 8px 24px rgba(15,23,42,.16);overflow:hidden;
+}
+.kg-top{display:flex;align-items:center;justify-content:space-between;padding:7px 11px 4px;font-size:11.5px;color:var(--muted);font-weight:700}
+.kg-close{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px;padding:0 2px;line-height:1}
+.kg-body{display:flex;align-items:center;gap:10px;padding:4px 12px 11px;cursor:pointer}
+.kg-body img{width:38px;height:38px;border-radius:10px;flex-shrink:0}
+.kg-txt b{display:block;font-size:13.5px;font-weight:800;color:var(--ink)}
+.kg-txt span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+
+
+/* ---------- hero & overall polish v3 ---------- */
+.hero-strip{
+  position:relative;overflow:hidden;
+  padding:11px 14px;border-radius:18px;
+  background:
+    radial-gradient(260px 140px at 92% -10%, rgba(255,255,255,.26), transparent 65%),
+    radial-gradient(220px 120px at 0% 100%, rgba(255,255,255,.16), transparent 60%),
+    linear-gradient(135deg,#60a5fa 0%,#818cf8 55%,#a78bfa 100%);
+}
+.hero-left{display:flex;align-items:center;gap:12px;min-width:0;position:relative;z-index:1}
+.hero-logo-box{
+  width:46px;height:46px;border-radius:14px;flex-shrink:0;
+  background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.38);
+  padding:5px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(15,23,42,.12);
+}
+.hero-logo-box img{width:100%;height:100%;border-radius:9px;display:block}
+.hpill{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.3)}
+.htags{display:flex;flex-wrap:wrap;gap:5px 8px;margin-top:7px;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.94)}
+.htags span{background:rgba(255,255,255,.15);padding:2px 7px;border-radius:6px}
+.hero-strip .hcta{position:relative;z-index:1;box-shadow:0 3px 10px rgba(15,23,42,.12)}
+.card{padding:15px 15px 13px !important;border:1px solid var(--line) !important}
+.card .model{font-size:16.5px !important;font-weight:800 !important;letter-spacing:-.025em !important}
+.card .mfr{font-size:12.5px !important;margin-bottom:10px !important}
+.overview{border-radius:16px !important;box-shadow:0 2px 10px rgba(15,23,42,.04) !important}
+.kakao-greet-card{width:248px !important;border-radius:16px !important;box-shadow:0 10px 30px rgba(15,23,42,.14) !important}
+
+
+/* ---------- typography readability ---------- */
+body{font-size:15.5px !important;line-height:1.58 !important;letter-spacing:-.005em}
+h1{font-size:16px !important;line-height:1.3 !important}
+.hero-strip .htitle{font-size:16.5px !important;line-height:1.3 !important}
+.hero-strip .hsub{font-size:13px !important;line-height:1.45 !important}
+.htags{font-size:11.5px !important}
+.chip{font-size:13.5px !important;padding:7px 14px !important}
+.card .model{font-size:17px !important;line-height:1.35 !important;letter-spacing:-.015em !important}
+.card .mfr{font-size:13px !important;color:var(--ink2) !important}
+.cell .lbl{font-size:12px !important;font-weight:600 !important}
+.cell .amt{font-size:16px !important;font-weight:800 !important;line-height:1.3 !important}
+.cell .sub{font-size:11.5px !important;line-height:1.35 !important}
+.offers,.card-meta{font-size:12.5px !important;line-height:1.45 !important}
+.dsec h3{font-size:15px !important}
+.drow,.dnote{font-size:13.5px !important;line-height:1.55 !important}
+
+</style>
+<style>#admintoggle,#admintoggle2{display:none!important}</style>
+</head>
+<body>
+<div id="partnerModal" class="pmodal-bg" hidden role="dialog" aria-modal="true" aria-label="협력업체 안내">
+  <div class="pmodal">
+    <div class="pmodal-hd">
+      <h2>공식 협력업체 안내</h2>
+      <button type="button" id="partnerModalClose" class="pmodal-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="pmodal-item">
+      <b>1. 메디딜러 (MEDIDEALER)</b>
+      <p>중고 의료기기 거래 플랫폼 · 매물 시세 조회, 매입, 위탁판매 (<a href="https://medidealer.co.kr/">medidealer.co.kr</a>)</p>
+    </div>
+    <div class="pmodal-item">
+      <b>2. (주)리텍헬스케어</b>
+      <p>의료영상장비(DR·유방촬영·초음파 등) 판매·설치·유지보수 및 특수의료장비 정도관리 검사 대행 (031-421-5737)</p>
+    </div>
+    <div class="pmodal-item">
+      <b>3. 협력업체 · 광고 제휴 모집</b>
+      <p>의료기기 제조사, 수탁검사기관, 개원 컨설팅 및 인테리어 등 의료 분야 공식 파트너 입점을 환영합니다.</p>
+    </div>
+    <div class="pmodal-contact">
+      <div class="clbl">협력업체 제휴 · 입점 문의</div>
+      <a href="tel:010-4423-5737">민태기 010-4423-5737</a>
+    </div>
+  </div>
+</div>
+
+<div id="kakaoModal" class="pmodal-bg" hidden role="dialog" aria-modal="true" aria-label="카카오톡 문의 안내">
+  <div class="pmodal">
+    <div class="pmodal-hd">
+      <h2>💬 메디시세 카카오톡 문의</h2>
+      <button type="button" id="kakaoModalClose" class="pmodal-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="pmodal-item" style="background:#fffdf0;border-color:#f5e68b;color:#191919">
+      <p id="kakaoGreetText" style="color:#191919;white-space:pre-line">안녕하세요, 메디시세(MEDISISE)입니다.
+문의하시는 의료기기 모델명과 내용(구매·매각·시세 확인)을 남겨 주시면 담당자가 확인 후 바로 답변드리겠습니다. 감사합니다!
+(유선 상담: 031-421-5737 / 010-4423-5737)</p>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <a href="tel:010-4423-5737" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;text-align:center">전화 상담</a>
+      <a href="https://pf.kakao.com/_pxbcBn/chat" style="flex:1.4;padding:10px;border-radius:10px;background:#FEE500;color:#191919;text-decoration:none;font-weight:800;font-size:13px;text-align:center">카카오톡 상담 열기 →</a>
+    </div>
+  </div>
+</div>
+<div id="kakaoGreetCard" class="kakao-greet-card" role="region" aria-label="메디시세 안내">
+  <div class="kg-top">
+    <span>메디시세</span>
+    <button type="button" id="kgCloseBtn" class="kg-close" aria-label="안내 닫기">✕</button>
+  </div>
+  <div id="kgOpenBtn" class="kg-body">
+    <img src="logo.png" alt="메디시세">
+    <div class="kg-txt">
+      <b>메디시세</b>
+      <span>안녕하세요. 무엇을 도와드릴까요?</span>
+    </div>
+  </div>
+</div>
+<button type="button" id="kakaoFabBtn" class="kakao-fab" style="cursor:pointer" aria-label="카카오톡 문의">
+  <svg viewBox="0 0 24 24" fill="#191919" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.31 4.68 6.72l-.96 3.55c-.08.3.26.54.52.37l4.23-2.81c.5.06 1.01.1 1.53.1 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
+  <span>카톡 문의</span>
+</button>
+<main class="wrap" id="app" style="padding-top:0">
+  <div class="main-layout">
+    <div class="main-col">
+        <div class="hero-strip">
+        <div class="hero-left">
+          <div class="hero-logo-box"><img src="logo.png" alt="메디시세"></div>
+          <div class="htxt">
+            <div class="htitle">의료기기시세검색기(신품에서중고까지) - 메디시세 <span class="hpill">실시간 시세</span></div>
+            <div class="hsub">신품 최저·최고가부터 메디딜러·국내외 중고 시세까지 · <span id="stamp"></span></div>
+            <div class="htags">
+              <span>✓ 심평원·식약처 기반</span>
+              <span>✓ 메디딜러 매물 연동</span>
+              <span>✓ 국내외 시세 비교</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+          <a class="hcta" href="https://medidealer.co.kr/">메디딜러 →</a>
+          <button type="button" id="admintoggle" class="admtoggle" aria-pressed="false" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3);font-size:11px;padding:3px 9px">관리자</button>
+        </div>
+      </div>
+      <div class="searchrow">
+    <form id="searchform" autocomplete="off" role="search">
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="모델명·제조사·장비명 검색 (예: HS40, 유방촬영)" aria-label="의료기기 검색">
+        <button type="button" id="clearq" hidden aria-label="검색어 지우기">✕</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="chips-row"><div class="chips" id="chips" role="tablist" aria-label="카테고리"></div></div>
+
+  <div class="toolbar">
+    <label class="switch" for="mdonly">
+      <input type="checkbox" id="mdonly">
+      <span class="track"></span>
+      <span>메디딜러 판매중만</span>
+    </label>
+    <select id="sort" aria-label="정렬">
+      <option value="reco">추천순</option>
+      <option value="installs">설치대수순</option>
+      <option value="new_desc">신품가 높은순</option>
+      <option value="new_asc">신품가 낮은순</option>
+    </select>
+  </div>
+
+  <div id="recent" class="block" hidden></div>
+  
+
+  <div id="overview" class="overview" hidden></div>
+
+  <div class="reshead"><span id="rescount"></span><span id="resnote"></span></div>
+  <div class="bar" id="bar"><i></i></div>
+  <div id="results" class="results"></div>
+  <button id="more" class="more" hidden></button>
+  <div id="empty" class="empty" hidden></div>
+    </div>
+    <aside>
+<section class="partners" aria-label="공식 협력업체">
+    <div class="partners-hd">
+      <button type="button" id="partnerInfoBtn" class="ptit" style="background:none;border:0;padding:0;cursor:pointer;width:100%;justify-content:space-between"><span>협력업체</span><span class="adtag">안내</span></button>
+    </div>
+    <div class="plist">
+      <a class="pcard vip" href="https://medidealer.co.kr/">
+        <span class="pnum">1</span>
+        <div class="pbody">
+          <div class="pname">메디딜러 </div>
+          <div class="pdesc">중고 의료기기 거래 플랫폼 · 매물 시세 · 매입 · 위탁판매</div>
+        </div>
+        
+      </a>
+      <button type="button" class="pcard partner-open" style="width:100%;text-align:left;cursor:pointer">
+        <span class="pnum">2</span>
+        <div class="pbody">
+          <div class="pname">리텍</div>
+        </div>
+      </button>
+      <button type="button" class="pcard partner-open" style="width:100%;text-align:left;cursor:pointer">
+        <span class="pnum">3</span>
+        <div class="pbody">
+          <div class="pname">제휴</div>
+        </div>
+      </button>
+    </div>
+  </section>
+    </aside>
+  </div>
+
+  <div class="footnote" id="footnote"><span id="fn-disclaimer"></span><br>데이터 출처: <span id="fn-sources"></span><br><a id="lnk-home" href="https://medidealer.co.kr/">메디딜러 홈페이지</a> · <a id="lnk-all" href="https://medidealer.co.kr/equipment">등록 매물 전체 보기</a></div>
+</main>
+
+<section id="detail" class="detail" hidden aria-hidden="true">
+  <div class="dhead">
+    <button type="button" id="back">← 목록</button>
+    <span class="dt">장비 상세</span>
+    <button type="button" id="admintoggle2" class="admtoggle mini" aria-pressed="false">관리자</button>
+  </div>
+  <div id="dbody"></div>
+</section>
+
+<div id="linkpool" hidden><a id="lnk-cmw8lynmt0001q1a8t0tfbb7o" href="https://medidealer.co.kr/equipment/cmw8lynmt0001q1a8t0tfbb7o">OPIX DR Wired</a><a id="lnk-cmqucr3rs0001jl04u9rxue8h" href="https://medidealer.co.kr/equipment/cmqucr3rs0001jl04u9rxue8h">PinkView-DR Pro 디텍터는 새제품</a><a id="lnk-cmov8fsna0001jr04p5vx9ypr" href="https://medidealer.co.kr/equipment/cmov8fsna0001jr04p5vx9ypr">프로스타</a><a id="lnk-cmr8l1ina0001ht09tz3e2j62" href="https://medidealer.co.kr/equipment/cmr8l1ina0001ht09tz3e2j62">DMX-600</a><a id="lnk-cmv6a4x950009l204gn8mr2do" href="https://medidealer.co.kr/equipment/cmv6a4x950009l204gn8mr2do">Philips EPIQ 5 Elite</a><a id="lnk-cmr942s7r0001l404ogeoarbd" href="https://medidealer.co.kr/equipment/cmr942s7r0001l404ogeoarbd">1717SCC</a><a id="lnk-cms70io2d0027q1c0rfytyj3w" href="https://medidealer.co.kr/equipment/cms70io2d0027q1c0rfytyj3w">CV-290 (EVIS LUCERA ELITE)</a><a id="lnk-cmowe84zs0001lf04ikn1syvv" href="https://medidealer.co.kr/equipment/cmowe84zs0001lf04ikn1syvv">아포지 플러스 Apogee+</a><a id="lnk-cmo6y31sr000ikv04toglu8od" href="https://medidealer.co.kr/equipment/cmo6y31sr000ikv04toglu8od">KMC-650(9인치)</a><a id="lnk-cmpgiliwt009dq1cs2vz2jhdi" href="https://medidealer.co.kr/equipment/cmpgiliwt009dq1cs2vz2jhdi">MXR-200M</a><a id="lnk-cmo9otok00001jm04cohs7vnh" href="https://medidealer.co.kr/equipment/cmo9otok00001jm04cohs7vnh">Acc-525</a><a id="lnk-cmsfn8tbo0001l404v10jf7qe" href="https://medidealer.co.kr/equipment/cmsfn8tbo0001l404v10jf7qe">PIXX1417</a><a id="lnk-cmpgikrep0021q1cs8n78z6ei" href="https://medidealer.co.kr/equipment/cmpgikrep0021q1cs8n78z6ei">ZEN-2090 Pro</a><a id="lnk-cmqs7eefm00ctq12cgqzvlwiz" href="https://medidealer.co.kr/equipment/cmqs7eefm00ctq12cgqzvlwiz">MINE2.7 휴대형 치과 X선 촬영장치</a><a id="lnk-cmo6xvpw9000ekv04ue72nc78" href="https://medidealer.co.kr/equipment/cmo6xvpw9000ekv04ue72nc78">ROSE M</a><a id="lnk-cmowef1iq0001k3042ggel9u9" href="https://medidealer.co.kr/equipment/cmowef1iq0001k3042ggel9u9">DS-40UB</a><a id="lnk-cmogxagvo0005jm04gk314iis" href="https://medidealer.co.kr/equipment/cmogxagvo0005jm04gk314iis">ROSE M</a><a id="lnk-cmp9586ij0001jj04wz106m3t" href="https://medidealer.co.kr/equipment/cmp9586ij0001jj04wz106m3t">ACCUVIX XG</a><a id="lnk-cmo6xr9g7000akv040bftc1dl" href="https://medidealer.co.kr/equipment/cmo6xr9g7000akv040bftc1dl">EVS 4343</a><a id="lnk-cmpgili980097q1cskj2sbth0" href="https://medidealer.co.kr/equipment/cmpgili980097q1cskj2sbth0">DKII-525R (FH-525)</a><a id="lnk-cmqnliy280055q18c30yxh509" href="https://medidealer.co.kr/equipment/cmqnliy280055q18c30yxh509">Cardio 7</a><a id="lnk-cmqqqcoef0001lb043ihvglgw" href="https://medidealer.co.kr/equipment/cmqqqcoef0001lb043ihvglgw">GXR-SD.17×17디텍터포함</a><a id="lnk-cmqs7e006009vq12c9z8wkv7x" href="https://medidealer.co.kr/equipment/cmqs7e006009vq12c9z8wkv7x">DS-40UB</a><a id="lnk-cmrdbdwh30001l704wfagwedw" href="https://medidealer.co.kr/equipment/cmrdbdwh30001l704wfagwedw">Injector인젝터 800740J</a><a id="lnk-cmt3of3bp0003jy04ev343nyq" href="https://medidealer.co.kr/equipment/cmt3of3bp0003jy04ev343nyq">ACR MAMMO PHANTOM 015</a><a id="lnk-cmuv31frt0003le047s97liux" href="https://medidealer.co.kr/equipment/cmuv31frt0003le047s97liux">SIG-40-525</a><a id="lnk-cmwlp6uzc0003l308y9g2copd" href="https://medidealer.co.kr/equipment/cmwlp6uzc0003l308y9g2copd">Crystal</a><a id="lnk-cmowebzp30001l804m593d658" href="https://medidealer.co.kr/equipment/cmowebzp30001l804m593d658">ULTRA-25PLUS</a><a id="lnk-cmo6xzas40001k004z4m9vyf1" href="https://medidealer.co.kr/equipment/cmo6xzas40001k004z4m9vyf1">OSTEO PRO MAX</a><a id="lnk-cmo89yjgi0001l204vp7lbzhc" href="https://medidealer.co.kr/equipment/cmo89yjgi0001l204vp7lbzhc">MX-300</a><a id="lnk-cmpgil6k7005tq1csaphcd95v" href="https://medidealer.co.kr/equipment/cmpgil6k7005tq1csaphcd95v">AccuRay-525R</a><a id="lnk-cmpgilhq80091q1csj6yvitja" href="https://medidealer.co.kr/equipment/cmpgilhq80091q1csj6yvitja">MXR-200M</a><a id="lnk-cms049hfx0003l404xkzadlo5" href="https://medidealer.co.kr/equipment/cms049hfx0003l404xkzadlo5">AceMobile-510D</a><a id="lnk-cmo6xmwn80006kv04egtoo2q3" href="https://medidealer.co.kr/equipment/cmo6xmwn80006kv04egtoo2q3">E-CUBE9</a><a id="lnk-cmqs7dym0009jq12c26vw9t58" href="https://medidealer.co.kr/equipment/cmqs7dym0009jq12c26vw9t58">ULTRA-25Plus</a><a id="lnk-cmr8k44mu0001jc0anw80zp2x" href="https://medidealer.co.kr/equipment/cmr8k44mu0001jc0anw80zp2x">메디페인</a><a id="lnk-cms70injj0023q1c0n8a080ir" href="https://medidealer.co.kr/equipment/cms70injj0023q1c0n8a080ir">CV-260 (EVIS LUCERA)</a><a id="lnk-cmo6ysimd000ukv04nmku7oga" href="https://medidealer.co.kr/equipment/cmo6ysimd000ukv04nmku7oga">MX-300</a><a id="lnk-cmoqs6qn60001lh04ukth66dd" href="https://medidealer.co.kr/equipment/cmoqs6qn60001lh04ukth66dd">CORESLIM</a><a id="lnk-cmots466y0001l7046d7vr4en" href="https://medidealer.co.kr/equipment/cmots466y0001l7046d7vr4en">GP-707SW</a><a id="lnk-cmpc0ht72000rq1fstri727am" href="https://medidealer.co.kr/equipment/cmpc0ht72000rq1fstri727am">E-CUBE 7</a><a id="lnk-cmpewjogd0006jq04odwc4a0r" href="https://medidealer.co.kr/equipment/cmpewjogd0006jq04odwc4a0r">Accuvix V10</a><a id="lnk-cmpgilhfj008xq1csphzs4gsz" href="https://medidealer.co.kr/equipment/cmpgilhfj008xq1csphzs4gsz">CR-IR 392: FCR Prima Tm</a><a id="lnk-cmqiynx3o0001lh04t94muett" href="https://medidealer.co.kr/equipment/cmqiynx3o0001lh04t94muett">FXRD-1417SB</a><a id="lnk-cmw0pz9io0005l208ul8bz3ng" href="https://medidealer.co.kr/equipment/cmw0pz9io0005l208ul8bz3ng">PinkView RT</a><a id="lnk-cmx4e1p0h0003l308iujcbn9j" href="https://medidealer.co.kr/equipment/cmx4e1p0h0003l308iujcbn9j">PinkView-DR Smart</a><a id="lnk-cmw8y2mwc0007q15oe18587kh" href="https://medidealer.co.kr/equipment/cmw8y2mwc0007q15oe18587kh">페인블록 (Pain Block)</a><a id="lnk-cmotedqmt0001i604srrzx1ff" href="https://medidealer.co.kr/equipment/cmotedqmt0001i604srrzx1ff">siremobil compact l</a><a id="lnk-cmowe1ydo0001l8040gotahuy" href="https://medidealer.co.kr/equipment/cmowe1ydo0001l8040gotahuy">XVISION-525</a><a id="lnk-cmpewc0gg0001jq04gbf3tvm4" href="https://medidealer.co.kr/equipment/cmpewc0gg0001jq04gbf3tvm4">Accuvix XG</a><a id="lnk-cmqnlim6z002nq18cq7apgce5" href="https://medidealer.co.kr/equipment/cmqnlim6z002nq18cq7apgce5">DEXXUM T</a><a id="lnk-cmv65e5m80007l804poi9ft4e" href="https://medidealer.co.kr/equipment/cmv65e5m80007l804poi9ft4e">RAD MASTER ARS 2000HF</a><a id="lnk-cmv65ob700005l104xiu99a29" href="https://medidealer.co.kr/equipment/cmv65ob700005l104xiu99a29">HF-525-PLUS</a><a id="lnk-cmw8y2odg000dq15okoi2di4m" href="https://medidealer.co.kr/equipment/cmw8y2odg000dq15okoi2di4m">페인케어 (Pain Care)</a><a id="lnk-cmomv2d9s000bl104gza1ko09" href="https://medidealer.co.kr/equipment/cmomv2d9s000bl104gza1ko09">force fx</a><a id="lnk-cmotexde6000di604eoiw487f" href="https://medidealer.co.kr/equipment/cmotexde6000di604eoiw487f">수술현미경</a><a id="lnk-cmoazqrds0001l104bkln424h" href="https://medidealer.co.kr/equipment/cmoazqrds0001l104bkln424h">HAD1717MC</a><a id="lnk-cmogscicu0001l104q86gv0jp" href="https://medidealer.co.kr/equipment/cmogscicu0001l104q86gv0jp">Alpha st</a><a id="lnk-cmomutze80001l104oz7dnfgn" href="https://medidealer.co.kr/equipment/cmomutze80001l104oz7dnfgn">디알텍</a><a id="lnk-cmpc0hu5v001bq1fsexmdh2sj" href="https://medidealer.co.kr/equipment/cmpc0hu5v001bq1fsexmdh2sj">LOGIQ E10s</a><a id="lnk-cmpgil5aq005hq1cso03o3eqz" href="https://medidealer.co.kr/equipment/cmpgil5aq005hq1cso03o3eqz">GXR-52SD</a><a id="lnk-cmqs7dape004xq12cce7u3iv5" href="https://medidealer.co.kr/equipment/cmqs7dape004xq12cce7u3iv5">RCMF-1035S</a><a id="lnk-cmofscg710001l704loiavzkp" href="https://medidealer.co.kr/equipment/cmofscg710001l704loiavzkp">PRIMA 2</a><a id="lnk-cmpc0hses000bq1fs9ypqlzx0" href="https://medidealer.co.kr/equipment/cmpc0hses000bq1fs9ypqlzx0">V6</a><a id="lnk-cmpevg8lv0001lb043pmt2qfw" href="https://medidealer.co.kr/equipment/cmpevg8lv0001lb043pmt2qfw">Crystal</a><a id="lnk-cmqs7e75w00bbq12cjqap1xxl" href="https://medidealer.co.kr/equipment/cmqs7e75w00bbq12cjqap1xxl">Pastelle (파스텔)</a><a id="lnk-cmpgilgwm008rq1csohmojgut" href="https://medidealer.co.kr/equipment/cmpgilgwm008rq1csohmojgut">CR-IR 392: FCR Prima Tm</a><a id="lnk-cmqnlk06d00ddq18csbq5m2zg" href="https://medidealer.co.kr/equipment/cmqnlk06d00ddq18csbq5m2zg">GP-707SW</a><a id="lnk-cmqs7e5sd00b1q12ckrchqg1q" href="https://medidealer.co.kr/equipment/cmqs7e5sd00b1q12ckrchqg1q">TRI-BEAM</a><a id="lnk-cmogs5zd50001jy04gx14akb2" href="https://medidealer.co.kr/equipment/cmogs5zd50001jy04gx14akb2">Sizgraphy</a><a id="lnk-cmom353d10001l404hs2o65wv" href="https://medidealer.co.kr/equipment/cmom353d10001l404hs2o65wv">A</a><a id="lnk-cmoq0kte00009le045u6cfc92" href="https://medidealer.co.kr/equipment/cmoq0kte00009le045u6cfc92">2구</a><a id="lnk-cmqnlk4xk00efq18cn01cu593" href="https://medidealer.co.kr/equipment/cmqnlk4xk00efq18cn01cu593">LAS-30B</a><a id="lnk-cms70imvd001xq1c0o1wdh0la" href="https://medidealer.co.kr/equipment/cms70imvd001xq1c0o1wdh0la">CV-290 (EVIS LUCERA ELITE)</a><a id="lnk-cmv65kvwu0005l904hzmt93gm" href="https://medidealer.co.kr/equipment/cmv65kvwu0005l904hzmt93gm">PaxScan4338Wv4</a><a id="lnk-cmofsghqj0001jp04xpi13hw3" href="https://medidealer.co.kr/equipment/cmofsghqj0001jp04xpi13hw3">REGIUS HQ</a><a id="lnk-cmoq0i8fs0001jr04olo61rzw" href="https://medidealer.co.kr/equipment/cmoq0i8fs0001jr04olo61rzw">osteosys</a><a id="lnk-cmpc0htvg0015q1fs60ucxrow" href="https://medidealer.co.kr/equipment/cmpc0htvg0015q1fs60ucxrow">Xario 100</a><a id="lnk-cmpgikt8e002jq1cs7n26xu9r" href="https://medidealer.co.kr/equipment/cmpgikt8e002jq1cs7n26xu9r">AceMobil-510</a><a id="lnk-cmvrouhqo0003jv08w55558ts" href="https://medidealer.co.kr/equipment/cmvrouhqo0003jv08w55558ts">BT-4500</a><a id="lnk-cmoq06cjc0001l804v07c00dt" href="https://medidealer.co.kr/equipment/cmoq06cjc0001l804v07c00dt">mult plus</a><a id="lnk-cmp9a9w2s0001l204q6gdu72l" href="https://medidealer.co.kr/equipment/cmp9a9w2s0001l204q6gdu72l">Acuson 1xr</a><a id="lnk-cmpc0hu9e001dq1fs03rxaxgq" href="https://medidealer.co.kr/equipment/cmpc0hu9e001dq1fs03rxaxgq">EPIQ 7</a><a id="lnk-cmpc0hwvf002vq1fsjjlcordb" href="https://medidealer.co.kr/equipment/cmpc0hwvf002vq1fsjjlcordb">H60</a><a id="lnk-cmqnlj7cv0075q18c93spmjg4" href="https://medidealer.co.kr/equipment/cmqnlj7cv0075q18c93spmjg4">CardioTouch-3000</a></div>
+
+<script>
+/* 메디시세 정적 웹사이트: 백엔드(api/*) 대신 data/core.json, data/d/*.json 를 읽어 응답한다.
+   서버(work_1217_miniapp/site/app.py)의 /api/load, /api/search, /api/device/<id> 와 같은 결과를 돌려준다. */
+(function(){
+  'use strict';
+  var origFetch = window.fetch ? window.fetch.bind(window) : null;
+  if(!origFetch) return;
+
+  var pool = [], recs = [], meta = null;
+  var SHARD = 500;
+  var detailCache = {};
+  var shardPromises = {};
+
+  var corePromise = origFetch('data/core.json', {cache:'force-cache'}).then(function(r){
+    if(!r.ok) throw new Error('core ' + r.status);
+    return r.json();
+  }).then(function(d){
+    meta = d.meta; pool = d.pool || []; recs = d.recs || [];
+    return d;
+  });
+
+  function P(i){ return (i == null || i < 0) ? '' : (pool[i] == null ? '' : pool[i]); }
+
+  function jr(obj, ok){
+    var good = (ok !== false);
+    return {
+      ok: good, status: good ? 200 : 404,
+      json: function(){ return Promise.resolve(obj); },
+      text: function(){ return Promise.resolve(JSON.stringify(obj)); }
+    };
+  }
+
+  function norm(s){
+    if(s == null) return '';
+    s = String(s);
+    try{ s = s.normalize('NFKC'); }catch(e){}
+    s = s.toLowerCase();
+    return s.replace(/[^0-9a-z가-힣α-ω]+/g, '');
+  }
+
+  function parseIntArg(v, def){
+    var n = parseInt(v, 10);
+    if(isNaN(n)) n = def;
+    return n;
+  }
+  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+
+  function itemFromRec(r){
+    var md = r[8] ? {n:r[8][0], min:r[8][1], promo:!!r[8][2], sold:r[8][3]} : null;
+    var used = r[9] ? {v:r[9][0], lo:r[9][1], hi:r[9][2], kind:P(r[9][3]), src:P(r[9][4]), n:r[9][5], code:P(r[9][6])} : null;
+    var nw = r[10] ? {v:r[10][0], lo:r[10][1], hi:r[10][2], label:P(r[10][3]), src:P(r[10][4])} : null;
+    var offers = [];
+    var oo = r[11] || [];
+    for(var i=0;i<oo.length;i++){
+      var o = oo[i];
+      var ob = {c:P(o[0]), v:o[1], lo:o[2], hi:o[3], n:o[4], k:P(o[5]), d:o[6], m:o[7]};
+      if(o[8]){ for(var ek in o[8]){ if(Object.prototype.hasOwnProperty.call(o[8], ek)) ob[ek] = o[8][ek]; } }
+      offers.push(ob);
+    }
+    var disc = r[12] ? {y:r[12][0]} : null;
+    return {id:r[0], model:r[1], mfr:P(r[2]), cat:P(r[3]), sub:P(r[4]), inst:r[5], share:r[6], lic:r[7], md:md, used:used, new:nw, offers:offers, disc:disc};
+  }
+
+  function allIn(tokens, s){
+    for(var i=0;i<tokens.length;i++){ if(s.indexOf(tokens[i]) < 0) return false; }
+    return true;
+  }
+  function allAny(tokens, arr){
+    for(var i=0;i<tokens.length;i++){
+      var t = tokens[i], hit = false;
+      for(var j=0;j<arr.length;j++){ if(arr[j].indexOf(t) >= 0){ hit = true; break; } }
+      if(!hit) return false;
+    }
+    return true;
+  }
+
+  /* app.py 의 _rank_score 를 그대로 옮긴 것 */
+  function rankScore(r, qn, tokens){
+    var mn = r[16] || '', fn = r[17] || '', sn = r[18] || '', cn = r[19] || '';
+    var s;
+    if(qn && mn === qn) s = 100000;
+    else if(qn && (sn === qn || cn === qn)) s = 70000;
+    else if(qn && mn.indexOf(qn) === 0) s = 50000;
+    else if(tokens.length > 1 && allIn(tokens, mn)) s = 30000;
+    else if(qn && (sn.indexOf(qn) >= 0 || cn.indexOf(qn) >= 0)) s = 22000;
+    else if(tokens.length && allAny(tokens, [sn, cn, fn])) s = 18000;
+    else if(qn && mn.indexOf(qn) >= 0) s = 12000;
+    else if(tokens.length && allIn(tokens, fn)) s = 9000;
+    else if(tokens.length && allAny(tokens, [sn, cn, fn, mn])) s = 7000;
+    else s = 1000;
+    var installs = (r[5] == null) ? -1 : r[5];
+    var hasNew = r[10] ? 1 : 0;
+    var hasMd = r[15] || 0;
+    var hasUsed = r[9] ? 1 : 0;
+    var mdCount = r[8] ? (r[8][0] || 0) : 0;
+    return [s, hasNew, hasMd, hasUsed, installs, mdCount, -r[0]];
+  }
+
+  function isrtOf(r){ return r[14] == null ? -Infinity : r[14]; }
+
+  function doSearch(params){
+    var q = (params.get('q') || '').trim();
+    var cat = (params.get('cat') || '').trim();
+    var mdOpt = params.get('md');
+    var mdOnly = (mdOpt === '1' || mdOpt === 'true' || mdOpt === 'on' || mdOpt === 'yes');
+    var sort = (params.get('sort') || 'reco').trim();
+    var limit = clamp(parseIntArg(params.get('limit'), 20), 1, 50);
+    var offset = clamp(parseIntArg(params.get('offset'), 0), 0, 100000);
+
+    var tokens = [];
+    var parts = q.split(/\s+/);
+    for(var i=0;i<parts.length;i++){ var t = norm(parts[i]); if(t) tokens.push(t); }
+    var qn = norm(q);
+    var catFilter = (cat && cat !== '전체' && cat !== 'all') ? cat : '';
+
+    var out = [];
+    for(var j=0;j<recs.length;j++){
+      var r = recs[j];
+      if(catFilter && P(r[3]) !== catFilter) continue;
+      if(mdOnly && !r[15]) continue;
+      if(tokens.length){
+        var st = r[13] || '';
+        var ok = true;
+        for(var k=0;k<tokens.length;k++){ if(st.indexOf(tokens[k]) < 0){ ok = false; break; } }
+        if(!ok) continue;
+      }
+      out.push(r);
+    }
+    var total = out.length;
+
+    if(tokens.length && sort === 'reco'){
+      var scored = out.map(function(r){ return [rankScore(r, qn, tokens), r]; });
+      scored.sort(function(a, b){
+        var A = a[0], B = b[0];
+        for(var z=0;z<A.length;z++){ if(A[z] !== B[z]) return B[z] - A[z]; }
+        return 0;
+      });
+      out = scored.map(function(x){ return x[1]; });
+    } else if(sort === 'installs'){
+      out.sort(function(a, b){
+        var x = isrtOf(a), y = isrtOf(b);
+        if(x !== y) return y - x;
+        var am = a[15] || 0, bm = b[15] || 0;
+        if(am !== bm) return bm - am;
+        return a[0] - b[0];
+      });
+    } else if(sort === 'new_desc'){
+      out.sort(function(a, b){
+        var an = a[20], bn = b[20];
+        if((an == null) !== (bn == null)) return an == null ? 1 : -1;
+        if(an != null && an !== bn) return bn - an;
+        var x = isrtOf(a), y = isrtOf(b);
+        if(x !== y) return y - x;
+        return a[0] - b[0];
+      });
+    } else if(sort === 'new_asc'){
+      out.sort(function(a, b){
+        var an = a[20], bn = b[20];
+        if((an == null) !== (bn == null)) return an == null ? 1 : -1;
+        if(an != null && an !== bn) return an - bn;
+        var x = isrtOf(a), y = isrtOf(b);
+        if(x !== y) return y - x;
+        return a[0] - b[0];
+      });
+    } else if(!tokens.length){
+      /* 검색어 없이 추천순: 신품가 → 메디딜러 판매중 → 중고 시세 → 설치대수 */
+      out.sort(function(a, b){
+        var an = a[10] ? 1 : 0, bn = b[10] ? 1 : 0;
+        if(an !== bn) return bn - an;
+        var am = a[15] || 0, bm = b[15] || 0;
+        if(am !== bm) return bm - am;
+        var au = a[9] ? 1 : 0, bu = b[9] ? 1 : 0;
+        if(au !== bu) return bu - au;
+        var x = isrtOf(a), y = isrtOf(b);
+        if(x !== y) return y - x;
+        return a[0] - b[0];
+      });
+    } else {
+      out.sort(function(a, b){
+        var x = isrtOf(a), y = isrtOf(b);
+        if(x !== y) return y - x;
+        var am = a[15] || 0, bm = b[15] || 0;
+        if(am !== bm) return bm - am;
+        return a[0] - b[0];
+      });
+    }
+
+    var page = out.slice(offset, offset + limit).map(itemFromRec);
+    return {ready:true, total:total, offset:offset, limit:limit, count:page.length, has_more:(offset + page.length) < total, items:page};
+  }
+
+  function shardOf(id){ return Math.floor((id - 1) / SHARD); }
+  function loadDetail(id){
+    if(detailCache[id]) return Promise.resolve(detailCache[id]);
+    var b = shardOf(id);
+    var p = shardPromises[b];
+    if(!p){
+      p = origFetch('data/d/' + b + '.json', {cache:'force-cache'}).then(function(r){
+        if(!r.ok) throw new Error('detail ' + r.status);
+        return r.json();
+      }).then(function(obj){
+        for(var k in obj){ if(Object.prototype.hasOwnProperty.call(obj, k)) detailCache[k] = obj[k]; }
+        return obj;
+      });
+      p.catch(function(){ delete shardPromises[b]; });
+      shardPromises[b] = p;
+    }
+    return p.then(function(obj){
+      if(!obj[id]) throw new Error('not_found');
+      return obj[id];
+    });
+  }
+
+  window.fetch = function(url, opts){
+    try{
+      if(typeof url === 'string'){
+        if(url === 'api/load' || url === '/api/load'){
+          return corePromise.then(function(){ return jr(meta); });
+        }
+        if(url.indexOf('api/search') === 0 || url.indexOf('/api/search') === 0){
+          var qi = url.indexOf('?');
+          var params = new URLSearchParams(qi >= 0 ? url.slice(qi + 1) : '');
+          return corePromise.then(function(){ return jr(doSearch(params)); });
+        }
+        var mm = /^\/?api\/device\/(\d+)$/.exec(url);
+        if(mm){
+          var id = parseInt(mm[1], 10);
+          return loadDetail(id).then(function(d){ return jr(d); }, function(){ return jr({ready:false, error:'not_found'}, false); });
+        }
+        if(/^\/?api\/device\/\d+\/prices$/.test(url)){
+          return Promise.resolve({ok:false, status:400, json:function(){ return Promise.resolve({ok:false, error:'static_site'}); }});
+        }
+      }
+    }catch(e){}
+    return origFetch(url, opts);
+  };
+})();
+
+</script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var fmtNum = function(v){ return Number(v).toLocaleString('ko-KR'); };
+  var fmtWon = function(v){ return (v == null || isNaN(v)) ? '' : Number(v).toLocaleString('ko-KR') + '원'; };
+  var fmtRange = function(lo, hi){
+    if(lo != null && hi != null && lo !== hi) return fmtNum(lo) + ' ~ ' + fmtNum(hi) + '원';
+    if(lo != null && hi != null) return fmtWon(lo);
+    if(lo != null) return '최저 ' + fmtWon(lo);
+    if(hi != null) return '최고 ' + fmtWon(hi);
+    return '';
+  };
+  var maskNames = function(s){
+    s = String(s == null ? '' : s);
+    var pairs = [['메디칼**','메디***'],['메디포**','메디***'],['메디마**','메디***'],['나노마**','나노***'],['새한메**','새한***'],['메드나**','메드***'],['번개장**','번개***'],['중고나**','중고***'],['네이버**','네이***'],['온비**','온비***'],['나라장**','나라***'],['G마**','G마***'],['옥션**','옥션***'],['당근**','당근***'],['공공취**','공공***'],['해외**','해외***'],['메디게**','메디***']];
+    for(var i=0;i<pairs.length;i++){ if(s.indexOf(pairs[i][0]) >= 0) s = s.split(pairs[i][0]).join(pairs[i][1]); }
+    return s;
+  };
+  var shortSrc = function(s){
+    s = s || '';
+    if(s.indexOf('메디칼') === 0 || s.indexOf('메디***') === 0) return '메디***';
+    if(s.indexOf('민간 중고시세') === 0) return '민간 중고';
+    if(s.indexOf('공공 중고 취득가') === 0) return '공공취**';
+    if(s.indexOf('신규 중고시세(전문') === 0) return '전문 중고시세';
+    if(s.indexOf('신규 중고시세') === 0) return '일반 중고';
+    if(s.indexOf('보유장비') === 0) return '보유장비';
+    if(s.indexOf('의료기기 중고 가격 결정') === 0) return '중고가 결정';
+    s = maskNames(s);
+    return s.length > 10 ? s.slice(0, 10) + '…' : s;
+  };
+  var shortKind = function(k){
+    k = k || '';
+    var map = {
+      '중고거래가 중앙값':'중앙', '중고가 중앙값':'중앙', '공공기관 취득가':'취득가',
+      '해외 중고 판매가 범위':'해외 범위', '중고 매물가':'매물가', '중고 호가(판매가)':'호가',
+      '중고 호가':'호가', '중고가격(3건 이내 평균 등)':'평균 등'
+    };
+    return map[k] || (k.length > 8 ? k.slice(0, 8) + '…' : k);
+  };
+  var shortNew = function(n){
+    if(!n) return '';
+    var l = n.label || n.src || '';
+    if(l.indexOf('실질 신품가') === 0) return '실질 신품가';
+    if(l.indexOf('심평원 신고 신품 최저가') === 0) return '심평원 신품 최저';
+    if(l.indexOf('메디칼') === 0 || l.indexOf('메디***') === 0) return '메디*** 신품기준가';
+    if(l.indexOf('해외 신품가') === 0) return '해외 신품가 환산';
+    if(l.indexOf('신품가격') === 0) return '나라장터 평균';
+    if(l.indexOf('신품 소비자가') === 0) return '신품 소비자가';
+    return l.length > 14 ? l.slice(0, 14) + '…' : l;
+  };
+  var discLabel = function(d){ return (d && d.y) ? '(단종 ' + d.y + '년 기준)' : '(단종)'; };
+  var codeTxt = function(c){
+    if(c === 'AVG') return '평균';
+    var legacy = {'MD':'메디***','MF':'메디***','MM':'메디***','NM':'나노***','SH':'새한***','MN':'메드***',
+                  'BJ':'번개***','NS':'네이***','NR':'네이***','OB':'온비***','G2B':'나라***','PB':'공공취**',
+                  'GM':'G마***','JN':'중고***','DG':'당근***','AU':'옥션***','HW':'해외***'};
+    if(legacy[c]) return legacy[c];
+    return maskNames(c);
+  };
+  var offerAmt = function(o){
+    if(o.v != null) return fmtWon(o.v);
+    if(o.lo != null && o.hi != null) return fmtNum(o.lo) + '~' + fmtNum(o.hi) + '원';
+    if(o.lo != null) return fmtNum(o.lo) + '원~';
+    if(o.hi != null) return '~' + fmtWon(o.hi);
+    return '미확인';
+  };
+  var offerChip = function(o){
+    var isNew = (o.k || '').indexOf('신품') === 0;
+    return '<span class="sel"><b class="sc">' + esc(codeTxt(o.c)) + '</b>' + esc(offerAmt(o)) + (isNew ? '<em>신품</em>' : '') + '</span>';
+  };
+
+  var state = { q:'', cat:'', md:false, sort:'reco', total:0, items:[], reqId:0, meta:null, expanded:false, admin:false, detailId:null, detailData:null, detailSavedMsg:'' };
+  var bootMeta = null;
+
+  /* ---------- localStorage : 최근 검색 / 최근 본 장비 (항목별 키) ---------- */
+  var RK = 'rq:', VK = 'rv:';
+  function lsAll(prefix){
+    var out = [];
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf(prefix) === 0){
+          try{ var v = JSON.parse(localStorage.getItem(k)); if(v) out.push(v); }catch(e){}
+        }
+      }
+    }catch(e){}
+    out.sort(function(a,b){ return (b.t||0) - (a.t||0); });
+    return out;
+  }
+  function saveRecentQuery(q){
+    q = (q||'').trim(); if(!q) return;
+    try{
+      localStorage.setItem(RK + q.toLowerCase(), JSON.stringify({ q:q, t:Date.now() }));
+      var list = lsAll(RK);
+      for(var i=8;i<list.length;i++){ try{ localStorage.removeItem(RK + String(list[i].q).toLowerCase()); }catch(e){} }
+    }catch(e){}
+  }
+  function saveRecentView(id, model){
+    try{
+      localStorage.setItem(VK + id, JSON.stringify({ id:id, m:model||'', t:Date.now() }));
+      var list = lsAll(VK);
+      for(var i=10;i<list.length;i++){ try{ localStorage.removeItem(VK + list[i].id); }catch(e){} }
+    }catch(e){}
+  }
+  function clearRecents(prefix){
+    try{
+      var rm = [];
+      for(var i=0;i<localStorage.length;i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf(prefix) === 0) rm.push(k);
+      }
+      rm.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+    }catch(e){}
+  }
+
+  /* ---------- 초기 meta ---------- */
+  function applyMeta(meta){
+    state.meta = meta;
+    $('stamp').textContent = (meta.generated ? meta.generated + ' 기준' : '');
+    // overview
+    var ov = $('overview');
+    if(meta.ready !== false && meta.total){
+      ov.innerHTML =
+        '<div class="ovitem"><div class="ovn">' + fmtNum(meta.total) + '</div><div class="ovl">수록 장비·모델</div></div>' +
+        '<div class="ovitem new"><div class="ovn">' + fmtNum(meta.new_priced||0) + '</div><div class="ovl">신품가 확인</div></div>' +
+        '<div class="ovitem md"><div class="ovn">' + fmtNum(meta.md_listings_approved||0) + '</div><div class="ovl">메디딜러 판매중 매물</div></div>' +
+        '<div class="ovitem used"><div class="ovn">' + fmtNum(meta.used_priced||0) + '</div><div class="ovl">중고 시세 확인</div></div>';
+      ov.hidden = false;
+    } else { ov.hidden = true; }
+    // footnote (링크는 파일에 박힌 정적 앵커 그대로 둔다)
+    $('fn-disclaimer').textContent = meta.disclaimer || '금액은 별도 표기가 없으면 부가세(VAT) 포함 기준입니다.';
+    $('fn-sources').textContent = (meta.sources || []).join(' · ');
+    // chips
+    renderChips();
+  }
+
+  function renderChips(){
+    var meta = state.meta || {total:0, categories:[]};
+    var chips = [{key:'', label:'전체', n:meta.total||0}].concat(meta.categories||[]);
+    var html = chips.map(function(c){
+      var on = (state.cat === c.key) ? ' on' : '';
+      return '<button type="button" class="chip' + on + '" data-key="' + esc(c.key) + '" role="tab" aria-selected="' + (on?'true':'false') + '">' +
+        esc(c.label || c.key) + '<span class="n">' + fmtNum(c.n||0) + '</span></button>';
+    }).join('');
+    $('chips').innerHTML = html;
+  }
+
+  /* ---------- recent block ---------- */
+  function renderRecent(){
+    var block = $('recent');
+    var rq = lsAll(RK), rv = lsAll(VK);
+    if((state.q || state.cat || state.md) || (rq.length === 0 && rv.length === 0)){
+      block.hidden = true; block.innerHTML = ''; return;
+    }
+    var html = '';
+    if(rq.length){
+      html += '<div class="rrow"><span class="rlabel">최근 검색</span>' +
+        rq.map(function(x){ return '<button type="button" class="rchip" data-rq="' + esc(x.q) + '">' + esc(x.q) + '</button>'; }).join('') +
+        '<button type="button" class="rclear" data-clear="rq">지우기</button></div>';
+    }
+    if(rv.length){
+      html += '<div class="rrow"><span class="rlabel">최근 본 장비</span>' +
+        rv.map(function(x){ return '<button type="button" class="rchip" data-rv="' + esc(x.id) + '">' + esc(x.m || ('#'+x.id)) + '</button>'; }).join('') +
+        '<button type="button" class="rclear" data-clear="rv">지우기</button></div>';
+    }
+    block.innerHTML = html; block.hidden = false;
+  }
+
+  /* ---------- search ---------- */
+  function debounce(fn, ms){ var t; return function(){ var a=arguments, self=this; clearTimeout(t); t=setTimeout(function(){ fn.apply(self,a); }, ms); }; }
+
+  function currentNote(){
+    var bits = [];
+    if(state.q) bits.push("'" + state.q + "' 검색");
+    if(state.cat) bits.push(state.cat);
+    if(state.md) bits.push('메디딜러 판매중만');
+    return bits.join(' · ');
+  }
+
+  function showLoading(on){
+    $('bar').classList.toggle('on', !!on);
+    $('results').classList.toggle('loading', !!on);
+  }
+
+  function doSearch(reset){
+    if(reset){ state.total = 0; state.items = []; state.expanded = false; }
+    var seq = ++state.reqId;
+    var offset = reset ? 0 : state.items.length;
+    var p = new URLSearchParams();
+    if(state.q) p.set('q', state.q);
+    if(state.cat) p.set('cat', state.cat);
+    if(state.md) p.set('md', '1');
+    if(state.sort && state.sort !== 'reco') p.set('sort', state.sort);
+    p.set('limit', '20'); p.set('offset', String(offset));
+    showLoading(true);
+    fetch('api/search?' + p.toString()).then(function(r){ return r.json(); }).then(function(data){
+      if(seq !== state.reqId) return;
+      if(data.ready === false){ renderError('데이터를 불러오지 못했습니다.'); return; }
+      var items = data.items || [];
+      state.items = reset ? items : state.items.concat(items);
+      state.total = data.total || 0;
+      renderRecent();
+      $('overview').hidden = !!(state.q || state.cat || state.md);
+      renderResults();
+      showLoading(false);
+    }).catch(function(){
+      if(seq !== state.reqId) return;
+      showLoading(false);
+      renderError('검색에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+
+  function renderError(msg){
+    $('rescount').textContent = '';
+    $('resnote').textContent = '';
+    $('results').innerHTML = '';
+    $('more').hidden = true;
+    var e = $('empty'); e.hidden = false;
+    e.innerHTML = '<b>' + esc(msg) + '</b>같은 검색어로 다시 시도하거나 잠시 후 다시 열어 주세요.';
+  }
+
+  function amtClass(text){ return text.length >= 13 ? ' tiny' : (text.length >= 11 ? ' rng' : ''); }
+
+  function cardHtml(it){
+    var catBits = [];
+    catBits.push('<b>' + esc(it.cat || '기타') + '</b>');
+    if(it.sub) catBits.push(esc(it.sub));
+    var top = '<div class="card-top"><div class="catline">' + catBits.join(' · ') + '</div>';
+    var md = it.md || null;
+    if(md && md.n > 0){
+      top += '<span class="badge sale">판매중' + (md.n > 1 ? ' ' + md.n : '') + '</span>';
+    } else if(md && md.sold != null){
+      top += '<span class="badge sold">판매완료</span>';
+    }
+    // 단종은 헤더에서도 바로 보이게
+    if(it.disc){
+      top += '<span class="badge disc">' + (it.disc.y ? '단종 ' + esc(it.disc.y) + '년' : '단종') + '</span>';
+    }
+    if(it.inst != null){
+      top += '<span class="badge" style="background:var(--surface2);color:var(--ink2);border:1px solid var(--line2)">설치 ' + fmtNum(it.inst) + '대</span>';
+    }
+    if(it.share != null){
+      top += '<span class="badge" style="background:var(--surface2);color:var(--ink2);border:1px solid var(--line2)">점유 ' + (Number(it.share) % 1 === 0 ? it.share : Number(it.share).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')) + '%</span>';
+    }
+    if(it.lic){
+      top += '<span class="badge" style="background:var(--surface2);color:var(--ink2);border:1px solid var(--line2)">허가 ' + esc(it.lic) + '</span>';
+    }
+    top += '</div>';
+
+    var model = '<div class="model">' + esc(it.model || '(모델명 없음)') + '</div>';
+    var mfr = '<div class="mfr">' + esc(it.mfr || '제조사 미상') + '</div>';
+
+    // three price cells
+    var mdHtml, usedHtml, newHtml;
+    if(md && md.n > 0 && md.min != null){
+      var mt = fmtWon(md.min);
+      mdHtml = '<div class="cell md"><span class="lbl"><i></i>메디딜러 판매가</span>' +
+        '<span class="amt' + amtClass(mt) + '">' + esc(mt) + '</span>' +
+        '<span class="sub">' + (md.n > 1 ? '판매중 ' + md.n + '건 최저' : '판매중') + (md.promo ? ' · 할인' : '') + '</span></div>';
+    } else if(md && md.sold != null){
+      var st = fmtWon(md.sold);
+      mdHtml = '<div class="cell md nocell"><span class="lbl"><i></i>메디딜러 판매가</span>' +
+        '<span class="amt none" style="color:var(--muted)">' + esc(st) + '</span><span class="sub">판매완료 매물가</span></div>';
+    } else {
+      mdHtml = '<div class="cell md nocell"><span class="lbl"><i></i>메디딜러 판매가</span><span class="amt none">미확인</span><span class="sub">등록 매물 없음</span></div>';
+    }
+
+    var discHtml = it.disc ? '<span class="disc">' + esc(discLabel(it.disc)) + '</span>' : '';
+    var u = it.used || null;
+    if(u && (u.v != null || u.lo != null || u.hi != null)){
+      var ut, usub;
+      var ucode = (u.code && u.code !== 'AVG') ? codeTxt(u.code) : shortSrc(u.src);
+      if(u.v != null){ ut = fmtWon(u.v); usub = ucode + (u.kind ? ' ' + shortKind(u.kind) : '') + (u.n ? ' · ' + u.n + '건' : ''); }
+      else { ut = fmtRange(u.lo, u.hi); usub = ucode + (u.kind ? ' ' + shortKind(u.kind) : ''); }
+      var ucls = 'amt' + (ut.length >= 13 ? ' tiny' : (ut.length >= 11 ? ' rng' : ''));
+      usedHtml = '<div class="cell used"><span class="lbl"><i></i>중고 시세</span>' +
+        '<span class="' + ucls + '">' + esc(ut) + '</span>' + discHtml + '<span class="sub">' + esc(usub) + '</span></div>';
+    } else {
+      usedHtml = '<div class="cell used nocell"><span class="lbl"><i></i>중고 시세</span><span class="amt none">미확인</span>' + discHtml + '<span class="sub">시세 자료 없음</span></div>';
+    }
+
+    var nw = it.new || null;
+    if(nw && (nw.v != null || nw.lo != null || nw.hi != null)){
+      var ntval = nw.v != null ? fmtWon(nw.v) : fmtRange(nw.lo, nw.hi);
+      var ncls = 'amt' + (ntval.length >= 13 ? ' tiny' : (ntval.length >= 11 ? ' rng' : ''));
+      newHtml = '<div class="cell new"><span class="lbl"><i></i>신품가</span>' +
+        '<span class="' + ncls + '">' + esc(ntval) + '</span><span class="sub">' + esc(shortNew(nw)) + '</span></div>';
+    } else {
+      newHtml = '<div class="cell new nocell"><span class="lbl"><i></i>신품가</span><span class="amt none">미확인</span><span class="sub">신품가 자료 없음</span></div>';
+    }
+
+    var metaBits = [];
+    if(it.inst != null) metaBits.push('설치 <b>' + fmtNum(it.inst) + '대</b>');
+    if(it.share != null) metaBits.push('점유 <b>' + (Number(it.share) % 1 === 0 ? it.share : Number(it.share).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')) + '%</b>');
+    if(it.lic) metaBits.push('허가 ' + esc(it.lic));
+    var meta = metaBits.length ? '<div class="card-meta"><span>' + metaBits.join('</span><span>') + '</span></div>' : '';
+
+    // 업체별 시세(이니셜) — 메디***(메디칼데포)는 맨 뒤로
+    var isDepoTxt = function(t){
+      var s = String(t || '');
+      return s.indexOf('메디칼') !== -1 || s.indexOf('메디***') === 0;
+    };
+    var offers = (it.offers || []).slice().sort(function(a, b){
+      var da = isDepoTxt(a.c || a.source || '') ? 1 : 0;
+      var db = isDepoTxt(b.c || b.source || '') ? 1 : 0;
+      return da - db;
+    });
+    var offHtml = '';
+    if(offers.length){
+      var shown = offers.slice(0, 3);
+      offHtml = '<div class="offers"><span class="olbl">타업체</span>' + shown.map(offerChip).join('') +
+        (offers.length > shown.length ? '<span class="sel rest">+' + (offers.length - shown.length) + '곳</span>' : '') + '</div>';
+    }
+
+    var mdGo = '<div style="margin-top:8px;padding-top:7px;border-top:1px dashed var(--line2);display:flex;justify-content:flex-end">' +
+      '<a href="https://medidealer.co.kr/equipment" style="font-size:11.5px;font-weight:700;color:var(--md);background:var(--md-soft);padding:4px 10px;border-radius:999px;text-decoration:none">' +
+      (md && md.n > 0 ? '메디딜러 매물 보러가기 →' : '메디딜러에서 매물 찾기 →') + '</a></div>';
+    return '<article class="card" role="button" tabindex="0" data-id="' + it.id + '">' + top + model + mfr +
+      '<div class="trio">' + newHtml + mdHtml + usedHtml + '</div>' + offHtml + meta + mdGo + '</article>';
+  }
+
+  function fitAmounts(){
+    var els = document.querySelectorAll('#results .cell .amt');
+    for(var i=0;i<els.length;i++){
+      var el = els[i];
+      if(el.classList.contains('none')) continue;
+      el.style.fontSize = '';
+      var fs = parseFloat(window.getComputedStyle(el).fontSize) || 18;
+      var guard = 0;
+      while(el.scrollWidth > el.clientWidth + 0.5 && fs > 9 && guard < 24){
+        fs -= 1; el.style.fontSize = fs + 'px'; guard++;
+      }
+    }
+  }
+
+  function renderResults(){
+    var res = $('results');
+    var note = currentNote();
+    $('rescount').textContent = '총 ' + fmtNum(state.total) + '건';
+    $('resnote').textContent = note;
+    if(state.total === 0){
+      res.innerHTML = '';
+      $('more').hidden = true;
+      var e = $('empty'); e.hidden = false;
+      e.innerHTML = '<b>검색 결과가 없습니다.</b>모델명 일부(예: HS40)나 제조사(예: 삼성메디슨), 장비 종류(예: 유방촬영)로 다시 검색해 보세요.' +
+        (state.md ? '<br>‘메디딜러 판매중만’을 끄면 더 많이 나옵니다.' : '');
+      return;
+    }
+    $('empty').hidden = true;
+    res.classList.toggle('single', state.items.length === 1);
+    res.innerHTML = state.items.map(cardHtml).join('');
+    fitAmounts();
+    var more = $('more');
+    if(state.items.length < state.total){
+      more.hidden = false;
+      more.textContent = '더 보기 (' + fmtNum(state.total - state.items.length) + '건 남음)';
+    } else { more.hidden = true; }
+  }
+
+  /* ---------- 관리자 모드 ---------- */
+  function adminStored(){ try{ return sessionStorage.getItem('admind') === '1'; }catch(e){ return false; } }
+  function syncAdminUI(){
+    ['admintoggle', 'admintoggle2'].forEach(function(id){
+      var b = $(id); if(!b) return;
+      b.classList.toggle('on', !!state.admin);
+      b.setAttribute('aria-pressed', state.admin ? 'true' : 'false');
+      b.textContent = state.admin ? '관리자 ON' : '관리자';
+    });
+  }
+  function toggleAdmin(){
+    state.admin = !state.admin;
+    try{ sessionStorage.setItem('admind', state.admin ? '1' : '0'); }catch(e){}
+    syncAdminUI();
+    if(state.detailId && !$('detail').hidden && state.detailData){
+      state.detailSavedMsg = '';
+      renderDetail(state.detailData);
+    }
+  }
+  function numOrNull(v){
+    if(v == null) return null;
+    var s = String(v).replace(/[,\s원₩]/g, '');
+    if(s === '' || s === '-') return null;
+    var n = Number(s);
+    return isFinite(n) ? Math.round(n) : null;
+  }
+  function admVal(v){ return (v == null) ? '' : String(v); }
+  function todayStr(){
+    var d = new Date();
+    var p = function(n){ return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function admField(lbl, id, v){
+    return '<label>' + esc(lbl) + '<input class="adm-in adm-num" id="' + id + '" inputmode="numeric" value="' + esc(admVal(v)) + '"></label>';
+  }
+  function admUsedRowHtml(idx, u){
+    u = u || {};
+    return '<div class="adm-item adm-used-row" data-idx="' + (idx == null ? '' : idx) + '">' +
+      '<div class="adm-it-h"><label class="adm-code-l">업체 <input class="adm-in u-code" maxlength="12" value="' + esc(u.code || '') + '" placeholder="메디***"></label>' +
+      '<span class="adm-kind">' + esc(maskNames(u.kind || (idx == null ? '관리자 입력' : ''))) + '</span>' +
+      '<button type="button" class="adm-del">삭제</button></div>' +
+      '<div class="adm-grid3">' +
+        '<label>금액<input class="adm-in adm-num u-v" inputmode="numeric" value="' + esc(admVal(u.value)) + '"></label>' +
+        '<label>최저<input class="adm-in adm-num u-lo" inputmode="numeric" value="' + esc(admVal(u.low)) + '"></label>' +
+        '<label>최고<input class="adm-in adm-num u-hi" inputmode="numeric" value="' + esc(admVal(u.high)) + '"></label>' +
+        '<label>건수<input class="adm-in adm-num u-n" inputmode="numeric" value="' + esc(admVal(u.count)) + '"></label>' +
+      '</div>' +
+      '<label class="adm-notel">비고<input class="adm-in u-note" value="' + esc(maskNames(u.note || '')) + '"></label>' +
+    '</div>';
+  }
+  function adminPanelHtml(data){
+    var h = '';
+    h += '<section class="dsec admin" id="admin-panel"><h3>관리자 편집' + (data.edited_at ? ' <span class="adm-edited">최근 수정 ' + esc(data.edited_at) + '</span>' : '') + '</h3>';
+    h += '<div class="adm-row">' +
+      '<label class="adm-chk"><input type="checkbox" id="adm-disc"' + (data.is_disc ? ' checked' : '') + '><span>단종</span></label>' +
+      '<label class="adm-inline-l">단종 기준 연도 <input class="adm-in" id="adm-disc-year" inputmode="numeric" maxlength="4" value="' + esc(data.disc_year || '') + '" placeholder="예: 2004"></label>' +
+      '</div>';
+    var nw = data.new || {};
+    h += '<div class="adm-sub">신품가 (원)</div><div class="adm-grid">' +
+      admField('실질 신품가', 'adm-new-v', nw.v) +
+      admField('최저 신품가', 'adm-new-lo', nw.lo) +
+      admField('최고 신품가', 'adm-new-hi', nw.hi) +
+      admField('추정 최저', 'adm-new-estlo', nw.est_lo) +
+      admField('추정 최고', 'adm-new-esthi', nw.est_hi) +
+      '</div>';
+    h += '<div class="adm-sub">메디딜러 판매가 (원)</div>';
+    var ls = data.listings || [];
+    if(!ls.length){
+      h += '<div class="adm-empty">등록된 메디딜러 매물이 없습니다.</div>';
+    } else {
+      h += '<div id="adm-listings">' + ls.map(function(l){
+        return '<div class="adm-item" data-lid="' + esc(l.id) + '">' +
+          '<div class="adm-it-h"><span>' + esc(l.name || l.model || '매물') + '</span><span class="adm-kind">' + (l.status === 'APPROVED' ? '판매중' : '판매완료') + (l.year ? ' · ' + l.year + '년식' : '') + '</span></div>' +
+          '<div class="adm-grid">' +
+            '<label>판매가<input class="adm-in adm-num adm-l-price" inputmode="numeric" value="' + esc(admVal(l.price)) + '"></label>' +
+            '<label>할인가(프로모션)<input class="adm-in adm-num adm-l-promo" inputmode="numeric" value="' + esc(admVal(l.promotionalPrice)) + '"></label>' +
+          '</div></div>';
+      }).join('') + '</div>';
+    }
+    h += '<div class="adm-sub">타업체 시세 (업체 표기·금액·원)</div>';
+    var used = data.used || [];
+    h += '<div id="adm-used-rows">' + used.map(function(u, i){ return admUsedRowHtml(i, u); }).join('') + '</div>';
+    h += '<button type="button" id="adm-add-used" class="adm-add">+ 업체 시세 행 추가</button>';
+    var rawEx = data.new_extra_raw || data.new_extra || [];
+    if(rawEx.length){
+      h += '<div class="adm-sub">보조 신품가</div><div id="adm-extra-rows">' + rawEx.map(function(e, i){
+        return '<div class="adm-item adm-extra-row" data-idx="' + i + '">' +
+          '<div class="adm-it-h"><span>' + (e.code ? '<span class="scode">' + esc(codeTxt(e.code)) + '</span> ' : '') + esc(maskNames(e.source || '')) + (e.date ? ' (' + esc(e.date) + ')' : '') + '</span><button type="button" class="adm-del">삭제</button></div>' +
+          '<div class="adm-grid3">' +
+            '<label>금액<input class="adm-in adm-num e-v" inputmode="numeric" value="' + esc(admVal(e.value)) + '"></label>' +
+            '<label>최저<input class="adm-in adm-num e-lo" inputmode="numeric" value="' + esc(admVal(e.low)) + '"></label>' +
+            '<label>최고<input class="adm-in adm-num e-hi" inputmode="numeric" value="' + esc(admVal(e.high)) + '"></label>' +
+          '</div></div>';
+      }).join('') + '</div>';
+    }
+    h += '<div class="adm-bar"><button type="button" id="adm-save" class="adm-save">저장</button><span id="adm-msg" class="adm-msg">' + esc(state.detailSavedMsg || '') + '</span></div>';
+    h += '</section>';
+    return h;
+  }
+  function collectAdminPayload(){
+    var data = state.detailData || {};
+    var payload = {};
+    payload.is_disc = !!($('adm-disc') && $('adm-disc').checked);
+    payload.disc_year = String(($('adm-disc-year') && $('adm-disc-year').value) || '').replace(/[^0-9]/g, '').slice(0, 4);
+    payload.new = {
+      v: numOrNull($('adm-new-v') ? $('adm-new-v').value : ''),
+      lo: numOrNull($('adm-new-lo') ? $('adm-new-lo').value : ''),
+      hi: numOrNull($('adm-new-hi') ? $('adm-new-hi').value : ''),
+      est_lo: numOrNull($('adm-new-estlo') ? $('adm-new-estlo').value : ''),
+      est_hi: numOrNull($('adm-new-esthi') ? $('adm-new-esthi').value : '')
+    };
+    var exBox = $('adm-extra-rows');
+    if(exBox){
+      var rawEx = data.new_extra_raw || data.new_extra || [];
+      var extras = [];
+      Array.prototype.forEach.call(exBox.querySelectorAll('.adm-extra-row'), function(row){
+        var i = Number(row.getAttribute('data-idx'));
+        var base = (rawEx[i] && typeof rawEx[i] === 'object') ? JSON.parse(JSON.stringify(rawEx[i])) : {};
+        var v = numOrNull(row.querySelector('.e-v').value);
+        var lo = numOrNull(row.querySelector('.e-lo').value);
+        var hi = numOrNull(row.querySelector('.e-hi').value);
+        if(v != null){ base.value = v; delete base.low; delete base.high; }
+        else if(lo != null || hi != null){ delete base.value; base.low = lo; base.high = hi; }
+        else { return; }
+        extras.push(base);
+      });
+      payload.new_extra = extras;
+    }
+    var listBox = $('adm-listings');
+    var ls = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#adm-listings .adm-item'), function(row){
+      ls.push({ id: row.getAttribute('data-lid'),
+                price: numOrNull(row.querySelector('.adm-l-price').value),
+                promotionalPrice: numOrNull(row.querySelector('.adm-l-promo').value) });
+    });
+    if(listBox || (data.listings || []).length) payload.listings = ls;
+    var used = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#adm-used-rows .adm-used-row'), function(row){
+      var idxAttr = row.getAttribute('data-idx');
+      var base;
+      if(idxAttr !== '' && data.used && data.used[Number(idxAttr)]){
+        base = JSON.parse(JSON.stringify(data.used[Number(idxAttr)]));
+      } else {
+        base = { source: '관리자 입력', kind: '관리자 입력', date: todayStr() };
+      }
+      base.code = String(row.querySelector('.u-code').value || '').trim().replace(/\s+/g, '').slice(0, 12);
+      base.value = numOrNull(row.querySelector('.u-v').value);
+      base.low = numOrNull(row.querySelector('.u-lo').value);
+      base.high = numOrNull(row.querySelector('.u-hi').value);
+      var cnt = numOrNull(row.querySelector('.u-n').value);
+      base.count = (cnt != null) ? cnt : null;
+      base.note = String(row.querySelector('.u-note').value || '').trim();
+      used.push(base);
+    });
+    payload.used = used;
+    return payload;
+  }
+  function saveAdmin(){
+    var btn = $('adm-save');
+    if(!btn || btn.disabled) return;
+    var id = state.detailId;
+    if(id == null) return;
+    var payload = collectAdminPayload();
+    btn.disabled = true; btn.textContent = '저장 중…';
+    var msg = $('adm-msg'); if(msg) msg.textContent = '';
+    fetch('api/device/' + id + '/prices', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) })
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+      .then(function(res){
+        if(!res.ok || !res.j || res.j.ok === false) throw new Error((res.j && res.j.error) || '저장 실패');
+        if(state.detailId !== id) return;
+        state.detailData = res.j.device;
+        state.detailSavedMsg = '저장됨 · ' + (res.j.edited_at || '');
+        renderDetail(state.detailData);
+        doSearch(true);
+      })
+      .catch(function(e){
+        var m = $('adm-msg');
+        if(m) m.textContent = '저장 실패: ' + (e && e.message ? e.message : '오류');
+        var b = $('adm-save');
+        if(b){ b.disabled = false; b.textContent = '저장'; }
+      });
+  }
+
+  /* ---------- detail ---------- */
+  var listScroll = 0;
+  function openDetail(id, model){
+    state.detailId = id;
+    state.detailData = null;
+    state.detailSavedMsg = '';
+    saveRecentView(id, model || '');
+    var d = $('detail');
+    listScroll = window.scrollY || 0;
+    d.hidden = false; d.setAttribute('aria-hidden','false');
+    document.body.classList.add('detail-open');
+    d.scrollTop = 0;
+    $('dbody').innerHTML = '<div class="dwrap"><div class="dsec"><div class="none-note">불러오는 중…</div></div></div>';
+    try{ history.pushState({ d:id }, '', '#d' + id); }catch(e){}
+    fetch('api/device/' + id).then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); }).then(function(data){
+      if(state.detailId !== id) return;
+      if(!data || data.ready === false) throw new Error('bad');
+      renderDetail(data);
+    }).catch(function(){
+      if(state.detailId !== id) return;
+      $('dbody').innerHTML = '<div class="dwrap"><div class="dsec"><div class="none-note">상세 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div></div></div>';
+    });
+  }
+  function closeDetail(){
+    var d = $('detail');
+    if(d.hidden) return;
+    d.hidden = true; d.setAttribute('aria-hidden','true');
+    document.body.classList.remove('detail-open');
+    state.detailId = null;
+    try{ if(location.hash) history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+    window.scrollTo(0, listScroll || 0);
+    renderRecent();
+  }
+
+  function renderDetail(data){
+    state.detailData = data;
+    var html = '';
+    // hero
+    html += '<div class="dwrap"><div class="dhero">';
+    html += '<div class="dcat">' + esc([data.cat || '기타', data.sub].filter(Boolean).join(' · ')) + '</div>';
+    html += '<h2 class="dmodel">' + esc(data.model || '(모델명 없음)') + '</h2>';
+    html += '<div class="dmfr">' + esc(data.mfr || '제조사 미상') + (data.name && data.name !== data.model ? ' · ' + esc(data.name) : '') + '</div>';
+    var pills = [];
+    if(data.listings && data.listings.some(function(l){ return l.status === 'APPROVED'; })) pills.push('<span class="pill sale">메디딜러 판매중</span>');
+    else if(data.listings && data.listings.length) pills.push('<span class="pill sold">판매완료 매물</span>');
+    if(data.disc) pills.push('<span class="pill disc">' + esc(discLabel(data.disc).replace(/[()]/g, '')) + '</span>');
+    if(data.edited_at) pills.push('<span class="pill">수정 ' + esc(String(data.edited_at).slice(5, 16)) + '</span>');
+    if(data.inst != null) pills.push('<span class="pill">설치 ' + fmtNum(data.inst) + '대</span>');
+    if(data.share != null) pills.push('<span class="pill">점유 ' + (Math.round(Number(data.share) * 100) / 100) + '%</span>');
+    if(data.lic) pills.push('<span class="pill">허가 ' + esc(data.lic) + '</span>');
+    html += '<div class="dstat">' + pills.join('') + '</div>';
+    html += '</div>';
+
+    if(state.admin) html += adminPanelHtml(data);
+
+    // ---- 메디딜러 판매가
+    var approved = (data.listings || []).filter(function(l){ return l.status === 'APPROVED'; });
+    var sold = (data.listings || []).filter(function(l){ return l.status !== 'APPROVED'; });
+    html += '<section class="dsec md"><h3>메디딜러 판매가' + (approved.length ? ' <span style="font-weight:600;color:var(--muted)">판매중 ' + approved.length + '건</span>' : '') + '</h3>';
+    if(approved.length === 0 && sold.length === 0){
+      html += '<div class="none-note">메디딜러에 등록된 매물이 없습니다. — 미확인</div>';
+    } else {
+      var renderListing = function(l){
+        var priceHtml = '';
+        if(l.promotionalPrice && l.price && l.promotionalPrice !== l.price){
+          priceHtml = '<div class="l-price">' + fmtWon(l.promotionalPrice) +
+            (l.promotionalLabel ? '<span class="promo">' + esc(l.promotionalLabel) + '</span>' : '<span class="promo">할인가</span>') +
+            '<span class="orig">' + fmtWon(l.price) + '</span></div>';
+        } else {
+          priceHtml = '<div class="l-price">' + fmtWon(l.price) + '</div>';
+        }
+        var spec = [];
+        if(l.year) spec.push(l.year + '년식');
+        if(l.grade) spec.push('등급 ' + l.grade);
+        if(l.isNewProduct) spec.push('신품');
+        else spec.push('중고');
+        if(l.operatingStatus) spec.push(esc(l.operatingStatus));
+        if(l.warranty) spec.push('보증 ' + esc(l.warranty));
+        if(l.region) spec.push(esc(l.region));
+        if(l.deliveryCondition) spec.push(esc(l.deliveryCondition));
+        if(l.viewCount != null) spec.push('조회 ' + fmtNum(l.viewCount));
+        var s = '<div class="listing">' +
+          '<div class="l-top"><span class="pill ' + (l.status === 'APPROVED' ? 'sale' : 'sold') + '">' + (l.status === 'APPROVED' ? '판매중' : '판매완료') + '</span>' +
+          (l.isNewProduct ? '<span class="pill newitem">신품</span>' : '') +
+          (l.promotionalNote ? '<span class="l-status">' + esc(l.promotionalNote) + '</span>' : '') +
+          '</div>' +
+          '<div class="l-name">' + esc(l.name) + '</div>' + priceHtml +
+          '<div class="l-spec">' + spec.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>' +
+          (l.description ? '<div class="l-desc">' + esc(l.description) + '</div>' : '') +
+          '<div class="l-link-slot" data-lid="' + esc(l.id) + '"></div>' +
+          (l.registrationNumber ? '<div class="u-note" style="margin-top:6px">관리번호 ' + esc(l.registrationNumber) + '</div>' : '') +
+          '</div>';
+        return s;
+      };
+      html += approved.map(renderListing).join('');
+      if(sold.length){
+        html += '<div class="none-note" style="margin:10px 0 6px;font-weight:700">판매완료 매물 (참고)</div>' + sold.map(renderListing).join('');
+      }
+    }
+    html += '</section>';
+
+    // ---- 국내 다른 사이트 시세 & 외국 사이트 시세 분리
+    var isForeignTxt = function(t){
+      var s = String(t || '').toLowerCase();
+      return /해외|외국|bimedis|dotmed|medwow|ebay|alibaba|strata|medicalprice|usd|\$/.test(s);
+    };
+    var isDepoSrc = function(t){
+      var s = String(t || '');
+      return s.indexOf('메디칼') !== -1 || s.indexOf('메디***') === 0;
+    };
+    var offers = (data.offers || []).slice().sort(function(a, b){
+      return (isDepoSrc(a.c || a.source || '') ? 1 : 0) - (isDepoSrc(b.c || b.source || '') ? 1 : 0);
+    });
+    var domOffers = offers.filter(function(o){ return !isForeignTxt((o.c||'') + ' ' + (o.k||'') + ' ' + (o.n||'')); });
+    var forOffers = offers.filter(function(o){ return isForeignTxt((o.c||'') + ' ' + (o.k||'') + ' ' + (o.n||'')); });
+    var used = (data.used || []).slice().sort(function(a, b){
+      return (isDepoSrc((a.source||'') + ' ' + (a.code||'')) ? 1 : 0) - (isDepoSrc((b.source||'') + ' ' + (b.code||'')) ? 1 : 0);
+    });
+    var domUsed = used.filter(function(u){ return !isForeignTxt((u.source||'') + ' ' + (u.kind||'') + ' ' + (u.note||'') + ' ' + (u.code||'')); });
+    var forUsed = used.filter(function(u){ return isForeignTxt((u.source||'') + ' ' + (u.kind||'') + ' ' + (u.note||'') + ' ' + (u.code||'')); });
+
+    var fmtUsdFromWon = function(won){
+      if(won == null || isNaN(won)) return '';
+      var usd = Math.round(Number(won) / 1380);
+      return '$' + usd.toLocaleString('en-US');
+    };
+    var renderUsedRow = function(u, isForeign){
+      var valHtml = (u.value != null) ? fmtWon(u.value) : (fmtRange(u.low, u.high) || '미확인');
+      if(isForeign){
+        var usdStr = '';
+        if(u.usd != null) usdStr = '$' + Number(u.usd).toLocaleString('en-US');
+        else if(u.value != null) usdStr = fmtUsdFromWon(u.value);
+        else if(u.low != null && u.high != null) usdStr = fmtUsdFromWon(u.low) + ' ~ ' + fmtUsdFromWon(u.high);
+        else if(u.low != null) usdStr = fmtUsdFromWon(u.low);
+        else if(u.high != null) usdStr = fmtUsdFromWon(u.high);
+        if(usdStr && valHtml !== '미확인') valHtml = usdStr + ' (' + valHtml + ')';
+        else if(usdStr) valHtml = usdStr;
+      }
+      var sub = [];
+      if(u.low != null || u.high != null){
+        if(u.value != null) sub.push('범위 ' + fmtRange(u.low, u.high) + (isForeign ? ' (' + fmtUsdFromWon(u.low) + ' ~ ' + fmtUsdFromWon(u.high) + ')' : ''));
+        else if(u.low != null && u.high != null) sub.push('범위');
+      }
+      if(u.count != null) sub.push('거래/매물 ' + fmtNum(u.count) + '건');
+      return '<div class="useditem">' +
+        '<div class="u-head"><span class="u-src">' + (u.code ? '<span class="scode">' + esc(codeTxt(u.code)) + '</span> ' : '') + esc(maskNames(u.source || '')) + '</span><span class="u-date">' + esc(u.date || '') + '</span></div>' +
+        '<div class="u-val">' + esc(valHtml) + (u.kind ? '<span class="u-kind">' + esc(maskNames(u.kind)) + '</span>' : '') + '</div>' +
+        (sub.length ? '<div class="u-range">' + esc(sub.join(' · ')) + '</div>' : '') +
+        (u.note ? '<div class="u-note">' + esc(maskNames(u.note)) + '</div>' : '') +
+        '</div>';
+    };
+
+    html += '<section class="dsec used"><h3>다른 사이트 시세 (국내)' + (data.disc ? ' <span class="disc-tag">' + esc(discLabel(data.disc)) + '</span>' : '') + '</h3>';
+    if(domOffers.length){
+      html += '<div class="sellsum"><span class="olbl">업체별</span>' + domOffers.map(offerChip).join('') + '</div>';
+    }
+    if(!domUsed.length && !domOffers.length){
+      html += '<div class="none-note">확인된 국내 다른 사이트 시세가 없습니다. — 미확인</div>';
+    } else if(domUsed.length){
+      html += domUsed.map(function(u){ return renderUsedRow(u, false); }).join('');
+    }
+    html += '</section>';
+
+    html += '<section class="dsec used used-for"><h3>외국 사이트 시세</h3>';
+    if(forOffers.length){
+      html += '<div class="sellsum"><span class="olbl">해외</span>' + forOffers.map(function(o){
+        var ch = offerChip(o);
+        var w = o.v != null ? o.v : (o.lo != null ? o.lo : o.hi);
+        if(w != null) ch = ch.replace('</span>', ' · ' + fmtUsdFromWon(w) + '</span>');
+        return ch;
+      }).join('') + '</div>';
+    }
+    if(!forUsed.length && !forOffers.length){
+      html += '<div class="none-note">확인된 외국 사이트 시세가 없습니다. — 미확인</div>';
+    } else if(forUsed.length){
+      html += forUsed.map(function(u){ return renderUsedRow(u, true); }).join('');
+    }
+    html += '</section>';
+
+    // ---- 신품가 (최저·최고가가 가장 먼저)
+    var nw = data.new || {};
+    html += '<section class="dsec new"><h3>신품가 (최저 · 최고가)</h3><div class="newbox">';
+    if(nw.v == null && nw.lo == null && nw.hi == null){
+      html += '<div class="none-note">확인된 신품가가 없습니다. — 미확인</div>';
+    } else {
+      var rngMain = (nw.lo != null || nw.hi != null) ? fmtRange(nw.lo, nw.hi) : null;
+      var main = rngMain || fmtWon(nw.v);
+      html += '<div class="nmain">' + esc(main) + '</div>';
+      html += '<div class="nlabel">' + esc(rngMain ? '신품가 최저 ~ 최고' : maskNames(String(nw.label || '신품가'))) + '</div>';
+      html += '<div class="nsub">출처: ' + esc(maskNames(String(nw.src || '—'))) + '</div>';
+      var dl = [];
+      if(nw.lo != null) dl.push(['신품 최저가', fmtWon(nw.lo)]);
+      if(nw.hi != null) dl.push(['신품 최고가', fmtWon(nw.hi)]);
+      if(nw.v != null) dl.push(['신품 대표가', fmtWon(nw.v) + (nw.label ? ' (' + maskNames(String(nw.label)) + ')' : '')]);
+      if(nw.est_lo != null || nw.est_hi != null) dl.push(['추정 신품가', fmtRange(nw.est_lo, nw.est_hi).replace('최저 ','').replace('최고 ','')]);
+      if(nw.usd != null) dl.push(['달러 표시', '$' + Number(nw.usd).toLocaleString('en-US')]);
+      if(dl.length){
+        html += '<dl class="dl">' + dl.map(function(x){ return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>';
+      }
+    }
+    var extra = data.new_extra || [];
+    if(extra.length){
+      html += '<div class="newx">' + extra.map(function(e){
+        var val = e.value != null ? fmtWon(e.value) : fmtRange(e.low, e.high);
+        return '<div><span>' + (e.code ? '<span class="scode">' + esc(codeTxt(e.code)) + '</span>' : '') + esc(maskNames(e.source || '')) + (e.date ? ' (' + esc(e.date) + ')' : '') + '</span><span>' + esc(val || '—') + '</span></div>';
+      }).join('') + '</div>';
+    }
+    html += '</div></section>';
+
+    // ---- 장비 정보
+    var rows = [];
+    var addRow = function(k, v, ifMissing){
+      if(v != null && v !== '') rows.push([k, String(v)]);
+      else if(ifMissing) rows.push([k, '미확인']);
+    };
+    addRow('대분류', data.cat);
+    addRow('소분류', data.sub);
+    addRow('제조사', data.mfr, true);
+    addRow('제조사 표기', data.name && data.name !== data.model ? data.name : '');
+    addRow('허가번호', data.lic, true);
+    addRow('심평원 신고코드', data.report_code);
+    addRow('국산/외산', data.origin);
+    addRow('세부유형', data.detail_type, true);
+    addRow('심평원 분류', [data.hira_major, data.hira_minor].filter(Boolean).join(' > '));
+    addRow('설치대수', data.inst != null ? fmtNum(data.inst) + '대' : '', true);
+    addRow('설치기관수', data.inst_orgs != null ? fmtNum(data.inst_orgs) + '기관' : '');
+    addRow('점유율', data.share != null ? data.share + '%' : '', true);
+    addRow('판매상태(조사)', data.sales_status);
+    if(data.disc) addRow('단종 여부', discLabel(data.disc).replace(/[()]/g, ''));
+    if(data.disc_src) addRow('단종 근거', data.disc_src);
+    addRow('생산 연도', data.prod_year);
+    addRow('비고', data.note);
+    html += '<section class="dsec info"><h3>장비 정보</h3><dl class="dl">' +
+      rows.map(function(x){ return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl></section>';
+
+    // ---- 출처
+    var srcs = data.sources || [];
+    if(srcs.length){
+      html += '<section class="dsec src"><h3>출처</h3><ul class="srclist">' +
+        srcs.map(function(s){ return '<li>' + esc(maskNames(s)) + '</li>'; }).join('') + '</ul></section>';
+    }
+    html += '<div class="footnote" style="padding-bottom:calc(20px + env(safe-area-inset-bottom))">' + esc(state.meta && state.meta.disclaimer ? state.meta.disclaimer : '') + '</div>';
+    html += '</div>';
+
+    $('dbody').innerHTML = html;
+
+    // 섹션 순서(대표님 지시 2026-12-17): 신품가 → 메디딜러 매물 → 중고 시세 → 장비 정보
+    var _w = $('dbody').querySelector('.dwrap');
+    var _new = _w && _w.querySelector('section.dsec.new');
+    var _md = _w && _w.querySelector('section.dsec.md');
+    if(_new && _md) _w.insertBefore(_new, _md);
+
+    // 매물 링크: 파일에 박아 둔 정적 앵커를 복제해 붙인다.
+    Array.prototype.forEach.call($('dbody').querySelectorAll('.l-link-slot'), function(slot){
+      var lid = slot.getAttribute('data-lid');
+      var srcA = document.getElementById('lnk-' + lid);
+      if(srcA){
+        var a = srcA.cloneNode(true);
+        a.removeAttribute('id');
+        a.className = 'l-link';
+        a.textContent = '메디딜러 매물 보기 →';
+        slot.appendChild(a);
+      } else {
+        // 앱 링크 100개 제한 밖의 매물: 메디딜러 매물 목록(정적 링크)으로 안내
+        var g = document.getElementById('lnk-all');
+        if(g){
+          var a2 = g.cloneNode(true);
+          a2.removeAttribute('id');
+          a2.className = 'l-link ghost';
+          a2.textContent = '메디딜러 매물 목록에서 보기 →';
+          slot.appendChild(a2);
+        }
+      }
+    });
+  }
+
+  /* ---------- events ---------- */
+  function setQueryInput(v){ $('q').value = v; $('clearq').hidden = !v; }
+  function runFromInput(){ state.q = $('q').value.trim(); state.cat = state.cat; doSearch(true); }
+  var debouncedInput = debounce(function(){ state.q = $('q').value.trim(); doSearch(true); }, 160);
+
+  $('q').addEventListener('input', function(){
+    $('clearq').hidden = !$('q').value;
+    debouncedInput();
+  });
+  $('searchform').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    state.q = $('q').value.trim();
+    saveRecentQuery(state.q);
+    doSearch(true);
+    $('q').blur();
+  });
+  $('clearq').addEventListener('click', function(){
+    setQueryInput(''); state.q = ''; doSearch(true); $('q').focus();
+  });
+  $('chips').addEventListener('click', function(ev){
+    var b = ev.target.closest('.chip'); if(!b) return;
+    state.cat = b.getAttribute('data-key') || '';
+    renderChips(); doSearch(true);
+  });
+  $('mdonly').addEventListener('change', function(){ state.md = this.checked; doSearch(true); });
+  $('sort').addEventListener('change', function(){ state.sort = this.value; doSearch(true); });
+  $('more').addEventListener('click', function(){ doSearch(false); });
+
+  $('results').addEventListener('click', function(ev){
+    if(ev.target.closest('a')) return;
+    var c = ev.target.closest('.card'); if(!c) return;
+    var id = c.getAttribute('data-id');
+    var modelEl = c.querySelector('.model');
+    if(state.q) saveRecentQuery(state.q);
+    openDetail(Number(id), modelEl ? modelEl.textContent : '');
+  });
+  $('results').addEventListener('keydown', function(ev){
+    if(ev.key === 'Enter' || ev.key === ' '){
+      var c = ev.target.closest('.card'); if(!c) return;
+      ev.preventDefault(); c.click();
+    }
+  });
+  $('recent').addEventListener('click', function(ev){
+    var rqBtn = ev.target.closest('[data-rq]');
+    if(rqBtn){
+      var q = rqBtn.getAttribute('data-rq');
+      setQueryInput(q); state.q = q; saveRecentQuery(q); doSearch(true); return;
+    }
+    var rvBtn = ev.target.closest('[data-rv]');
+    if(rvBtn){ openDetail(Number(rvBtn.getAttribute('data-rv')), rvBtn.textContent); return; }
+    var clr = ev.target.closest('[data-clear]');
+    if(clr){ clearRecents(clr.getAttribute('data-clear') === 'rq' ? RK : VK); renderRecent(); }
+  });
+  $('admintoggle').addEventListener('click', toggleAdmin);
+  $('admintoggle2').addEventListener('click', toggleAdmin);
+  $('dbody').addEventListener('click', function(ev){
+    var del = ev.target.closest('.adm-del');
+    if(del){ var item = del.closest('.adm-item'); if(item && item.parentNode) item.parentNode.removeChild(item); return; }
+    if(ev.target.closest('#adm-add-used')){
+      var box = $('adm-used-rows'); if(!box) return;
+      var wrap = document.createElement('div');
+      wrap.innerHTML = admUsedRowHtml(null, null);
+      var row = wrap.firstElementChild;
+      if(row){ box.appendChild(row); var inp = row.querySelector('.u-code'); if(inp) inp.focus(); }
+      return;
+    }
+    if(ev.target.closest('#adm-save')){ saveAdmin(); return; }
+  });
+  $('back').addEventListener('click', function(){ 
+    try{ if(history.state && history.state.d){ history.back(); } else { closeDetail(); } }catch(e){ closeDetail(); }
+  });
+  window.addEventListener('resize', debounce(function(){ if(!$('detail').hidden) return; if(state.total>0) renderResults(); }, 250));
+  window.addEventListener('popstate', function(){
+    if(!$('detail').hidden) closeDetail();
+    else if(location.hash && location.hash.indexOf('#d') === 0){
+      var id = Number(location.hash.slice(2));
+      if(id) openDetail(id, '');
+    }
+  });
+
+  /* ---------- boot ---------- */
+  function boot(){
+    state.admin = adminStored();
+    syncAdminUI();
+    var init = (window.initialData && window.initialData.app) ? window.initialData : null;
+    if(init){
+      applyMeta(init);
+      renderRecent();
+      if(!init.ready){
+        $('empty').hidden = false;
+        $('empty').innerHTML = '<b>데이터를 준비 중입니다.</b>잠시 후 다시 열어 주세요.';
+        return;
+      }
+      doSearch(true);
+      if(location.hash && location.hash.indexOf('#d') === 0){
+        var hid = Number(location.hash.slice(2));
+        if(hid) openDetail(hid, '');
+      }
+    } else {
+      fetch('api/load').then(function(r){ return r.json(); }).then(function(meta){
+        applyMeta(meta);
+        renderRecent();
+        doSearch(true);
+        if(location.hash && location.hash.indexOf('#d') === 0){
+          var id = Number(location.hash.slice(2));
+          if(id) openDetail(id, '');
+        }
+      }).catch(function(){
+        applyMeta({ready:false, total:0, categories:[], generated:''});
+        renderError('데이터를 불러오지 못했습니다.');
+      });
+    }
+  }
+  boot();
+})();
+</script>
+
+<script>
+(function(){
+  var m = document.getElementById('partnerModal');
+  var openBtns = [document.getElementById('partnerInfoBtn')].concat(Array.prototype.slice.call(document.querySelectorAll('.partner-open')));
+  openBtns.forEach(function(b){ if(b) b.addEventListener('click', function(){ m.hidden = false; }); });
+  var c = document.getElementById('partnerModalClose');
+  if(c) c.addEventListener('click', function(){ m.hidden = true; });
+  if(m) m.addEventListener('click', function(ev){ if(ev.target === m) m.hidden = true; });
+})();
+</script>
+
+
+<script>
+(function(){
+  var km = document.getElementById('kakaoModal');
+  var kb = document.getElementById('kakaoFabBtn');
+  var kc = document.getElementById('kakaoModalClose');
+  if(kb) kb.addEventListener('click', function(){ km.hidden = false; });
+  if(kc) kc.addEventListener('click', function(){ km.hidden = true; });
+  if(km) km.addEventListener('click', function(ev){ if(ev.target === km) km.hidden = true; });
+})();
+</script>
+
+
+<script>
+(function(){
+  var gc = document.getElementById('kakaoGreetCard');
+  var gclose = document.getElementById('kgCloseBtn');
+  var gopen = document.getElementById('kgOpenBtn');
+  var km = document.getElementById('kakaoModal');
+  if(gclose) gclose.addEventListener('click', function(ev){ ev.stopPropagation(); gc.hidden = true; });
+  if(gopen && km) gopen.addEventListener('click', function(){ km.hidden = false; });
+})();
+</script>
+
+</body>
+</html>
