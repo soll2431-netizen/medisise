@@ -1372,6 +1372,118 @@ a.pill-link:active{transform:scale(.97)}
 .footnote a.adm-foot-link{color:var(--muted) !important;font-weight:500 !important;font-size:12.5px !important}
 .footnote a.adm-foot-link:hover{color:var(--accent) !important}
 
+/* =====================================================================
+   v11 (2026-12-18): 헤더 확대 · 검색창 강조 · 헤더 관리자 링크 · 순위 패널
+   ===================================================================== */
+
+/* ---------- 23. 헤더: '메디시세' 크게 + 작은 라벨 + 한 줄 카피 ---------- */
+.hero-strip .htitle{font-size:38px !important;gap:12px !important;align-items:baseline !important;line-height:1.08 !important}
+.hero-strip .htitle .hbrand{font-size:38px !important;line-height:1.08 !important}
+.hero-strip .htitle .htitle-sub{
+  font-size:15px !important;font-weight:600 !important;color:rgba(255,255,255,.82) !important;opacity:1 !important;
+  padding-left:12px !important;margin-left:0 !important;border-left:1.5px solid rgba(255,255,255,.45);
+}
+.hero-strip .hsub{font-size:17px !important;font-weight:600 !important;color:rgba(255,255,255,.95) !important;margin-top:7px !important}
+.hero-strip .hadmin{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:13.5px !important;font-weight:700 !important;line-height:1.2;
+  color:#fff !important;text-decoration:none !important;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.42);
+  border-radius:999px;padding:4px 14px;white-space:nowrap;
+  transition:background .12s ease;
+}
+.hero-strip .hadmin:hover{background:rgba(255,255,255,.28)}
+@media (max-width:640px){
+  .hero-strip .htitle{font-size:28px !important;gap:8px !important;flex-wrap:wrap !important}
+  .hero-strip .htitle .hbrand{font-size:28px !important}
+  .hero-strip .htitle .htitle-sub{font-size:12.5px !important;padding-left:9px !important;border-left-width:1px !important}
+  .hero-strip .hsub{font-size:13.5px !important;margin-top:5px !important}
+  .hero-strip .hadmin{font-size:12.5px !important;padding:3px 11px}
+}
+
+/* ---------- 24. 검색창: 크기는 살짝만, 테두리·대비·포커스 링으로 눈에 띄게 ---------- */
+.searchrow .searchbox{
+  height:56px !important;border:2px solid #1e3a8a !important;border-radius:16px !important;
+  padding:0 0 0 16px !important;gap:10px !important;
+  box-shadow:0 6px 18px rgba(37,99,235,.10) !important;
+}
+.searchrow .searchbox:focus-within{
+  border-color:var(--accent) !important;
+  box-shadow:0 0 0 4px rgba(59,130,246,.20), 0 6px 20px rgba(37,99,235,.12) !important;
+}
+.searchrow .searchbox svg{width:24px !important;height:24px !important;color:#1e3a8a !important}
+.searchrow #q{font-size:17px !important;font-weight:600 !important}
+.searchrow #q::placeholder{font-size:16.5px !important;color:#334155 !important;opacity:.9 !important;font-weight:500 !important}
+.searchrow .searchbtn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  height:100% !important;padding:0 22px !important;margin:0 !important;
+  border:0 !important;border-radius:0 14px 14px 0 !important;
+  background:var(--accent) !important;color:#fff !important;
+  font-size:15.5px !important;font-weight:800 !important;letter-spacing:.02em;cursor:pointer;
+  box-shadow:none !important;transition:background .12s ease;
+}
+.searchrow .searchbtn:hover{background:#1d4ed8 !important}
+.searchrow .searchbtn:active{transform:scale(.98)}
+.search-hint{font-size:13px;color:var(--muted);margin:8px 4px 0;font-weight:500;line-height:1.45}
+.search-hint b{color:var(--ink2);font-weight:700}
+@media (max-width:640px){
+  .searchrow .searchbox{height:52px !important;padding:0 0 0 12px !important;gap:8px !important;border-radius:14px !important}
+  .searchrow .searchbox svg{width:22px !important;height:22px !important}
+  .searchrow #q{font-size:15.5px !important}
+  .searchrow #q::placeholder{font-size:16px !important}
+  .searchrow .searchbtn{padding:0 14px !important;font-size:14.5px !important;border-radius:0 12px 12px 0 !important}
+  .search-hint{font-size:12px;margin-top:6px}
+}
+
+/* ---------- 25. 상세 배지(설치대수·점유율) 클릭 → 같은 분류 순위 패널 ---------- */
+.pill-rank{cursor:pointer;font-family:inherit;transition:background .12s ease, border-color .12s ease, transform .1s ease}
+.pill-rank:hover{border-color:var(--accent) !important;color:var(--accent) !important}
+.pill-rank:active{transform:scale(.97)}
+
+.rank-bg{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.rank-bg[hidden]{display:none !important}
+.rank-card{width:min(780px,100%);max-height:86vh;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px rgba(15,23,42,.30);padding:18px 20px 14px;display:flex;flex-direction:column;box-sizing:border-box}
+.rank-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rank-kicker{font-size:12.5px;color:var(--muted);font-weight:600}
+.rank-title{margin:2px 0 0;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.rank-close{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink2);font-size:15px;font-weight:700;cursor:pointer;line-height:1}
+.rank-close:hover{background:var(--line2)}
+.rank-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.rank-sortlbl{font-size:12.5px;color:var(--muted);font-weight:700}
+.rank-toggle{border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.rank-toggle.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.rank-cur{margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:600}
+.rank-scroll{overflow-y:auto;border:1px solid var(--line2);border-radius:12px;position:relative;min-height:120px}
+.rank-row{display:grid;grid-template-columns:50px minmax(0,1fr) 128px 84px 74px;gap:6px;align-items:center;padding:8px 12px;font-size:13.5px;border-bottom:1px solid var(--line2);background:var(--surface);color:var(--ink)}
+.rank-row:last-child{border-bottom:0}
+.rank-row.rank-hd{position:sticky;top:0;z-index:1;background:var(--surface2);font-size:12px;font-weight:700;color:var(--muted)}
+.rank-row > span{min-width:0}
+.rk-no{text-align:center;font-family:'Barlow Condensed','Pretendard',sans-serif;font-weight:700;font-size:15px;color:var(--ink2)}
+.rk-model{font-weight:700;overflow-wrap:anywhere;line-height:1.3}
+.rk-mfr{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-inst,.rk-share{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.rank-row.rank-hd .rk-inst,.rank-row.rank-hd .rk-share{text-align:right}
+.rank-row.is-cur{background:var(--accent-soft)}
+.rank-row.is-cur .rk-model{color:var(--accent)}
+.rk-now{display:inline-block;margin-left:6px;font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:var(--accent);border-radius:999px;padding:1px 6px;vertical-align:1px;white-space:nowrap}
+.rank-more{margin-top:10px;height:40px;border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer}
+.rank-more:hover{background:var(--line2)}
+@media (max-width:640px){
+  .rank-bg{padding:10px}
+  .rank-card{padding:14px 12px 10px;max-height:90vh;border-radius:16px}
+  .rank-title{font-size:17px}
+  .rank-row{grid-template-columns:26px minmax(0,1fr) 58px 44px 42px;gap:4px;padding:7px 6px;font-size:12px}
+  .rank-row.rank-hd{font-size:10.5px}
+  .rk-no{font-size:12px}
+  .rk-mfr{font-size:10.5px}
+  .rk-inst,.rk-share{font-size:11px}
+  .rank-cur{margin-left:0;width:100%}
+  .rank-toggle{font-size:12px;padding:5px 10px}
+}
+
+/* 헤더 오른쪽 버튼줄(메디딜러 → / 관리자) 간격을 촘촘히 */
+.hero-strip > div[style*="flex-direction:column"]{gap:4px !important}
+
 </style>
 </head>
 <body>
@@ -1442,7 +1554,7 @@ a.pill-link:active{transform:scale(.97)}
           <div class="hero-logo-box"><img src="logo.png" alt="메디시세"></div>
           <div class="htxt">
             <div class="htitle"><span class="hbrand">메디시세</span><span class="htitle-sub">의료기기 시세검색기</span></div>
-            <div class="hsub">신품부터 중고까지, 의료기기 시세를 한눈에 확인하세요</div>
+            <div class="hsub">의료기기 시세를 한눈에 — 신품가부터 중고 시세까지</div>
             <div class="htags">
               <span class="hdate"><span id="stamp"></span></span>
               <span class="hsrc">출처 · 심평원·식약처 기준</span>
@@ -1451,6 +1563,7 @@ a.pill-link:active{transform:scale(.97)}
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
           <a class="hcta" href="https://medidealer.co.kr/">메디딜러 →</a>
+          <a class="hadmin" href="admin.html" rel="nofollow" title="메디시세 관리자">관리자</a>
           <button type="button" id="admintoggle" class="admtoggle" aria-pressed="false" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3);font-size:11px;padding:3px 9px">관리자</button>
         </div>
       </div>
@@ -1460,8 +1573,10 @@ a.pill-link:active{transform:scale(.97)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
         <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="모델명·제조사·장비명 검색 (예: HS40, 유방촬영)" aria-label="의료기기 검색">
         <button type="button" id="clearq" hidden aria-label="검색어 지우기">✕</button>
+        <button type="submit" id="searchbtn" class="searchbtn" aria-label="검색">검색</button>
       </div>
     </form>
+    <div class="search-hint"><b>14,196</b>개 모델을 모델명·제조사로 검색 — 모델명을 몰라도 장비 종류(예: 유방촬영)로 찾아볼 수 있어요.</div>
   </div>
 
   <div class="chips-row"><div class="chips" id="chips" role="tablist" aria-label="카테고리"></div></div>
@@ -1545,7 +1660,7 @@ a.pill-link:active{transform:scale(.97)}
     </aside>
   </div>
 
-  <div class="footnote" id="footnote"><span id="fn-disclaimer"></span><br>데이터 출처: <span id="fn-sources"></span><br><a id="lnk-home" href="https://medidealer.co.kr/">메디딜러 홈페이지</a> · <a id="lnk-all" href="https://medidealer.co.kr/equipment">등록 매물 전체 보기</a> · <a class="adm-foot-link" href="admin.html" rel="nofollow">관리자</a></div>
+  <div class="footnote" id="footnote"><span id="fn-disclaimer"></span><br>데이터 출처: <span id="fn-sources"></span><br><a id="lnk-home" href="https://medidealer.co.kr/">메디딜러 홈페이지</a> · <a id="lnk-all" href="https://medidealer.co.kr/equipment">등록 매물 전체 보기</a></div>
 </main>
 
 <section id="detail" class="detail" hidden aria-hidden="true">
@@ -1820,6 +1935,48 @@ a.pill-link:active{transform:scale(.97)}
       }
     }catch(e){}
     return origFetch(url, opts);
+  };
+
+  /* 허가번호 배지 → 식약처 의료기기안심책방 '품목·업체검색' 딥링크 (2026-12-18 실제 브라우저로 검증) */
+  window.licSearchUrl = function(lic){
+    var v = String(lic == null ? '' : lic).trim();
+    return 'https://emedi.mfds.go.kr/search/data/MNU20237?itemNoFullname=' + encodeURIComponent(v) +
+      '&searchYn=true&searchOn=Y&tabGubun=1&chkList=1';
+  };
+
+  /* 상세 설치대수·점유율 순위: 같은 분류(data.sub 있으면 sub, 없으면 data.cat) 모델 전체 */
+  window.medisiseRank = function(id, by){
+    if(!recs.length) return null;
+    var cur = null, i;
+    for(i=0;i<recs.length;i++){ if(recs[i][0] === id){ cur = recs[i]; break; } }
+    if(!cur) return null;
+    var sub = P(cur[4]), cat = P(cur[3]);
+    var useSub = !!sub;
+    var scopeName = sub || cat;
+    var list = [];
+    for(i=0;i<recs.length;i++){
+      var r = recs[i];
+      if(useSub ? (P(r[4]) === sub) : (P(r[3]) === cat)) list.push(r);
+    }
+    var isShare = (by === 'share');
+    var valOf = function(r){ return isShare ? r[6] : r[5]; };
+    var nameOf = function(r){ return r[1] || ''; };
+    list.sort(function(a, b){
+      var av = valOf(a), bv = valOf(b);
+      if(av == null && bv == null) return nameOf(a).localeCompare(nameOf(b), 'ko');
+      if(av == null) return 1;
+      if(bv == null) return -1;
+      if(bv !== av) return bv - av;
+      return nameOf(a).localeCompare(nameOf(b), 'ko');
+    });
+    var out = [], rank = 0, curRank = 0, curPos = 0;
+    for(i=0;i<list.length;i++){
+      var rr = list[i], v = valOf(rr);
+      if(v != null) rank++;
+      if(rr[0] === id){ curRank = (v != null) ? rank : 0; curPos = i + 1; }
+      out.push({id: rr[0], model: rr[1] || '', mfr: P(rr[2]), inst: rr[5], share: rr[6], rank: (v != null ? rank : null), cur: (rr[0] === id)});
+    }
+    return {scope: scopeName, scopeKind: useSub ? 'sub' : 'cat', by: by, total: out.length, withValue: rank, currentRank: curRank, currentPos: curPos, items: out};
   };
 })();
 
@@ -2117,7 +2274,7 @@ a.pill-link:active{transform:scale(.97)}
     var metaBits = [];
     if(it.inst != null) metaBits.push('설치 <b>' + fmtNum(it.inst) + '대</b>');
     if(it.share != null) metaBits.push('점유 <b>' + (Number(it.share) % 1 === 0 ? it.share : Number(it.share).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')) + '%</b>');
-    if(it.lic) metaBits.push('<a class="lic-link" href="https://emedi.mfds.go.kr" target="_blank" rel="noopener" title="식약처 의료기기 허가 조회(의료기기 안심책방)">허가 ' + esc(it.lic) + '</a>');
+    if(it.lic) metaBits.push('<a class="lic-link" href="' + esc(window.licSearchUrl(it.lic)) + '" target="_blank" rel="noopener" title="식약처 의료기기안심책방 품목·업체검색에서 허가번호 조회">허가 ' + esc(it.lic) + '</a>');
     var meta = metaBits.length ? '<div class="card-meta"><span>' + metaBits.join('</span><span>') + '</span></div>' : '';
 
     // 업체별 시세(이니셜) — 메디***(메디칼데포)는 맨 뒤로
@@ -2435,9 +2592,9 @@ a.pill-link:active{transform:scale(.97)}
     else if(data.listings && data.listings.length) pills.push('<span class="pill sold">판매완료 매물</span>');
     if(data.disc) pills.push('<span class="pill disc">' + esc(discLabel(data.disc).replace(/[()]/g, '')) + '</span>');
     if(data.edited_at) pills.push('<span class="pill">수정 ' + esc(String(data.edited_at).slice(5, 16)) + '</span>');
-    if(data.inst != null) pills.push('<span class="pill">설치 ' + fmtNum(data.inst) + '대</span>');
-    if(data.share != null) pills.push('<span class="pill">점유 ' + (Math.round(Number(data.share) * 100) / 100) + '%</span>');
-    if(data.lic) pills.push('<a class="pill pill-link lic-link" href="https://emedi.mfds.go.kr" target="_blank" rel="noopener" title="식약처 의료기기 허가 조회(의료기기 안심책방)">허가 ' + esc(data.lic) + '</a>');
+    if(data.inst != null) pills.push('<button type="button" class="pill pill-rank" data-rank="inst" data-did="' + esc(data.id) + '" title="같은 분류 설치대수 순위 보기">설치 ' + fmtNum(data.inst) + '대</button>');
+    if(data.share != null) pills.push('<button type="button" class="pill pill-rank" data-rank="share" data-did="' + esc(data.id) + '" title="같은 분류 점유율 순위 보기">점유 ' + (Math.round(Number(data.share) * 100) / 100) + '%</button>');
+    if(data.lic) pills.push('<a class="pill pill-link lic-link" href="' + esc(window.licSearchUrl(data.lic)) + '" target="_blank" rel="noopener" title="식약처 의료기기안심책방 품목·업체검색에서 허가번호 조회">허가 ' + esc(data.lic) + '</a>');
     html += '<div class="dstat">' + pills.join('') + '</div>';
     html += '</div>';
 
@@ -2960,6 +3117,140 @@ a.pill-link:active{transform:scale(.97)}
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+</script>
+<script>
+/* 메디시세 상세: '설치 N대' / '점유 X%' 배지를 누르면 같은 분류 모델 순위 패널 (2026-12-18)
+   데이터는 core.json(셔플 없이 전체 recs)을 shim 의 window.medisiseRank 로 계산한다. */
+(function(){
+  'use strict';
+  var state = { did: null, by: 'inst', limit: 30, data: null };
+
+  function fmtNum(n){ return (n == null) ? '—' : Number(n).toLocaleString('ko-KR'); }
+  function fmtShare(v){
+    if(v == null) return '—';
+    var n = Math.round(Number(v) * 100) / 100;
+    return n + '%';
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+
+  function ensureModal(){
+    if(document.getElementById('rankModal')) return;
+    var d = document.createElement('div');
+    d.id = 'rankModal';
+    d.className = 'rank-bg';
+    d.hidden = true;
+    d.innerHTML =
+      '<div class="rank-card" role="dialog" aria-modal="true" aria-label="같은 분류 순위">' +
+        '<div class="rank-head">' +
+          '<div><div class="rank-kicker" id="rankScope"></div><h3 class="rank-title" id="rankTitle">순위</h3></div>' +
+          '<button type="button" class="rank-close" id="rankClose" aria-label="닫기">✕</button>' +
+        '</div>' +
+        '<div class="rank-tools">' +
+          '<span class="rank-sortlbl">정렬</span>' +
+          '<button type="button" class="rank-toggle" data-by="inst">설치대수 많은 순</button>' +
+          '<button type="button" class="rank-toggle" data-by="share">점유율 높은 순</button>' +
+          '<span class="rank-cur" id="rankCur"></span>' +
+        '</div>' +
+        '<div class="rank-scroll" id="rankScroll">' +
+          '<div class="rank-row rank-hd"><span class="rk-no">순위</span><span class="rk-model">모델명</span><span class="rk-mfr">제조사</span><span class="rk-inst">설치대수</span><span class="rk-share">점유율</span></div>' +
+          '<div id="rankRows"></div>' +
+        '</div>' +
+        '<button type="button" class="rank-more" id="rankMore" hidden></button>' +
+      '</div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function(ev){ if(ev.target === d) close(); });
+    document.getElementById('rankClose').addEventListener('click', close);
+    document.getElementById('rankMore').addEventListener('click', function(){
+      state.limit += 30; renderRows();
+    });
+    var toggles = d.querySelectorAll('.rank-toggle');
+    for(var i=0;i<toggles.length;i++){
+      (function(b){
+        b.addEventListener('click', function(){
+          state.by = b.getAttribute('data-by');
+          state.limit = 30;
+          openData();
+        });
+      })(toggles[i]);
+    }
+    document.addEventListener('keydown', function(ev){
+      if(ev.key === 'Escape' && !d.hidden) close();
+    });
+  }
+
+  function close(){
+    var d = document.getElementById('rankModal');
+    if(d) d.hidden = true;
+  }
+
+  function openData(){
+    var r = (window.medisiseRank ? window.medisiseRank(state.did, state.by) : null);
+    if(!r){
+      alert('순위 정보를 불러오지 못했습니다.');
+      return;
+    }
+    state.data = r;
+    if(state.limit < 30) state.limit = 30;
+    if(r.currentPos && state.limit < r.currentPos) state.limit = r.currentPos;
+    document.getElementById('rankScope').textContent = (r.scopeKind === 'sub' ? '같은 분류 · ' : '같은 카테고리 · ') + r.scope;
+    document.getElementById('rankTitle').textContent = r.scope + ' ' + (state.by === 'share' ? '점유율 순위' : '설치대수 순위');
+    var toggles = document.querySelectorAll('#rankModal .rank-toggle');
+    for(var i=0;i<toggles.length;i++){
+      toggles[i].classList.toggle('on', toggles[i].getAttribute('data-by') === state.by);
+    }
+    var curEl = document.getElementById('rankCur');
+    curEl.textContent = '현재 모델 ' + (r.currentRank || r.currentPos) + '위 / ' + r.total + '개 모델';
+    var d = document.getElementById('rankModal');
+    d.hidden = false;
+    renderRows();
+    setTimeout(function(){
+      var box = document.getElementById('rankScroll');
+      if(!box) return;
+      var cur = box.querySelector('.rank-row.is-cur');
+      if(cur) box.scrollTop = Math.max(0, cur.offsetTop - box.clientHeight / 2 + cur.offsetHeight / 2);
+    }, 40);
+  }
+
+  function renderRows(){
+    var r = state.data;
+    if(!r) return;
+    var rowsEl = document.getElementById('rankRows');
+    if(!rowsEl) return;
+    var items = r.items.slice(0, state.limit);
+    rowsEl.innerHTML = items.map(function(it){
+      return '<div class="rank-row' + (it.cur ? ' is-cur' : '') + '">' +
+        '<span class="rk-no">' + (it.rank != null ? it.rank : '—') + '</span>' +
+        '<span class="rk-model" title="' + esc(it.model) + '">' + esc(it.model) + (it.cur ? '<em class="rk-now">현재</em>' : '') + '</span>' +
+        '<span class="rk-mfr">' + esc(it.mfr || '—') + '</span>' +
+        '<span class="rk-inst">' + (it.inst != null ? fmtNum(it.inst) : '—') + '</span>' +
+        '<span class="rk-share">' + fmtShare(it.share) + '</span>' +
+      '</div>';
+    }).join('');
+    var more = document.getElementById('rankMore');
+    if(r.items.length > state.limit){
+      more.hidden = false;
+      more.textContent = '더 보기 (' + (r.items.length - state.limit).toLocaleString('ko-KR') + '개 더)';
+    } else {
+      more.hidden = true;
+    }
+  }
+
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.pill-rank') : null;
+    if(!b) return;
+    ev.preventDefault();
+    ensureModal();
+    state.did = Number(b.getAttribute('data-did'));
+    state.by = (b.getAttribute('data-rank') === 'share') ? 'share' : 'inst';
+    state.limit = 30;
+    openData();
+  });
 })();
 
 </script>

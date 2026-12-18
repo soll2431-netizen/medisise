@@ -189,9 +189,33 @@ a{color:var(--accent)}
   .dc-cell span{font-size:11px}
   .ltable{min-width:520px}
 }
+/* ---------- 관리자 잠금 (2026-12-18) ---------- */
+body.locked .ahead, body.locked main.awrap{display:none !important}
+.admin-lock{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(900px 420px at 12% -8%, rgba(79,70,229,.08), transparent 60%),radial-gradient(800px 420px at 100% 0%, rgba(14,165,233,.08), transparent 55%),var(--bg);z-index:100}
+.admin-lock[hidden]{display:none !important}
+.alock-card{width:min(380px,100%);background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 34px rgba(15,23,42,.10);padding:26px 24px 22px;text-align:center;box-sizing:border-box}
+.alock-logo{width:54px;height:54px;border-radius:16px;margin:0 auto 12px;overflow:hidden;display:block}
+.alock-title{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.alock-sub{font-size:13.5px;color:var(--muted);margin-top:5px}
+.alock-in{width:100%;height:50px;margin-top:18px;padding:0 14px;border:2px solid #1e3a8a;border-radius:12px;background:var(--surface);color:var(--ink);font-size:17px;font-weight:600;outline:0;box-sizing:border-box}
+.alock-in:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(59,130,246,.18)}
+.alock-btn{width:100%;height:48px;margin-top:10px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+.alock-btn:hover{filter:brightness(.95)}
+.alock-msg{min-height:20px;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--danger,#dc2626)}
 </style>
 </head>
-<body>
+<body class="locked">
+
+<div id="adminLock" class="admin-lock" role="dialog" aria-modal="true" aria-label="관리자 비밀번호">
+  <div class="alock-card">
+    <img class="alock-logo" src="logo.png" alt="메디시세">
+    <div class="alock-title">메디시세 관리자</div>
+    <div class="alock-sub">관리자 비밀번호를 입력해 주세요.</div>
+    <input id="adminPw" type="password" class="alock-in" autocomplete="off" placeholder="비밀번호" aria-label="관리자 비밀번호">
+    <button type="button" id="adminGo" class="alock-btn">들어가기</button>
+    <div id="adminMsg" class="alock-msg" aria-live="polite"></div>
+  </div>
+</div>
 
 <header class="ahead">
   <div class="awrap ahead-in">
@@ -539,13 +563,106 @@ a{color:var(--accent)}
     $('deviceMore').addEventListener('click', function(){ deviceLimit += 24; renderDevices(); });
   }
 
-  /* ---------- boot ---------- */
-  renderTabs();
-  showTab();
-  window.addEventListener('hashchange', showTab);
-  bindBrands();
-  loadTraffic();
-  loadCore();
+  /* ---------- 관리자 잠금 (2026-12-18): 비밀번호는 SHA-256 해시로만 비교, 통과 상태는 sessionStorage ---------- */
+  var ADMIN_HASH = 'c3d6bdb9f956f32d87363e88dba30f14512f48b1a5588eb3979bc9d37a13bbff';
+  function sha256Fallback(ascii){
+    function rr(v, a){ return (v >>> a) | (v << (32 - a)); }
+    var mp = Math.pow, maxWord = mp(2, 32), lp = 'length', i, j, result = '';
+    var words = [], bitLen = ascii[lp] * 8;
+    var hash = sha256Fallback.h = sha256Fallback.h || [];
+    var k = sha256Fallback.k = sha256Fallback.k || [];
+    var pc = k[lp], comp = {};
+    for(var cand = 2; pc < 64; cand++){
+      if(!comp[cand]){
+        for(i = 0; i < 313; i += cand) comp[i] = cand;
+        hash[pc] = (mp(cand, .5) * maxWord) | 0;
+        k[pc++] = (mp(cand, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += '\x80';
+    while(ascii[lp] % 64 - 56) ascii += '\x00';
+    for(i = 0; i < ascii[lp]; i++){
+      j = ascii.charCodeAt(i);
+      if(j >> 8) return '';
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words[lp]] = (bitLen / maxWord) | 0;
+    words[words[lp]] = bitLen;
+    for(j = 0; j < words[lp];){
+      var w = words.slice(j, j += 16);
+      var oldHash = hash;
+      hash = hash.slice(0, 8);
+      for(i = 0; i < 64; i++){
+        var w15 = w[i - 15], w2 = w[i - 2];
+        var a = hash[0], e = hash[4];
+        var t1 = (hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & hash[3]) ^ (~e & hash[5])) + k[i] +
+          (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0)) | 0;
+        var t2 = ((rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]))) | 0;
+        hash = [(t1 + t2) | 0].concat(hash);
+        hash[4] = (hash[4] + t1) | 0;
+      }
+      for(i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for(i = 0; i < 8; i++){
+      for(j = 3; j + 1; j--){
+        var b = (hash[i] >> (j * 8)) & 255;
+        result += ((b < 16) ? '0' : '') + b.toString(16);
+      }
+    }
+    return result;
+  }
+  function sha256Hex(str){
+    if(window.crypto && window.crypto.subtle && window.crypto.subtle.digest && window.TextEncoder){
+      try{
+        return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function(buf){
+          var arr = new Uint8Array(buf), out = '';
+          for(var i = 0; i < arr.length; i++) out += (arr[i] < 16 ? '0' : '') + arr[i].toString(16);
+          return out;
+        }).catch(function(){ return sha256Fallback(str); });
+      }catch(e){}
+    }
+    return Promise.resolve(sha256Fallback(str));
+  }
+  var booted = false;
+  function boot(){
+    if(booted) return;
+    booted = true;
+    document.body.classList.remove('locked');
+    var lk = $('adminLock'); if(lk) lk.hidden = true;
+    renderTabs();
+    showTab();
+    window.addEventListener('hashchange', showTab);
+    bindBrands();
+    loadTraffic();
+    loadCore();
+  }
+  function tryUnlock(){
+    var inp = $('adminPw'), msg = $('adminMsg');
+    var v = inp ? String(inp.value || '') : '';
+    if(msg) msg.textContent = '';
+    if(!v) return;
+    sha256Hex(v).then(function(h){
+      if(h === ADMIN_HASH){
+        try{ sessionStorage.setItem('medisise_admin_ok', '1'); }catch(e){}
+        boot();
+      } else {
+        if(msg) msg.textContent = '비밀번호가 맞지 않습니다';
+        if(inp){ inp.value = ''; inp.focus(); }
+      }
+    });
+  }
+  var _unlocked = false;
+  try{ _unlocked = (sessionStorage.getItem('medisise_admin_ok') === '1'); }catch(e){}
+  if(_unlocked){
+    boot();
+  } else {
+    var _pw = $('adminPw'), _go = $('adminGo');
+    if(_go) _go.addEventListener('click', tryUnlock);
+    if(_pw){
+      _pw.addEventListener('keydown', function(ev){ if(ev.key === 'Enter') tryUnlock(); });
+      setTimeout(function(){ try{ _pw.focus(); }catch(e){} }, 60);
+    }
+  }
 })();
 </script>
 </body>
