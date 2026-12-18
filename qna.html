@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>질의응답 — 메디시세</title>
+<meta name="description" content="메디시세 이용 중 자주 묻는 질문과 답변. 시세 산정 기준, 장비 판매 방법, 데이터 출처 안내.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/logo.png">
+<style>
+:root{--sky:#0284c7;--sky-l:#e0f2fe;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--pink:#db2777}
+*{box-sizing:border-box}
+body{margin:0;background:#f8fafc;color:var(--ink);font:15.5px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 18px}
+header a{color:var(--ink);text-decoration:none;font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px}
+header img{width:34px;height:34px;border-radius:9px}
+main{max-width:820px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:23px;margin:6px 0 4px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+h2{font-size:16.5px;margin:26px 0 8px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"Q. ";color:var(--sky);font-weight:800}
+details[open] summary{margin-bottom:6px}
+details p{margin:0;font-size:14px;color:#1e293b}
+details p::before{content:"A. ";color:var(--pink);font-weight:800}
+.contact{background:var(--sky-l);border-radius:14px;padding:16px;margin-top:22px}
+.contact b{display:block;font-size:15px;margin-bottom:4px}
+.contact a{color:#0369a1;font-weight:700;text-decoration:none}
+footer{max-width:820px;margin:0 auto;padding:0 18px 40px;font-size:12.5px;color:var(--muted);line-height:1.8}
+footer a{color:var(--sky);text-decoration:none}
+</style>
+<style id="topnavcss">
+.topnav{position:sticky;top:0;z-index:70;background:#fff;border-bottom:1px solid #e2e8f0;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.topnav-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:2px;padding:6px 12px;overflow-x:auto;scrollbar-width:none}
+.topnav-in::-webkit-scrollbar{display:none}
+.topnav .tn{flex-shrink:0;padding:9px 12px;border-radius:8px;font-size:14.5px;font-weight:700;color:#334155;text-decoration:none;white-space:nowrap}
+.topnav .tn:hover{background:#f1f5f9;color:#0284c7}
+@media (max-width:640px){.topnav .tn{padding:8px 10px;font-size:13.5px}}
+</style>
+<style id="drawercss">
+.mnav-btn{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;margin-right:6px;padding:9px 12px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;font-size:14.5px;font-weight:800;color:#0f172a;cursor:pointer}
+.mnav-btn:hover{background:#f1f5f9}
+.dr-bg{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.35);display:none}
+.dr-bg.open{display:block}
+.dr{position:fixed;top:0;left:0;bottom:0;width:min(86vw,360px);background:#fff;z-index:201;transform:translateX(-102%);transition:transform .22s ease;display:flex;flex-direction:column;box-shadow:4px 0 24px rgba(15,23,42,.14)}
+.dr.open{transform:none}
+.dr-hd{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #e2e8f0}
+.dr-hd .dr-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#0f172a;text-decoration:none}
+.dr-hd img{width:32px;height:32px;border-radius:8px}
+.dr-x{border:0;background:none;font-size:24px;line-height:1;color:#334155;cursor:pointer;padding:2px 6px}
+.dr-list{overflow-y:auto;padding:6px 0 30px}
+.dr-list a{display:flex;align-items:center;gap:8px;padding:15px 20px;font-size:15.5px;color:#334155;text-decoration:none;border-bottom:1px solid #f1f5f9}
+.dr-list a.on{color:#0284c7;font-weight:800}
+.dr-list a:active{background:#f8fafc}
+.dr-list .dr-new{background:#ef4444;color:#fff;font-size:10.5px;font-weight:800;border-radius:5px;padding:2px 6px;letter-spacing:.02em}
+.dr-sec{padding:16px 20px 6px;font-size:12px;font-weight:700;color:#94a3b8;letter-spacing:.04em}
+.dr-md a{color:#0f172d;font-weight:700}
+@media (min-width:641px){.mnav-btn{display:none}}
+@media (max-width:640px){.topnav-in{gap:0}}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="주요 메뉴">
+  <div class="topnav-in">
+    <button type="button" class="mnav-btn" id="mnavBtn" aria-label="메뉴 열기">☰ 메뉴</button>
+    <a class="tn" href="/">장비검색</a>
+    <a class="tn" href="/sell.html?tab=price">시세조회</a>
+    <a class="tn" href="/sell.html?tab=sell">장비팔기</a>
+    <a class="tn" href="/qna.html">질의응답</a>
+    <a class="tn" href="/about.html">소개</a>
+    <a class="tn" href="https://medidealer.co.kr/" target="_blank" rel="noopener">메디딜러 ↗</a>
+  </div>
+</nav>
+
+<header><a href="/"><img src="/logo.png" alt="">메디시세</a></header>
+<main>
+<h1>질의응답</h1>
+<div class="sub">자주 묻는 질문과 답변</div>
+
+<h2>시세·데이터</h2>
+<details><summary>시세는 어떻게 계산하나요?</summary>
+<p>모델별 중고 시세를 기준으로 연식에 따라 연 12%씩 감가하고, 작동 상태(정상·부분·불량)에 따라 계수를 곱해 추정 평균과 범위를 보여 줍니다. 기준 자료가 없을 때는 신품가의 일정 비율이나 메디딜러 판매중 최저가를 기준으로 삼습니다. 산출 근거는 화면에 표시됩니다.</p></details>
+<details><summary>금액이 실제 거래가와 다릅니다.</summary>
+<p>표시 금액은 공개 자료와 매물 자료로 산출한 추정치입니다. 같은 모델이라도 부속품·유지보수 이력·설치 지역에 따라 값이 달라집니다. 정확한 값은 상담으로 확인하시길 권합니다.</p></details>
+<details><summary>자료는 언제 기준인가요?</summary>
+<p>심평원 장비 현황은 연 1회 공개분을 반영하며, 화면에 기준일을 적어 둡니다. 시세 자료는 매일 갱신됩니다.</p></details>
+<details><summary>출처를 밝혀도 되나요?</summary>
+<p>표시한 출처를 함께 밝히면 검색·AI 답변 등 어디서든 자유롭게 인용하실 수 있습니다. 페이지 전체를 그대로 복제해 재배포하는 것만 삼가 주세요.</p></details>
+
+<h2>장비 판매·구매</h2>
+<details><summary>내 장비를 팔려면 어떻게 하나요?</summary>
+<p>「내 장비 팔기」에서 모델과 연식을 입력하시면 예상 금액을 볼 수 있고, 그 금액으로 상담을 접수하실 수 있습니다. 접수 후 담당자가 확인하여 메디딜러에 매물로 올립니다. 접수만으로 바로 게시되지는 않습니다.</p></details>
+<details><summary>사진은 어떻게 보내나요?</summary>
+<p>접수 후 담당자가 연락드릴 때 전화·문자·카카오톡으로 라벨 사진과 본체 사진을 받습니다. 라벨 사진 한 장만 있어도 모델 확인이 됩니다.</p></details>
+<details><summary>매입 가격은 언제 확정되나요?</summary>
+<p>사진과 작동 상태 확인 뒤에 확정합니다. 방문 검수 없는 매입이 어려운 장비는 별도로 안내드립니다.</p></details>
+<details><summary>수수료가 있나요?</summary>
+<p>메디시세 이용은 무료입니다. 거래 수수료는 메디딜러 정책을 따릅니다.</p></details>
+
+<div class="contact">
+<b>답을 찾지 못하셨나요?</b>
+전화 <a href="tel:0314215737">031-421-5737</a> · 문자·카카오톡 <a href="tel:01044235737">010-4423-5737</a><br>
+메일 <a href="mailto:soll24@naver.com">soll24@naver.com</a>
+</div>
+</main>
+<footer>
+<a href="https://medidealer.co.kr/">메디딜러 홈페이지</a> · <a href="/about.html">소개</a> · <a href="/qna.html">질의응답</a> · <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a>
+</footer>
+
+<div class="dr-bg" id="drBg" hidden></div>
+<aside class="dr" id="dr" aria-label="메뉴" aria-hidden="true">
+  <div class="dr-hd">
+    <a class="dr-logo" href="/"><img src="/logo.png" alt="">메디시세</a>
+    <button type="button" class="dr-x" id="drX" aria-label="메뉴 닫기">✕</button>
+  </div>
+  <div class="dr-list">
+    <a class="on" href="/">장비검색</a>
+    <a href="/sell.html?tab=price">시세조회</a>
+    <a href="/sell.html?tab=sell">장비 팔기 <span class="dr-new">NEW</span></a>
+    <a href="/qna.html">질의응답</a>
+    <a href="/about.html">소개</a>
+    <div class="dr-sec">안내</div>
+    <a href="/terms.html">서비스 이용약관</a>
+    <a href="/privacy.html">개인정보 처리방침</a>
+    <div class="dr-sec">관리</div>
+    <a href="admin.html" rel="nofollow">관리자</a>
+    <a class="dr-md" href="https://medidealer.co.kr/" target="_blank" rel="noopener">메디딜러 바로가기 ↗</a>
+  </div>
+</aside>
+<script>(function(){var b=document.getElementById('mnavBtn'),g=document.getElementById('drBg'),d=document.getElementById('dr'),x=document.getElementById('drX');if(!b||!d)return;function open(){g.hidden=false;g.classList.add('open');d.classList.add('open');d.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}function close(){g.classList.remove('open');g.hidden=true;d.classList.remove('open');d.setAttribute('aria-hidden','true');document.body.style.overflow=''}b.addEventListener('click',open);if(x)x.addEventListener('click',close);if(g)g.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();</script>
+</body>
+</html>
