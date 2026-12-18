@@ -1205,6 +1205,173 @@ a.pill-link:active{transform:scale(.97)}
   .l-go{width:30px;height:30px;font-size:16px}
 }
 
+/* =====================================================================
+   v10 (2026-12-18): 매물 썸네일 · 협력업체 표기 · 헤더 제목 글씨체 · 카테고리 칩 볼륨감
+   ===================================================================== */
+
+/* ---------- 19. 매물 썸네일 (상세 매물 줄 오른쪽 / 카드 오른쪽 위) ---------- */
+.listing.has-thumb{display:flex !important;gap:14px !important;align-items:flex-start !important}
+.listing.has-thumb .l-main{flex:1 1 auto;min-width:0}
+.l-thumb{
+  flex:none;width:112px;height:112px;border-radius:12px;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line2);
+  display:flex;align-items:center;justify-content:center;text-decoration:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(15,23,42,.04);
+  transition:box-shadow .12s ease, border-color .12s ease;
+}
+.l-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.l-thumb:hover{box-shadow:0 4px 12px rgba(15,23,42,.12);border-color:var(--accent)}
+.l-thumb:active{transform:scale(.98)}
+
+.card-head.has-thumb{display:flex !important;gap:12px !important;align-items:flex-start !important}
+.card-head.has-thumb .card-head-txt{flex:1 1 auto;min-width:0}
+.card-thumb{
+  flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;
+  background:var(--surface2);border:1px solid var(--line2);
+  display:flex;align-items:center;justify-content:center;text-decoration:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 1px 2px rgba(15,23,42,.05);
+  transition:box-shadow .12s ease, border-color .12s ease;
+}
+.card-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.card-thumb:hover{box-shadow:0 4px 12px rgba(15,23,42,.12);border-color:var(--accent)}
+
+@media (max-width:640px){
+  .listing.has-thumb{gap:10px !important}
+  .l-thumb{width:76px;height:76px;border-radius:10px}
+  .card-head.has-thumb{gap:10px !important}
+  .card-thumb{width:56px;height:56px;border-radius:10px}
+}
+
+/* ---------- 20. 협력업체 안내: 한 줄 설명 표시, 이름 두 줄 허용 ---------- */
+.pcard .pname{
+  white-space:normal !important;overflow:visible !important;text-overflow:clip !important;
+  word-break:keep-all;line-height:1.3;align-items:flex-start !important;
+}
+.pcard .pdesc{
+  display:block !important;margin-top:3px !important;
+  font-size:12px !important;line-height:1.4 !important;font-weight:500 !important;
+  color:var(--muted) !important;word-break:keep-all;
+}
+.pcard.vip .pdesc{color:rgba(255,255,255,.88) !important}
+@media (max-width:640px){
+  .pcard .pdesc{font-size:12.5px !important}
+}
+
+/* ---------- 21. 헤더 제목만 Pretendard(ExtraBold/SemiBold) — 본문·카드·칩 글씨체는 그대로 ----------
+   원본: https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css
+   (본문 body 의 font-family 에도 'Pretendard' 가 이미 들어 있어 웹폰트를 전역으로 불러오면
+    사이트 전체 글씨체가 바뀌므로, 제목 전용 이름으로 같은 폰트 파일만 불러온다.) */
+@font-face{
+  font-family:'MedisiseTitle';font-weight:800;font-style:normal;font-display:swap;
+  src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/packages/pretendard/dist/web/static/woff2/Pretendard-ExtraBold.woff2) format('woff2');
+}
+@font-face{
+  font-family:'MedisiseTitle';font-weight:600;font-style:normal;font-display:swap;
+  src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/packages/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2) format('woff2');
+}
+.hero-strip .htitle,
+.hero-strip .htitle .hbrand,
+.hero-strip .htitle .htitle-sub{
+  font-family:'MedisiseTitle','Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;
+  letter-spacing:-.02em !important;
+}
+.hero-strip .htitle{font-weight:800 !important}
+.hero-strip .htitle .hbrand{font-weight:800 !important}
+.hero-strip .htitle .htitle-sub{font-weight:600 !important}
+.hero-strip .hsub{
+  font-family:'MedisiseTitle','Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;
+  letter-spacing:-.01em !important;
+}
+
+/* ---------- 22. 카테고리 칩: '전체'만 파란색 강조, 나머지는 한 가지 톤 + 볼륨감 ---------- */
+.chips .chip{
+  transition:background .14s ease, color .14s ease, border-color .14s ease, box-shadow .16s ease, transform .12s ease !important;
+}
+.chips .chip[data-key=""]{
+  background:linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
+  border:1px solid #1d4ed8 !important;
+  color:#fff !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30), 0 2px 4px rgba(37,99,235,.28), 0 8px 16px rgba(37,99,235,.16) !important;
+}
+.chips .chip:not([data-key=""]) > .n,
+.chips .chip[data-key=""] > .n{
+  display:inline-block;padding:1px 8px 0;border-radius:999px;line-height:1.35 !important;
+}
+.chips .chip:not([data-key=""]) > .n{
+  background:linear-gradient(180deg, #f8fafc 0%, #e7edf5 100%) !important;
+  border:1px solid rgba(15,23,42,.07) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 2px rgba(15,23,42,.06) !important;
+  color:#475569 !important;
+}
+.chips .chip[data-key=""] > .n{
+  background:rgba(255,255,255,.22) !important;
+  border:1px solid rgba(255,255,255,.28) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28) !important;
+  color:#fff !important;
+}
+.chips .chip:not([data-key=""]){
+  background:linear-gradient(180deg, #ffffff 0%, #eef2f8 100%) !important;
+  border:1px solid rgba(15,23,42,.09) !important;
+  color:var(--ink2) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 2px 4px rgba(15,23,42,.06), 0 6px 12px rgba(15,23,42,.05) !important;
+}
+@media (hover:hover){
+  .chips .chip:not([data-key=""]):not(.on):hover{
+    transform:translateY(-1px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 4px 10px rgba(15,23,42,.10), 0 10px 18px rgba(15,23,42,.06) !important;
+  }
+  .chips .chip[data-key=""]:not(.on):hover{filter:brightness(1.05)}
+}
+.chips .chip:active{transform:translateY(1px)}
+.chips .chip.on{
+  background:linear-gradient(180deg, #2f6fed 0%, #1d4ed8 100%) !important;
+  border-color:#1d4ed8 !important;
+  color:#fff !important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+.chips .chip.on > .n{
+  background:rgba(255,255,255,.20) !important;
+  border-color:rgba(255,255,255,.25) !important;
+  color:#fff !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20) !important;
+}
+@media (max-width:640px){
+  .chips .chip:not([data-key=""]) > .n,
+  .chips .chip[data-key=""] > .n{padding:1px 6px 0}
+}
+@media (prefers-color-scheme:dark){
+  .chips .chip:not([data-key=""]){
+    background:linear-gradient(180deg, #1c2a3f 0%, #121c2c 100%) !important;
+    border-color:rgba(255,255,255,.09) !important;
+    color:var(--ink) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 2px 6px rgba(0,0,0,.35) !important;
+  }
+  .chips .chip:not([data-key=""]) > .n{
+    background:linear-gradient(180deg, #243449 0%, #172335 100%) !important;
+    border-color:rgba(255,255,255,.08) !important;
+    color:var(--ink2) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08) !important;
+  }
+  .chips .chip.on,
+  .chips .chip[data-key=""]{
+    background:linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
+    border-color:#1d4ed8 !important;
+    color:#fff !important;
+  }
+  .chips .chip.on > .n,
+  .chips .chip[data-key=""] > .n{color:#fff !important}
+  .l-thumb,.card-thumb{background:var(--surface2) !important}
+}
+
+@media (max-width:640px){
+  .chips .chip{padding:10px 4px !important;gap:3px !important}
+  .chips .chip:not([data-key=""]) > .n,
+  .chips .chip[data-key=""] > .n{padding:1px 5px 0 !important}
+}
+/* 푸터 오른쪽 끝 관리자 링크(작은 회색) */
+.footnote a.adm-foot-link{color:var(--muted) !important;font-weight:500 !important;font-size:12.5px !important}
+.footnote a.adm-foot-link:hover{color:var(--accent) !important}
+
 </style>
 </head>
 <body>
@@ -1341,13 +1508,14 @@ a.pill-link:active{transform:scale(.97)}
       <button type="button" class="pcard partner-open" style="width:100%;text-align:left;cursor:pointer">
         <span class="pnum">2</span>
         <div class="pbody">
-          <div class="pname">리텍</div>
+          <div class="pname">(주)리텍헬스케어</div>
+          <div class="pdesc">의료기기 판매·설치·유지보수 · 정도관리 검사</div>
         </div>
       </button>
       <button type="button" class="pcard partner-open" style="width:100%;text-align:left;cursor:pointer">
         <span class="pnum">3</span>
         <div class="pbody">
-          <div class="pname">제휴</div>
+          <div class="pname">제휴 문의</div>
         </div>
       </button>
     </div>
@@ -1377,7 +1545,7 @@ a.pill-link:active{transform:scale(.97)}
     </aside>
   </div>
 
-  <div class="footnote" id="footnote"><span id="fn-disclaimer"></span><br>데이터 출처: <span id="fn-sources"></span><br><a id="lnk-home" href="https://medidealer.co.kr/">메디딜러 홈페이지</a> · <a id="lnk-all" href="https://medidealer.co.kr/equipment">등록 매물 전체 보기</a></div>
+  <div class="footnote" id="footnote"><span id="fn-disclaimer"></span><br>데이터 출처: <span id="fn-sources"></span><br><a id="lnk-home" href="https://medidealer.co.kr/">메디딜러 홈페이지</a> · <a id="lnk-all" href="https://medidealer.co.kr/equipment">등록 매물 전체 보기</a> · <a class="adm-foot-link" href="admin.html" rel="nofollow">관리자</a></div>
 </main>
 
 <section id="detail" class="detail" hidden aria-hidden="true">
@@ -1403,14 +1571,38 @@ a.pill-link:active{transform:scale(.97)}
   var SHARD = 500;
   var detailCache = {};
   var shardPromises = {};
+  var THUMBS = {}; /* 매물 id -> 메디딜러 장비 사진 URL (data/thumbs.json) */
 
-  var corePromise = origFetch('data/core.json', {cache:'force-cache'}).then(function(r){
+  var coreRaw = origFetch('data/core.json', {cache:'force-cache'}).then(function(r){
     if(!r.ok) throw new Error('core ' + r.status);
     return r.json();
   }).then(function(d){
     meta = d.meta; pool = d.pool || []; recs = d.recs || [];
     return d;
   });
+  var thumbsPromise = origFetch('data/thumbs.json', {cache:'force-cache'}).then(function(r){
+    if(!r.ok) throw new Error('thumbs ' + r.status);
+    return r.json();
+  }).then(function(t){ THUMBS = t || {}; return THUMBS; }).catch(function(){ THUMBS = {}; return THUMBS; });
+  var corePromise = coreRaw.then(function(d){
+    return thumbsPromise.then(function(){ return d; });
+  });
+
+  function thumbOfId(id){ return id ? (THUMBS[id] || '') : ''; }
+  function thumbOfUrl(u){
+    if(!u) return '';
+    var p = String(u).split('?')[0].replace(/\/+$/, '').split('/');
+    return thumbOfId(p[p.length - 1]);
+  }
+  function decorateDetail(d){
+    var ls = d && d.listings;
+    if(!ls) return d;
+    for(var i=0;i<ls.length;i++){
+      var l = ls[i];
+      if(l && !l.thumb) l.thumb = thumbOfId(l.id) || thumbOfUrl(l.url) || '';
+    }
+    return d;
+  }
 
   function P(i){ return (i == null || i < 0) ? '' : (pool[i] == null ? '' : pool[i]); }
 
@@ -1451,7 +1643,7 @@ a.pill-link:active{transform:scale(.97)}
       offers.push(ob);
     }
     var disc = r[12] ? {y:r[12][0]} : null;
-    return {id:r[0], model:r[1], mfr:P(r[2]), cat:P(r[3]), sub:P(r[4]), inst:r[5], share:r[6], lic:r[7], md:md, used:used, new:nw, offers:offers, disc:disc, mdUrl:r[21]||''};
+    return {id:r[0], model:r[1], mfr:P(r[2]), cat:P(r[3]), sub:P(r[4]), inst:r[5], share:r[6], lic:r[7], md:md, used:used, new:nw, offers:offers, disc:disc, mdUrl:r[21]||'', mdThumb:thumbOfUrl(r[21]||'')};
   }
 
   function allIn(tokens, s){
@@ -1618,7 +1810,9 @@ a.pill-link:active{transform:scale(.97)}
         var mm = /^\/?api\/device\/(\d+)$/.exec(url);
         if(mm){
           var id = parseInt(mm[1], 10);
-          return loadDetail(id).then(function(d){ return jr(d); }, function(){ return jr({ready:false, error:'not_found'}, false); });
+          return loadDetail(id).then(function(d){
+            return thumbsPromise.then(function(){ decorateDetail(d); return jr(d); });
+          }, function(){ return jr({ready:false, error:'not_found'}, false); });
         }
         if(/^\/?api\/device\/\d+\/prices$/.test(url)){
           return Promise.resolve({ok:false, status:400, json:function(){ return Promise.resolve({ok:false, error:'static_site'}); }});
@@ -1946,7 +2140,13 @@ a.pill-link:active{transform:scale(.97)}
     var mdGo = '<div style="margin-top:8px;padding-top:7px;border-top:1px dashed var(--line2);display:flex;justify-content:flex-end">' +
       '<a href="https://medidealer.co.kr/equipment" style="font-size:11.5px;font-weight:700;color:var(--md);background:var(--md-soft);padding:4px 10px;border-radius:999px;text-decoration:none">' +
       (md && md.n > 0 ? '메디딜러 매물 보러가기 →' : '메디딜러에서 매물 찾기 →') + '</a></div>';
-    return '<article class="card" role="button" tabindex="0" data-id="' + it.id + '">' + top + model + mfr +
+    var _thumb = '';
+    if(it.mdThumb && it.mdUrl){
+      _thumb = '<a class="card-thumb" href="' + esc(it.mdUrl) + '" target="_blank" rel="noopener" title="메디딜러에서 이 매물 보기" aria-label="메디딜러에서 이 매물 보기">' +
+        '<img src="' + esc(it.mdThumb) + '" alt="' + esc((it.model || '') + ' 장비 사진') + '" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></a>';
+    }
+    var _cardHead = '<div class="card-head' + (_thumb ? ' has-thumb' : '') + '"><div class="card-head-txt">' + top + model + mfr + '</div>' + _thumb + '</div>';
+    return '<article class="card" role="button" tabindex="0" data-id="' + it.id + '">' + _cardHead +
       '<div class="trio">' + newHtml + mdHtml + usedHtml + '</div>' + offHtml + meta + mdGo + '</article>';
   }
 
@@ -2271,7 +2471,10 @@ a.pill-link:active{transform:scale(.97)}
         if(l.region) spec.push(esc(l.region));
         if(l.deliveryCondition) spec.push(esc(l.deliveryCondition));
         if(l.viewCount != null) spec.push('조회 ' + fmtNum(l.viewCount));
-        var s = '<div class="listing">' +
+        var _lgo = l.url || (l.id ? ('https://medidealer.co.kr/equipment/' + l.id) : '');
+        var _thumb = (l.thumb && _lgo) ? '<a class="l-thumb" href="' + esc(_lgo) + '" target="_blank" rel="noopener" title="메디딜러에서 이 매물 보기" aria-label="메디딜러에서 이 매물 보기">' +
+          '<img src="' + esc(l.thumb) + '" alt="' + esc((l.name || '') + ' 장비 사진') + '" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></a>' : '';
+        var s = '<div class="listing' + (_thumb ? ' has-thumb' : '') + '"><div class="l-main">' +
           '<div class="l-top"><span class="pill ' + (l.status === 'APPROVED' ? 'sale' : 'sold') + '">' + (l.status === 'APPROVED' ? '판매중' : '판매완료') + '</span>' +
           (l.isNewProduct ? '<span class="pill newitem">신품</span>' : '') +
           (l.promotionalNote ? '<span class="l-status">' + esc(l.promotionalNote) + '</span>' : '') +
@@ -2281,7 +2484,7 @@ a.pill-link:active{transform:scale(.97)}
           (l.description ? '<div class="l-desc">' + esc(l.description) + '</div>' : '') +
           '<div class="l-link-slot" data-lid="' + esc(l.id) + '"></div>' +
           (l.registrationNumber ? '<div class="u-note" style="margin-top:6px">관리번호 ' + esc(l.registrationNumber) + '</div>' : '') +
-          '</div>';
+          '</div>' + _thumb + '</div>';
         return s;
       };
       html += approved.map(renderListing).join('');
