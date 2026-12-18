@@ -915,6 +915,25 @@ body{font-size:17px !important;line-height:1.6 !important}
 .pmodal-contact{margin-top:14px !important;padding:18px !important;border-radius:16px !important}
 .pmodal-contact .clbl{font-size:14px !important}
 .pmodal-contact a{font-size:19px !important;margin-top:6px !important}
+/* 제휴·입점 문의 연락처: 이름 대신 '담당자' + 누르면 바로 전화(tel:) 되는 라운드 버튼 */
+.pmodal-contact a.pmodal-call{
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:8px !important;
+  margin-top:10px !important;padding:11px 22px !important;border-radius:999px !important;
+  background:#fff !important;color:#1d4ed8 !important;
+  font-size:17px !important;font-weight:800 !important;letter-spacing:-.01em;line-height:1.2;
+  text-decoration:none !important;white-space:nowrap;
+  box-shadow:0 6px 16px rgba(15,23,42,.18), inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .1s ease, box-shadow .12s ease, filter .12s ease;
+}
+.pmodal-contact a.pmodal-call svg{width:19px;height:19px;flex:none}
+.pmodal-contact a.pmodal-call:hover{filter:brightness(.97);box-shadow:0 8px 20px rgba(15,23,42,.22)}
+.pmodal-contact a.pmodal-call:active{transform:scale(.97)}
+@media (max-width:640px){
+  .pmodal-contact a.pmodal-call{font-size:15.5px !important;padding:10px 18px !important;gap:7px !important}
+  .pmodal-contact a.pmodal-call svg{width:17px;height:17px}
+}
+.pbf-links a.pbf-call{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:800;text-decoration:none}
+.pbf-links a.pbf-call:hover{filter:brightness(.97);text-decoration:none}
 
 /* ---------- 14. 모바일 (390px) ---------- */
 @media (max-width:640px){
@@ -1257,41 +1276,44 @@ a.pill-link:active{transform:scale(.97)}
   .pcard .pdesc{font-size:12.5px !important}
 }
 
-/* ---------- 21. 헤더 제목만 Pretendard(ExtraBold/SemiBold) — 본문·카드·칩 글씨체는 그대로 ----------
-   원본: https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css
-   (본문 body 의 font-family 에도 'Pretendard' 가 이미 들어 있어 웹폰트를 전역으로 불러오면
-    사이트 전체 글씨체가 바뀌므로, 제목 전용 이름으로 같은 폰트 파일만 불러온다.) */
+/* ---------- 21. 헤더 제목 글씨체 — Gmarket Sans(Bold/Medium), 부드러운 결 ----------
+   [제목 폰트 교체] 아래 두 @font-face 의 src URL·굵기만 바꾸면 헤더 제목('메디시세' + '| 의료기기 시세검색기')과
+   한 줄 카피에만 새 폰트가 적용된다(본문·카드·칩은 그대로). 제목 전용 이름 'MedisiseTitle' 을 쓴다.
+   원본: https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff , GmarketSansMedium.woff
+   (Pretendard ExtraBold 800 → Gmarket Sans Bold 700 / Medium 500, 자간 -0.03em → -0.01em 로 부드럽게) */
 @font-face{
-  font-family:'MedisiseTitle';font-weight:800;font-style:normal;font-display:swap;
-  src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/packages/pretendard/dist/web/static/woff2/Pretendard-ExtraBold.woff2) format('woff2');
+  font-family:'MedisiseTitle';font-weight:700;font-style:normal;font-display:swap;
+  src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff) format('woff');
 }
 @font-face{
-  font-family:'MedisiseTitle';font-weight:600;font-style:normal;font-display:swap;
-  src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/packages/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2) format('woff2');
+  font-family:'MedisiseTitle';font-weight:500;font-style:normal;font-display:swap;
+  src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff) format('woff');
 }
 .hero-strip .htitle,
 .hero-strip .htitle .hbrand,
 .hero-strip .htitle .htitle-sub{
-  font-family:'MedisiseTitle','Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;
-  letter-spacing:-.02em !important;
-}
-.hero-strip .htitle{font-weight:800 !important}
-.hero-strip .htitle .hbrand{font-weight:800 !important}
-.hero-strip .htitle .htitle-sub{font-weight:600 !important}
-.hero-strip .hsub{
-  font-family:'MedisiseTitle','Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;
+  font-family:'MedisiseTitle','Gmarket Sans','Pretendard','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;
   letter-spacing:-.01em !important;
 }
+.hero-strip .htitle{font-weight:700 !important}
+.hero-strip .htitle .hbrand{font-weight:700 !important}
+.hero-strip .htitle .htitle-sub{font-weight:500 !important;letter-spacing:0 !important}
+.hero-strip .hsub{
+  font-family:'MedisiseTitle','Gmarket Sans','Pretendard','Apple SD Gothic Neo','Noto Sans KR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif !important;
+  font-weight:500 !important;
+  letter-spacing:-.005em !important;
+}
 
-/* ---------- 22. 카테고리 칩: '전체'만 파란색 강조, 나머지는 한 가지 톤 + 볼륨감 ---------- */
+/* ---------- 22. 카테고리 칩: '전체'만 보라→핑크 그라데이션 강조, 나머지는 흰 톤 + 볼륨감 ---------- */
 .chips .chip{
   transition:background .14s ease, color .14s ease, border-color .14s ease, box-shadow .16s ease, transform .12s ease !important;
 }
+/* 첫 번째 '전체' 칩만 화사한 보라→자홍→핑크 (흰 글씨 대비 4.5:1 이상 지점으로 고름) */
 .chips .chip[data-key=""]{
-  background:linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
-  border:1px solid #1d4ed8 !important;
+  background:linear-gradient(135deg, #7c3aed 0%, #c026d3 48%, #db2777 100%) !important;
+  border:1px solid #be185d !important;
   color:#fff !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.30), 0 2px 4px rgba(37,99,235,.28), 0 8px 16px rgba(37,99,235,.16) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 2px 4px rgba(162,28,175,.28), 0 8px 16px rgba(219,39,119,.22) !important;
 }
 .chips .chip:not([data-key=""]) > .n,
 .chips .chip[data-key=""] > .n{
@@ -1329,6 +1351,13 @@ a.pill-link:active{transform:scale(.97)}
   color:#fff !important;
   box-shadow:inset 0 2px 5px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.18) !important;
 }
+/* '전체' 칩이 선택(.on)됐을 때: 같은 보라→핑크 계열을 한 단계 더 진하게 */
+.chips .chip[data-key=""].on{
+  background:linear-gradient(135deg, #5b21b6 0%, #86198f 50%, #9d174d 100%) !important;
+  border-color:#701a75 !important;
+  color:#fff !important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.18), 0 2px 4px rgba(109,40,217,.24) !important;
+}
 .chips .chip.on > .n{
   background:rgba(255,255,255,.20) !important;
   border-color:rgba(255,255,255,.25) !important;
@@ -1352,10 +1381,19 @@ a.pill-link:active{transform:scale(.97)}
     color:var(--ink2) !important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.08) !important;
   }
-  .chips .chip.on,
-  .chips .chip[data-key=""]{
+  .chips .chip.on{
     background:linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
     border-color:#1d4ed8 !important;
+    color:#fff !important;
+  }
+  .chips .chip[data-key=""]{
+    background:linear-gradient(135deg, #7c3aed 0%, #c026d3 48%, #db2777 100%) !important;
+    border-color:#be185d !important;
+    color:#fff !important;
+  }
+  .chips .chip[data-key=""].on{
+    background:linear-gradient(135deg, #5b21b6 0%, #86198f 50%, #9d174d 100%) !important;
+    border-color:#701a75 !important;
     color:#fff !important;
   }
   .chips .chip.on > .n,
@@ -1380,10 +1418,10 @@ a.pill-link:active{transform:scale(.97)}
 .hero-strip .htitle{font-size:38px !important;gap:12px !important;align-items:baseline !important;line-height:1.08 !important}
 .hero-strip .htitle .hbrand{font-size:38px !important;line-height:1.08 !important}
 .hero-strip .htitle .htitle-sub{
-  font-size:15px !important;font-weight:600 !important;color:rgba(255,255,255,.82) !important;opacity:1 !important;
+  font-size:15px !important;font-weight:500 !important;color:rgba(255,255,255,.82) !important;opacity:1 !important;
   padding-left:12px !important;margin-left:0 !important;border-left:1.5px solid rgba(255,255,255,.45);
 }
-.hero-strip .hsub{font-size:17px !important;font-weight:600 !important;color:rgba(255,255,255,.95) !important;margin-top:7px !important}
+.hero-strip .hsub{font-size:17px !important;font-weight:500 !important;color:rgba(255,255,255,.95) !important;margin-top:7px !important}
 .hero-strip .hadmin{
   display:inline-flex;align-items:center;justify-content:center;
   font-size:13.5px !important;font-weight:700 !important;line-height:1.2;
@@ -1616,7 +1654,7 @@ a.pill-link:active{transform:scale(.97)}
     </div>
     <div class="pmodal-contact">
       <div class="clbl">협력업체 제휴 · 입점 문의</div>
-      <a href="tel:010-4423-5737">민태기 010-4423-5737</a>
+      <a class="pmodal-call" href="tel:010-4423-5737" aria-label="담당자 010-4423-5737 전화 연결"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>담당자 010-4423-5737</span></a>
     </div>
   </div>
 </div>
@@ -1755,7 +1793,7 @@ a.pill-link:active{transform:scale(.97)}
         </ul>
       </details>
       <button type="button" class="pbf-cta partner-open">제휴·입점 문의 →</button>
-      <div class="pbf-links"><a href="tel:031-421-5737">031-421-5737</a><span>·</span><a href="https://medidealer.co.kr/" target="_blank" rel="noopener">medidealer.co.kr</a></div>
+      <div class="pbf-links"><a class="pbf-call" href="tel:010-4423-5737">담당자 010-4423-5737</a><span>·</span><a href="https://medidealer.co.kr/" target="_blank" rel="noopener">medidealer.co.kr</a></div>
     </div>
   </section>
     <a class="md-banner" href="https://medidealer.co.kr/" aria-label="메디딜러 — 중고 의료기기 거래 전문 플랫폼">
