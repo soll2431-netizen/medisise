@@ -1,0 +1,483 @@
+<!doctype html><html lang=ko><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>내 장비 중고 시세 알아보기 · 내 장비 팔기 | 메디시세</title>
+<meta name=description content="메디시세 의료기기 시세 DB로 내 장비의 중고 시세 추정 범위를 바로 확인하고, 내 장비 팔기(매입 접수) 또는 메디딜러 장비 팔기로 이어지세요.">
+<link rel=canonical href="https://medisise.com/sell.html">
+<link rel=icon type=image/png href=/logo.png>
+<link rel=stylesheet href=/m.css>
+<style>
+/* 2026-12-19 신규 클래스만 (기존 m.css 규칙은 그대로) */
+.trade-main{max-width:860px}
+.qtitle{font-size:22px;margin:4px 0 4px;line-height:1.25}
+.qsub{margin:0 0 10px;color:#475569;font-size:13.5px;line-height:1.6}
+.qform{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin:10px 0;display:flex;flex-direction:column;gap:10px}
+.qform label{display:block;font-size:13px;font-weight:800;color:#334155;min-width:0}
+.qform label>input,.qform label>select,.qform label>textarea{display:block;margin-top:4px}
+.qform input,.qform select,.qform textarea{font-family:inherit;font-size:15px;font-weight:500;padding:10px 10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;width:100%;min-width:0}
+.qform input:focus,.qform select:focus,.qform textarea:focus{outline:2px solid #93c5fd;border-color:#2563eb}
+.qrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.qrow{grid-template-columns:1fr}}
+.req{color:#dc2626}
+.qbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:0;border-radius:999px;padding:12px 18px;font-size:14.5px;font-weight:800;font-family:inherit;cursor:pointer;text-decoration:none;line-height:1.25;text-align:center}
+.qbtn:hover{text-decoration:none;filter:brightness(.96)}
+.qbtn-primary{background:#1d4ed8;color:#fff !important}
+.qbtn-md{background:#059669;color:#fff !important}
+.qbtn-ghost{background:#fff;color:#1e293b !important;border:1px solid #cbd5e1}
+.qform .qbtn-primary{width:100%;padding:14px 18px;font-size:16px}
+.qerr{color:#b91c1c;font-size:13px;font-weight:700;min-height:0}
+.qstatus{color:#475569;font-size:13px;font-weight:700;margin:6px 2px}
+.qnote{color:#475569;font-size:12.5px;line-height:1.6;margin:8px 0}
+.qnote-photo{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:9px 11px}
+.qprivacy{color:#64748b;font-size:12px;line-height:1.5}
+.qhoney{position:absolute !important;left:-9999px !important;width:1px !important;height:1px !important;opacity:0 !important}
+.qcands{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin:8px 0}
+.qcands-h{font-size:13px;font-weight:800;color:#334155;margin:0 0 6px}
+.qcand{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin:5px 0;font-family:inherit;font-size:14px;font-weight:700;color:#0f172a;cursor:pointer}
+.qcand:hover{border-color:#93c5fd;background:#eff6ff}
+.qcand small{color:#64748b;font-weight:600;font-size:12px}
+.qresult{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin:12px 0}
+.qres-model{font-size:22px;font-weight:900;line-height:1.2;word-break:break-word}
+.qres-mfr{color:#64748b;font-size:13px;font-weight:700;margin-top:2px}
+.qres-big{margin:12px 0;padding:14px 12px;border-radius:12px;background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:1px solid #bfdbfe;text-align:center}
+.qres-lbl{font-size:13px;font-weight:800;color:#1e40af}
+.qres-amt{font-size:34px;font-weight:900;color:#0f172a;letter-spacing:-.5px;line-height:1.15;word-break:break-word}
+.qres-range{font-size:15px;font-weight:800;color:#334155;margin-top:4px}
+.qres-tag{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:800;color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:999px;padding:2px 9px}
+.qres-none{background:#f8fafc;border-color:#e2e8f0}
+.qres-amt-none{font-size:28px;color:#475569}
+.qres-kv{margin:8px 0}
+.qres-kv th{white-space:normal}
+.qres-note{color:#64748b;font-size:12.5px;line-height:1.6;margin:8px 0}
+.qres-actions{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+@media(min-width:560px){.qres-actions{flex-direction:row;flex-wrap:wrap}.qres-actions .qbtn{flex:1 1 45%}}
+.qdone{background:#f0fdf4;border:1px solid #86efac;border-radius:14px;padding:16px 14px;margin:10px 0}
+.qdone h2{margin:0 0 6px;font-size:20px;color:#166534}
+.qdone p{font-size:13.5px;line-height:1.6;margin:6px 0}
+.qdone pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #bbf7d0;border-radius:10px;padding:10px;font-family:inherit;font-size:13px;line-height:1.55}
+.qdone-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.qcarry{background:#fff;border:1px solid #a7f3d0;border-radius:12px;padding:12px;margin:10px 0}
+.qcarry-row{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;line-height:1.5;margin:3px 0}
+.qcarry-row span{color:#64748b;font-weight:700;min-width:96px}
+.qcarry-row b{color:#0f172a}
+.qcarry-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.qmd-go{display:block;text-align:center;padding:16px 18px;font-size:16.5px;margin:10px 0}
+.qhint{color:#64748b;font-size:12.5px;margin:2px 0 0}
+.qpane[hidden]{display:none}
+</style>
+</head><body>
+<header class=top><a class=brand href=/>메디시세</a><a class=back href=/>의료기기 시세 검색 →</a></header>
+<main class="trade-main">
+  <nav class="qtabs" role="tablist" aria-label="중고 시세·장비 팔기">
+    <button type="button" class="qtab on" id="tab-price" role="tab" aria-selected="true" aria-controls="pane-price" data-tab="price">중고 시세 알아보기</button>
+    <button type="button" class="qtab" id="tab-sell" role="tab" aria-selected="false" aria-controls="pane-sell" data-tab="sell">내 장비 팔기</button>
+    <button type="button" class="qtab qtab-md" id="tab-md" role="tab" aria-selected="false" aria-controls="pane-md" data-tab="md">메디딜러에 장비 팔기</button>
+  </nav>
+
+  <!-- ================= 탭 1: 중고 시세 알아보기 ================= -->
+  <section class="qpane" id="pane-price" role="tabpanel" aria-labelledby="tab-price">
+    <h1 class="qtitle">내 장비 중고 시세 알아보기</h1>
+    <p class="qsub">장비명·모델명과 <b>제조연도(연식)</b>, <b>작동 상태</b>를 넣으면 메디시세 DB의 중고 시세·메디딜러 판매가를 기준으로 <b>추정 범위</b>를 바로 계산해 드립니다. 금액은 부가세(VAT) 포함 기준 · 추정치입니다.</p>
+    <form id="pqForm" class="qform" autocomplete="off">
+      <label>장비명·모델명 <span class="req">*</span>
+        <input id="pqModel" type="text" maxlength="80" placeholder="예: MX-300" required>
+      </label>
+      <div class="qrow">
+        <label>제조연도(연식)
+          <input id="pqYear" type="number" min="1980" max="2026" step="1" inputmode="numeric" placeholder="예: 2010">
+        </label>
+        <label>작동 상태
+          <select id="pqCond">
+            <option value="normal">정상 작동</option>
+            <option value="partial">부분 작동(일부 기능 이상)</option>
+            <option value="dead">작동 안 됨</option>
+            <option value="unknown">확인 필요(모름)</option>
+          </select>
+        </label>
+      </div>
+      <div class="qerr" id="pqErr" aria-live="polite"></div>
+      <button type="submit" class="qbtn qbtn-primary" id="pqBtn">중고 시세 알아보기</button>
+    </form>
+    <div id="pqStatus" class="qstatus" aria-live="polite"></div>
+    <div id="pqCands" class="qcands" hidden></div>
+    <div id="pqResult" class="qresult" hidden></div>
+  </section>
+
+  <!-- ================= 탭 2: 내 장비 팔기 ================= -->
+  <section class="qpane" id="pane-sell" role="tabpanel" aria-labelledby="tab-sell" hidden>
+    <h1 class="qtitle">내 장비 팔기</h1>
+    <p class="qsub">장비를 팔고 싶으시면 아래 내용을 남겨 주세요. <b>접수 후 담당자가 확인하여 메디딜러에 등록을 진행합니다.</b> 접수만으로 바로 매물이 게시되지는 않습니다.</p>
+    <form id="sellForm" class="qform" autocomplete="off" method="POST" accept-charset="UTF-8">
+      <input type="hidden" name="_subject" id="fsSubject" value="[메디시세] 내 장비 팔기 접수">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" id="fsNext" value="">
+      <input type="text" name="_honey" id="fsHoney" class="qhoney" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="qrow">
+        <label>이름 <span class="req">*</span><input id="sName" name="이름" type="text" maxlength="40" placeholder="홍길동" required></label>
+        <label>연락처 <span class="req">*</span><input id="sPhone" name="연락처" type="tel" maxlength="30" placeholder="010-0000-0000" required></label>
+      </div>
+      <div class="qrow">
+        <label>지역 <span class="req">*</span><input id="sRegion" name="지역" type="text" maxlength="40" placeholder="예: 경기 성남시" required></label>
+        <label>제조사<input id="sMfr" name="제조사" type="text" maxlength="40" placeholder="예: 제노레이"></label>
+      </div>
+      <div class="qrow">
+        <label>장비명·모델명 <span class="req">*</span><input id="sModel" name="장비" type="text" maxlength="80" placeholder="예: MX-300" required></label>
+        <label>제조연도(연식)<input id="sYear" name="제조연도" type="number" min="1980" max="2026" step="1" inputmode="numeric" placeholder="예: 2010"></label>
+      </div>
+      <div class="qrow">
+        <label>작동 상태
+          <select id="sCond" name="작동상태">
+            <option value="">선택 안 함</option>
+            <option value="정상 작동">정상 작동</option>
+            <option value="부분 작동(일부 기능 이상)">부분 작동(일부 기능 이상)</option>
+            <option value="작동 안 됨">작동 안 됨</option>
+            <option value="확인 필요">확인 필요</option>
+          </select>
+        </label>
+        <label>희망가(원, 선택)<input id="sPrice" name="희망가" type="text" inputmode="numeric" maxlength="15" placeholder="예: 3000000"></label>
+      </div>
+      <label>메모<textarea id="sMemo" name="메모" rows="4" maxlength="1000" placeholder="장비 상태·구성품·사진 관련 참고 사항"></textarea></label>
+      <input type="hidden" name="접수경로" value="메디시세 sell.html 내 장비 팔기 탭">
+      <div class="qnote qnote-photo"><b>사진 안내</b> — 이 접수 화면에서는 사진을 바로 첨부할 수 없습니다. 접수 후 담당자 안내에 따라 <a href="tel:0314215737">031-421-5737</a> 전화·문자 또는 카카오톡으로 보내 주시면 됩니다. 직접 올리시려면 <a href="https://medidealer.co.kr/sell" target="_blank" rel="noopener">메디딜러 ‘내 장비 팔기’(medidealer.co.kr/sell)</a>에서 라벨 사진과 함께 등록하실 수 있습니다.</div>
+      <div class="qprivacy">수집 항목: 이름·연락처·지역·장비 정보·메모 / 이용 목적: 매입 상담 및 메디딜러 등록 진행. 접수 내용은 메디딜러 담당자 메일로 전송됩니다.</div>
+      <div class="qerr" id="sErr" aria-live="polite"></div>
+      <button type="submit" class="qbtn qbtn-primary" id="sBtn">내 장비 팔기 접수하기</button>
+    </form>
+    <div id="sellDone" class="qdone" hidden></div>
+  </section>
+
+  <!-- ================= 탭 3: 메디딜러에 장비 팔기 ================= -->
+  <section class="qpane" id="pane-md" role="tabpanel" aria-labelledby="tab-md" hidden>
+    <h1 class="qtitle">메디딜러에 장비 팔기</h1>
+    <p class="qsub">메디딜러의 ‘내 장비 팔기’ 화면에서 판매자가 직접 장비를 올릴 수 있습니다. 장비 라벨(명판) 사진 한 장을 찍어 올리면 시세를 확인하고, 카카오 로그인 후 사진·희망가·지역·연락처를 입력해 판매 등록을 신청합니다. <b>‘플랫폼 전체공개’를 고르면 검수 후 장비검색에 매물로 게시됩니다.</b></p>
+    <div id="mdCarry"></div>
+    <a class="qbtn qbtn-md qmd-go" id="mdGo" href="https://medidealer.co.kr/sell" target="_blank" rel="noopener">메디딜러에 장비 팔기 바로 가기 →</a>
+    <p class="qnote">메디딜러 등록 화면에는 아래 입력값이 <b>자동으로 채워지지 않습니다</b>. ‘입력값 복사’로 복사한 뒤 메디딜러 화면에 붙여넣어 주세요. · <a href="https://medidealer.co.kr/sell" target="_blank" rel="noopener">https://medidealer.co.kr/sell</a></p>
+    <div class="qcarry-actions">
+      <button type="button" class="qbtn qbtn-ghost" id="mdCopy">입력값 복사</button>
+      <button type="button" class="qbtn qbtn-ghost" id="mdToSell">메디시세 ‘내 장비 팔기’ 접수로 이동</button>
+    </div>
+    <p class="qnote">메디시세 [내 장비 팔기] 탭에서 접수하시면 담당자가 확인 후 메디딜러에 등록해 드립니다(접수만으로 바로 게시되지 않습니다).</p>
+  </section>
+</main>
+<footer><p>메디시세 — AI 검색과 네이버에서 찾는 의료기기 신품·중고 시세 검색 · 운영 (주)리텍헬스케어 · 메디딜러</p>
+<p><a href=/>홈</a> · <a href=/sitemap.xml>사이트맵</a> · 문의 <a href="tel:0314215737">031-421-5737</a></p></footer>
+<script>
+(function(){
+'use strict';
+/* 접수 경로: FormSubmit(https://formsubmit.co) → soll24@naver.com 메일 (정적 페이지용 무료 폼 백엔드) */
+var FS_AJAX='https://formsubmit.co/ajax/soll24@naver.com';
+var FS_FORM='https://formsubmit.co/soll24@naver.com';
+/* 시세 추정 규칙 (코드에 명시): 기준 연도 2026, 연 12% 연식 감가, 신품가→중고 기준 감가 55%, 상태 계수, 최소 하한 100만원, 범위 ±15% */
+var BASE_YEAR=2026, DEP_RATE=0.12, NEW_TO_USED=0.55, FLOOR=1000000, LO_F=0.85, HI_F=1.15;
+var CONDS={
+  normal:{f:1.0,label:'정상 작동'},
+  partial:{f:0.8,label:'부분 작동(일부 기능 이상)'},
+  dead:{f:0.5,label:'작동 안 됨'},
+  unknown:{f:1.0,label:'확인 필요'}
+};
+var S={tab:'price', rows:null, loading:null, result:null, est:null, resultYear:'', resultCond:'normal', sellFilled:false};
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];}); }
+function won(v){ if(v==null||isNaN(Number(v))) return ''; return Math.round(Number(v)).toLocaleString('ko-KR'); }
+function round10k(x){ return Math.round(x/10000)*10000; }
+function norm(s){ return String(s==null?'':s).toLowerCase().replace(/[\s\-_/().,·]+/g,''); }
+function setStatus(t){ var e=$('pqStatus'); if(e) e.textContent=t||''; }
+
+function decodeRow(r){
+  if(!r||r.length<=3) return {id:r[0],model:r[1]||'',mfr:r[2]||'',inst:null,hasData:false,_n:norm(r[1])};
+  var o={id:r[0],model:r[1]||'',mfr:r[2]||'',inst:r[3],uv:r[4],ulo:r[5],uhi:r[6],uk:r[7],us:r[8],un:r[9],mn:r[10],mmin:r[11],msold:r[12],nv:r[13],discY:r[14],sub:r[15]||'',hasData:true};
+  o._n=norm(o.model); o._m=norm(o.mfr); return o;
+}
+
+function loadIndex(cb){
+  if(S.rows){ cb(); return; }
+  if(S.loading){ S.loading.push(cb); return; }
+  S.loading=[cb];
+  setStatus('시세 자료를 불러오는 중…');
+  fetch('/data/price-index.json')
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(j){ S.rows=(j.rows||[]).map(decodeRow); var ls=S.loading; S.loading=null; setStatus(''); for(var i=0;i<ls.length;i++){ try{ ls[i](); }catch(e){} } })
+    .catch(function(){ S.loading=null; setStatus('시세 자료를 불러오지 못했습니다. 잠시 후 다시 시도하시거나 전화('+'031-421-5737'+')로 문의해 주세요.'); });
+}
+
+function findModels(q){
+  var nq=norm(q); if(!nq||!S.rows) return [];
+  var out=[];
+  for(var i=0;i<S.rows.length;i++){
+    var r=S.rows[i], nm=r._n, mm=nm+(r._m||''), sc=0;
+    if(nm===nq) sc=100;
+    else if(nm.indexOf(nq)===0) sc=80;
+    else if(nm.indexOf(nq)>=0) sc=60;
+    else if(mm.indexOf(nq)>=0) sc=45;
+    else if(nq.length>=3 && nq.indexOf(nm)>=0) sc=40;
+    if(sc>0) out.push({r:r,sc:sc});
+  }
+  out.sort(function(a,b){ return (b.sc-a.sc)||((b.r.inst||0)-(a.r.inst||0))||(a.r.id-b.r.id); });
+  return out.slice(0,12);
+}
+
+function estimate(r, year, condKey){
+  var c=CONDS[condKey]||CONDS.unknown;
+  var base=null, baseDesc='', basisKey='';
+  if(r.uv!=null){ base=r.uv; baseDesc='중고 시세 '+won(r.uv)+'원'+(r.us?' ('+r.us+(r.uk?' · '+r.uk:'')+(r.un?' · '+r.un+'건':'')+')':''); basisKey='used'; }
+  else if(r.ulo!=null||r.uhi!=null){ var _lo=(r.ulo!=null?r.ulo:r.uhi), _hi=(r.uhi!=null?r.uhi:r.ulo); base=(_lo+_hi)/2; baseDesc='중고 시세 범위 '+won(_lo)+'~'+won(_hi)+'원의 중간값 '+won(base)+'원'; basisKey='used'; }
+  else if(r.nv!=null){ base=r.nv*NEW_TO_USED; baseDesc='신품가 '+won(r.nv)+'원 × '+Math.round(NEW_TO_USED*100)+'% (중고 기준 감가)'; basisKey='new'; }
+  else if(r.mmin!=null){ base=r.mmin; baseDesc='메디딜러 판매중 최저가 '+won(r.mmin)+'원 기준'; basisKey='md'; }
+  if(base==null) return null;
+  var age = year ? Math.max(0, BASE_YEAR - year) : 0;
+  var dep = Math.pow(1-DEP_RATE, age);
+  var raw = base*dep*c.f;
+  var floorApplied = raw < FLOOR;
+  var avg = Math.max(FLOOR, raw);
+  var avgR = round10k(avg);
+  var lo = round10k(avgR*LO_F), hi = round10k(avgR*HI_F);
+  return {base:base, baseDesc:baseDesc, basisKey:basisKey, age:age, dep:dep, condF:c.f, condLabel:c.label, floorApplied:floorApplied, avg:avgR, lo:lo, hi:hi};
+}
+
+function renderResult(r, year, condKey){
+  var est = estimate(r, year, condKey);
+  S.result=r; S.est=est; S.resultYear=year||''; S.resultCond=condKey||'normal'; S.sellFilled=false;
+  var h='';
+  h+='<div class="qres-head"><div class="qres-model">'+esc(r.model)+'</div><div class="qres-mfr">'+esc(r.mfr||'제조사 미상')+(r.sub?' · '+esc(r.sub):'')+'</div></div>';
+  if(est){
+    h+='<div class="qres-big"><div class="qres-lbl">추정 중고 시세 (추정 평균)</div><div class="qres-amt">'+won(est.avg)+'원</div>'
+      +'<div class="qres-range">추정 범위 '+won(est.lo)+'원 ~ '+won(est.hi)+'원</div>'
+      +'<div class="qres-tag">부가세(VAT) 포함 기준 · 추정치</div></div>';
+    h+='<table class="kv qres-kv">';
+    h+='<tr><th>기준가</th><td>'+esc(est.baseDesc)+'</td></tr>';
+    h+='<tr><th>연식 감가</th><td>'+(year? (esc(String(year))+'년식 → '+est.age+'년 경과 · 연 '+Math.round(DEP_RATE*100)+'% 감가 (계수 '+est.dep.toFixed(3)+')') : '제조연도 미입력 — 감가 0년 적용(최신 연식 기준)')+'</td></tr>';
+    h+='<tr><th>작동 상태</th><td>'+esc(est.condLabel)+' × '+est.condF.toFixed(2)+'</td></tr>';
+    if(est.floorApplied) h+='<tr><th>하한</th><td>최소 '+won(FLOOR)+'원 적용 (아날로그·단종·노후 하한)</td></tr>';
+    var ref=[];
+    if(r.nv!=null) ref.push('신품가 '+won(r.nv)+'원');
+    if(r.mmin!=null) ref.push('메디딜러 판매중 최저 '+won(r.mmin)+'원'+(r.mn?' ('+r.mn+'건)':''));
+    if(r.msold!=null) ref.push('메디딜러 판매완료 '+won(r.msold)+'원');
+    if(r.discY) ref.push('단종 '+esc(String(r.discY))+'년');
+    if(r.inst!=null) ref.push('심평원 설치 '+Number(r.inst).toLocaleString('ko-KR')+'대');
+    if(ref.length) h+='<tr><th>참고 (DB)</th><td>'+ref.join(' · ')+'</td></tr>';
+    h+='</table>';
+    h+='<p class="qres-note">메디시세 DB 값에 연 '+Math.round(DEP_RATE*100)+'% 연식 감가와 작동 상태 계수를 적용한 참고용 추정치입니다. 실제 매입·판매가는 장비 상태 확인 후 정해집니다. · 부가세(VAT) 포함 기준 · 추정치</p>';
+    h+='<div class="qres-actions">'
+      +'<button type="button" class="qbtn qbtn-primary" data-act="to-sell">이 금액으로 팔기 상담 →</button>'
+      +'<button type="button" class="qbtn qbtn-md" data-act="to-md">메디딜러에 장비 팔기 →</button>'
+      +'<a class="qbtn qbtn-ghost" href="/m/'+r.id+'.html">이 모델 시세 상세 페이지 →</a>'
+      +'<a class="qbtn qbtn-ghost" href="https://medidealer.co.kr/search?q='+encodeURIComponent(r.model)+'" target="_blank" rel="noopener">메디딜러에서 ‘'+esc(r.model)+'’ 매물 검색 →</a>'
+      +'</div>';
+  }else{
+    h+='<div class="qres-big qres-none"><div class="qres-lbl">추정 중고 시세</div><div class="qres-amt qres-amt-none">상담 필요</div><div class="qres-range">메디시세 DB에 이 모델의 중고 시세·메디딜러 판매가 자료가 없습니다.</div></div>';
+    h+='<p class="qres-note">메디딜러가 장비 상태를 확인해 드립니다. ‘내 장비 팔기’로 접수하시면 담당자가 확인 후 연락드립니다.</p>';
+    h+='<div class="qres-actions">'
+      +'<button type="button" class="qbtn qbtn-primary" data-act="to-sell">메디딜러가 확인해 드립니다 — 내 장비 팔기 접수 →</button>'
+      +'<button type="button" class="qbtn qbtn-md" data-act="to-md">메디딜러에 장비 팔기 →</button>'
+      +'<a class="qbtn qbtn-ghost" href="/m/'+r.id+'.html">이 모델 시세 상세 페이지 →</a>'
+      +'</div>';
+  }
+  var box=$('pqResult'); box.innerHTML=h; box.hidden=false;
+}
+
+function runPriceQuery(silent){
+  var q=($('pqModel').value||'').trim();
+  var yr=$('pqYear').value; var year= yr ? parseInt(yr,10) : 0;
+  if(year && (year<1980 || year>2026)){ $('pqErr').textContent='제조연도는 1980~2026 사이로 입력해 주세요.'; return; }
+  if(!q){ $('pqErr').textContent='장비명·모델명을 입력해 주세요.'; $('pqModel').focus(); return; }
+  $('pqErr').textContent='';
+  var cond=$('pqCond').value||'normal';
+  $('pqCands').hidden=true; $('pqCands').innerHTML='';
+  loadIndex(function(){
+    var res=findModels(q);
+    if(!res.length){
+      // 모델을 못 찾아도 접수는 가능: 결과 영역에 '자료 없음' 안내
+      var box=$('pqResult'); box.hidden=false; S.result=null; S.est=null;
+      box.innerHTML='<div class="qres-head"><div class="qres-model">'+esc(q)+'</div><div class="qres-mfr">메디시세 DB에서 일치하는 모델을 찾지 못했습니다</div></div>'
+        +'<div class="qres-big qres-none"><div class="qres-lbl">추정 중고 시세</div><div class="qres-amt qres-amt-none">상담 필요</div><div class="qres-range">모델명을 다시 확인해 보시거나, 메디딜러가 직접 확인해 드립니다.</div></div>'
+        +'<div class="qres-actions">'
+        +'<button type="button" class="qbtn qbtn-primary" data-act="to-sell-nomatch">메디딜러가 확인해 드립니다 — 내 장비 팔기 접수 →</button>'
+        +'<button type="button" class="qbtn qbtn-md" data-act="to-md">메디딜러에 장비 팔기 →</button>'
+        +'</div>';
+      return;
+    }
+    var top=res[0];
+    if(res.length===1 || top.sc>=100){ renderResult(top.r, year, cond); return; }
+    // 후보 목록
+    var c=$('pqCands'); c.hidden=false;
+    var ch='<div class="qcands-h">비슷한 모델을 찾았습니다 — 해당 모델을 선택하세요</div>';
+    for(var i=0;i<res.length;i++){
+      var r=res[i].r;
+      var tag = r.hasData ? ('중고 시세 '+(r.uv!=null? won(r.uv)+'원' : (r.nv!=null? '신품 '+won(r.nv)+'원' : (r.mmin!=null? '메디딜러 '+won(r.mmin)+'원' : '자료 적음')))) : 'DB 가격 자료 없음';
+      ch+='<button type="button" class="qcand" data-id="'+r.id+'"><span>'+esc(r.model)+' <small>'+esc(r.mfr||'')+(r.sub?' · '+esc(r.sub):'')+'</small></span><small>'+tag+'</small></button>';
+    }
+    c.innerHTML=ch;
+  });
+}
+
+/* ---------- 결과 → 내 장비 팔기 폼으로 값 넘기기 ---------- */
+function fillSellFromResult(){
+  if(!S.result) return;
+  var r=S.result;
+  $('sModel').value=r.model;
+  $('sMfr').value=r.mfr||'';
+  if(S.resultYear) $('sYear').value=S.resultYear;
+  $('sCond').value=(CONDS[S.resultCond]||CONDS.normal).label;
+  if(S.est){
+    $('sPrice').value=String(S.est.avg);
+    $('sMemo').value='중고 시세 알아보기 추정: '+won(S.est.avg)+'원 (추정 범위 '+won(S.est.lo)+'~'+won(S.est.hi)+'원 · 부가세 포함 기준·추정치 · '+(S.resultYear? S.resultYear+'년식 · ':'')+CONDS[S.resultCond].label+')';
+  }else{
+    $('sMemo').value='중고 시세 DB 자료 없음 — 모델: '+r.model+(S.resultYear?' · '+S.resultYear+'년식':'')+' · '+CONDS[S.resultCond].label;
+  }
+}
+
+/* ---------- 탭 3: 메디딜러에 장비 팔기 (A 결과 값 그대로 넘어감) ---------- */
+function getCarry(){
+  var c={model:'',mfr:'',year:'',cond:'',avg:null,lo:null,hi:null};
+  if(S.result){
+    c.model=S.result.model; c.mfr=S.result.mfr||''; c.year=S.resultYear||''; c.cond=CONDS[S.resultCond].label;
+    if(S.est){ c.avg=S.est.avg; c.lo=S.est.lo; c.hi=S.est.hi; }
+  }else{
+    c.model=($('sModel').value||'').trim(); c.mfr=($('sMfr').value||'').trim(); c.year=($('sYear').value||'').trim(); c.cond=$('sCond').value||'';
+    var p=String($('sPrice').value||'').replace(/[^0-9]/g,''); if(p) c.avg=Number(p);
+  }
+  return c;
+}
+function carryText(c){
+  var bits=[];
+  if(c.model) bits.push(c.model+(c.mfr?' ('+c.mfr+')':''));
+  if(c.year) bits.push(c.year+'년식');
+  if(c.cond) bits.push(c.cond);
+  if(c.avg!=null) bits.push('추정 중고 시세 '+won(c.avg)+'원'+(c.lo!=null&&c.hi!=null?' (추정 범위 '+won(c.lo)+'~'+won(c.hi)+'원)':''));
+  return bits.join(' · ');
+}
+function renderMdCarry(){
+  var c=getCarry(), box=$('mdCarry');
+  if(!c.model && !c.year && c.avg==null){ box.innerHTML='<p class="qnote">먼저 <b>중고 시세 알아보기</b>에서 모델·연식을 넣고 금액을 확인하시면, 그 값이 이 탭으로 그대로 넘어옵니다.</p>'; return; }
+  var h='<div class="qcarry">';
+  if(c.model) h+='<div class="qcarry-row"><span>장비</span><b>'+esc(c.model)+(c.mfr?' ('+esc(c.mfr)+')':'')+'</b></div>';
+  if(c.year) h+='<div class="qcarry-row"><span>제조연도</span><b>'+esc(c.year)+'년식</b></div>';
+  if(c.cond) h+='<div class="qcarry-row"><span>작동 상태</span><b>'+esc(c.cond)+'</b></div>';
+  if(c.avg!=null) h+='<div class="qcarry-row"><span>추정 중고 시세</span><b>'+won(c.avg)+'원</b>'+(c.lo!=null&&c.hi!=null?'<span>추정 범위 '+won(c.lo)+'~'+won(c.hi)+'원 · 부가세 포함 기준 · 추정치</span>':'<span>부가세 포함 기준 · 추정치</span>')+'</div>';
+  h+='</div>';
+  box.innerHTML=h;
+}
+function copyCarry(){
+  var c=getCarry();
+  var txt=carryText(c);
+  if(!txt){ return; }
+  var full='[메디시세 중고 시세] '+txt+' — 메디딜러에 장비 팔기 등록용';
+  function fb(){ try{ var ta=document.createElement('textarea'); ta.value=full; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-1000px'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,ta.value.length); document.execCommand('copy'); document.body.removeChild(ta); return true; }catch(e){ return false; } }
+  function done(ok){ var b=$('mdCopy'); if(!b) return; var t=b.textContent; b.textContent= ok?'복사되었습니다 ✓':'복사 실패 — 길게 눌러 복사해 주세요'; setTimeout(function(){ b.textContent=t; },1800); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(full).then(function(){done(true);}).catch(function(){done(fb());}); }
+  else done(fb());
+}
+
+/* ---------- 탭 전환 ---------- */
+function showTab(name, opts){
+  if(name!=='price'&&name!=='sell'&&name!=='md') name='price';
+  S.tab=name;
+  var panes=document.querySelectorAll('.qpane');
+  for(var i=0;i<panes.length;i++){ panes[i].hidden = (panes[i].id!=='pane-'+name); }
+  var btns=document.querySelectorAll('.qtab[data-tab]');
+  for(var j=0;j<btns.length;j++){ var on=btns[j].getAttribute('data-tab')===name; btns[j].classList.toggle('on',on); btns[j].setAttribute('aria-selected',on?'true':'false'); }
+  if(name==='sell' && S.result){ fillSellFromResult(); }
+  if(name==='md'){ renderMdCarry(); }
+  try{ var u=new URL(location.href); u.searchParams.set('tab',name); history.replaceState(null,'',u.toString()); }catch(e){}
+  if(opts&&opts.scrollTop){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){} }
+}
+
+/* ---------- 내 장비 팔기 접수 ---------- */
+function sellPayload(){
+  var name=($('sName').value||'').trim(), phone=($('sPhone').value||'').trim(), region=($('sRegion').value||'').trim();
+  var model=($('sModel').value||'').trim(), mfr=($('sMfr').value||'').trim(), year=($('sYear').value||'').trim();
+  var cond=$('sCond').value||'', price=($('sPrice').value||'').trim(), memo=($('sMemo').value||'').trim();
+  return {
+    '이름':name, '연락처':phone, '지역':region, '장비':model, '제조사':mfr, '제조연도':year,
+    '작동상태':cond, '희망가':price, '메모':memo, '접수경로':'메디시세 sell.html 내 장비 팔기 탭',
+    '_subject':'[메디시세] 내 장비 팔기 접수 — '+model+(name?' / '+name:''),
+    '_template':'table', '_captcha':'false'
+  };
+}
+function sellSummary(){
+  var p=sellPayload(); var rows=[];
+  ['이름','연락처','지역','장비','제조사','제조연도','작동상태','희망가','메모'].forEach(function(k){ if(p[k]) rows.push(k+': '+p[k]); });
+  return rows.join('\n');
+}
+function showSellDone(){
+  var f=$('sellForm'), d=$('sellDone');
+  if(f) f.hidden=true;
+  if(!d) return;
+  d.hidden=false;
+  d.innerHTML='<h2>접수되었습니다</h2>'
+    +'<p>담당자가 확인한 뒤 메디딜러 등록을 진행합니다. <b>접수만으로 바로 매물이 게시되지는 않습니다.</b></p>'
+    +(sellSummary()?'<pre>'+esc(sellSummary())+'</pre>':'')
+    +'<p>사진은 <a href="tel:0314215737">031-421-5737</a> 전화·문자 또는 카카오톡으로 보내 주세요.</p>'
+    +'<div class="qdone-actions"><a class="qbtn qbtn-ghost" href="tel:0314215737">전화 031-421-5737</a><a class="qbtn qbtn-ghost" href="https://pf.kakao.com/_pxbcBn/chat" target="_blank" rel="noopener">카카오톡 상담 →</a><a class="qbtn qbtn-md" href="https://medidealer.co.kr/sell" target="_blank" rel="noopener">메디딜러에 장비 팔기 →</a></div>'
+    +'<button type="button" class="qbtn qbtn-ghost" id="sellAgain">다시 작성</button>';
+  var ag=$('sellAgain'); if(ag) ag.addEventListener('click', function(){ d.hidden=true; if(f) f.hidden=false; });
+}
+function nativeSubmit(){
+  var f=$('sellForm');
+  var p=sellPayload();
+  $('fsSubject').value=p['_subject'];
+  try{ $('fsNext').value=location.origin+'/sell.html?tab=sell&sent=1'; }catch(e){ $('fsNext').value='https://medisise.com/sell.html?tab=sell&sent=1'; }
+  f.action=FS_FORM; f.method='POST'; f.submit();
+}
+function submitSell(){
+  var p=sellPayload();
+  var err=$('sErr'); err.textContent='';
+  if(!p['이름']){ err.textContent='이름을 입력해 주세요.'; $('sName').focus(); return; }
+  if((p['연락처'].replace(/[^0-9]/g,'')).length<8){ err.textContent='연락처를 확인해 주세요 (숫자 8자리 이상).'; $('sPhone').focus(); return; }
+  if(!p['지역']){ err.textContent='지역을 입력해 주세요.'; $('sRegion').focus(); return; }
+  if(!p['장비']){ err.textContent='장비명·모델명을 입력해 주세요.'; $('sModel').focus(); return; }
+  if($('fsHoney') && $('fsHoney').value){ return; }
+  var btn=$('sBtn'); btn.disabled=true; btn.textContent='접수 중…';
+  function reset(){ btn.disabled=false; btn.textContent='내 장비 팔기 접수하기'; }
+  var ctl=(window.AbortController?new AbortController():null);
+  var tm=setTimeout(function(){ if(ctl) try{ctl.abort();}catch(e){} }, 12000);
+  fetch(FS_AJAX, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(p), signal: ctl?ctl.signal:undefined})
+    .then(function(r){ return r.text().then(function(t){ var j=null; try{ j=JSON.parse(t); }catch(e){} return {ok:r.ok, j:j}; }); })
+    .then(function(res){ clearTimeout(tm); reset();
+      if(res.ok && res.j && (res.j.success===true || res.j.success==='true')){ showSellDone(); return; }
+      var msg=(res.j&&res.j.message)?res.j.message:('HTTP '+ (res.j?'':'오류'));
+      err.textContent='접수 전송에 실패했습니다: '+msg+' — 전화 031-421-5737 로 문의해 주세요.';
+    })
+    .catch(function(){ clearTimeout(tm); reset(); nativeSubmit(); });
+}
+
+/* ---------- 초기화 ---------- */
+document.addEventListener('click', function(ev){
+  var t=ev.target;
+  if(!t||!t.closest) return;
+  var tb=t.closest('.qtab[data-tab]');
+  if(tb){ ev.preventDefault(); showTab(tb.getAttribute('data-tab'),{scrollTop:true}); return; }
+  var cand=t.closest('.qcand');
+  if(cand){ var id=Number(cand.getAttribute('data-id')); var r=null; for(var i=0;i<(S.rows||[]).length;i++){ if(S.rows[i].id===id){ r=S.rows[i]; break; } } if(r){ $('pqCands').hidden=true; var yr=$('pqYear').value?parseInt($('pqYear').value,10):0; renderResult(r, yr, $('pqCond').value||'normal'); } return; }
+  var act=t.closest('[data-act]');
+  if(act){
+    var a=act.getAttribute('data-act');
+    if(a==='to-sell'||a==='to-sell-nomatch'){
+      if(a==='to-sell-nomatch'){ S.result=null; S.est=null; $('sModel').value=($('pqModel').value||'').trim(); $('sMfr').value=''; var _y=$('pqYear').value; if(_y) $('sYear').value=_y; $('sCond').value=(CONDS[$('pqCond').value||'normal']||CONDS.normal).label; $('sMemo').value='메디시세 DB에서 모델을 찾지 못했습니다 — 담당자가 확인해 드립니다.'; showTab('sell',{scrollTop:true}); $('sName').focus(); return; }
+      showTab('sell',{scrollTop:true}); $('sName').focus(); return;
+    }
+    if(a==='to-md'){ showTab('md',{scrollTop:true}); return; }
+  }
+  if(t.closest('#mdCopy')){ copyCarry(); return; }
+  if(t.closest('#mdToSell')){ showTab('sell',{scrollTop:true}); return; }
+});
+
+$('pqForm').addEventListener('submit', function(ev){ ev.preventDefault(); runPriceQuery(false); });
+$('sellForm').addEventListener('submit', function(ev){ ev.preventDefault(); submitSell(); });
+
+(function init(){
+  var p=new URLSearchParams(location.search);
+  var t=p.get('tab')||'price';
+  var pm=p.get('model')||'', pmf=p.get('mfr')||'', pyr=p.get('year')||'', pc=p.get('cond')||'';
+  if(pm){ $('pqModel').value=pm; $('sModel').value=pm; }
+  if(pmf) $('sMfr').value=pmf;
+  if(pyr){ $('pqYear').value=pyr; $('sYear').value=pyr; }
+  if(pc){ if(CONDS[pc]) $('pqCond').value=pc; $('sCond').value=(CONDS[pc]||CONDS.normal).label; }
+  showTab(t);
+  if(t==='price' && pm){ runPriceQuery(true); }
+  if(p.get('sent')==='1'){ showTab('sell'); showSellDone(); }
+})();
+})();
+</script>
+</body></html>

@@ -25,3 +25,19 @@ ul.listings,ul.src{margin:0;padding-left:18px;font-size:13px}ul.listings li,ul.s
 .cta{text-align:center}.cta .btn{display:inline-block;background:#1d4ed8;color:#fff !important;font-weight:800;padding:10px 18px;border-radius:999px;font-size:14px;margin:4px 0 8px}
 footer{max-width:860px;margin:0 auto;padding:0 14px 24px;color:#64748b;font-size:12px;text-align:center}
 @media(max-width:560px){.prices{gap:5px}.p strong{font-size:14px}h1{font-size:20px}}
+
+/* 2026-12-19: 탭 줄(중고 시세 알아보기 / 내 장비 팔기 / 메디딜러에 장비 팔기) + 메디딜러 매물 CTA — 새 클래스만 사용 */
+.qtabs{display:flex;gap:4px;margin:10px 0 12px;padding:0;list-style:none;width:100%}
+.qtab{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 4px;border-radius:999px;background:#fff;border:1px solid #cbd5e1;color:#1e293b;font-weight:800;font-size:12.5px;line-height:1.2;letter-spacing:-.3px;white-space:nowrap;text-decoration:none;cursor:pointer;font-family:inherit}
+.qtab:hover{text-decoration:none;border-color:#94a3b8}
+.qtab.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.qtab-md{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.qtab-md:hover{border-color:#34d399}
+.qtab-md.on{background:#059669;border-color:#059669;color:#fff}
+@media(max-width:480px){.qtab{font-size:11px;padding:7px 0;letter-spacing:-.5px}}
+@media(min-width:560px){.qtabs{gap:8px}.qtab{font-size:14px;padding:10px 12px;letter-spacing:-.2px}}
+/* 모델 페이지 메디딜러 매물 CTA 버튼 */
+.mdcta{margin:10px 0 12px;padding:10px 12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mdcta-btn{display:inline-block;background:#059669;color:#fff !important;font-weight:800;padding:10px 16px;border-radius:999px;font-size:14px;text-decoration:none}
+.mdcta-btn:hover{text-decoration:none;filter:brightness(.95)}
+.mdcta-note{font-size:12px;color:#475569;font-weight:700}
