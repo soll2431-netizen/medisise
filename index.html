@@ -2787,6 +2787,8 @@ a.pill-link:active{transform:scale(.97)}
     if(_sideSrc){
       var _sideClone = _sideSrc.cloneNode(true);
       Array.prototype.forEach.call(_sideClone.querySelectorAll('[id]'), function(el){ el.removeAttribute('id'); });
+      var _sideDet = _sideClone.querySelector('details.pbf');
+      if(_sideDet && window.innerHeight < 1080) _sideDet.removeAttribute('open');
       _sideClone.className = 'detail-side';
       _sideHtml = _sideClone.outerHTML;
     }
