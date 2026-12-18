@@ -1187,6 +1187,24 @@ a.pill-link:active{transform:scale(.97)}
   .card-meta a.lic-link{padding:4px 0}
 }
 
+/* ---------- 18. 상세 메디딜러 매물 줄: 가격 오른쪽 매물 바로가기 아이콘(↗) ---------- */
+.l-price-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:2px}
+.l-price-row .l-price{margin-top:0 !important}
+.l-go{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;
+  background:var(--md);color:#fff !important;text-decoration:none !important;
+  font-size:17px;font-weight:800;line-height:1;
+  box-shadow:0 2px 8px rgba(5,150,105,.28);cursor:pointer;
+  transition:filter .12s ease;
+}
+.l-go:hover{filter:brightness(.88)}
+.l-go:active{transform:scale(.94)}
+@media (max-width:640px){
+  .l-price-row{gap:8px}
+  .l-go{width:30px;height:30px;font-size:16px}
+}
+
 </style>
 </head>
 <body>
@@ -2241,6 +2259,8 @@ a.pill-link:active{transform:scale(.97)}
         } else {
           priceHtml = '<div class="l-price">' + fmtWon(l.price) + '</div>';
         }
+        var _goU = l.url || (l.id ? ('https://medidealer.co.kr/equipment/' + l.id) : '');
+        if(_goU) priceHtml = '<div class="l-price-row">' + priceHtml + '<a class="l-go" href="' + esc(_goU) + '" target="_blank" rel="noopener" title="메디딜러에서 이 매물 보기" aria-label="메디딜러에서 이 매물 보기">↗</a></div>';
         var spec = [];
         if(l.year) spec.push(l.year + '년식');
         if(l.grade) spec.push('등급 ' + l.grade);
