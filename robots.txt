@@ -1,5 +1,5 @@
 # 메디시세 (medisise.com) robots.txt
-# 원칙: 모든 페이지·데이터 공개 — 검색·AI 검색에 자유롭게 색인되도록 Disallow 없이 전부 허용
+# 원칙: 모든 페이지·데이터 공개 — 검색·AI 검색에 자유롭게 색인되도록 전부 허용
 
 User-agent: *
 Allow: /
