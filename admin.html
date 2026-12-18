@@ -435,7 +435,18 @@ body.locked .ahead, body.locked main.awrap{display:none !important}
           $('dev-total-desc').textContent = '전체 ' + fmtNum(meta.total) + '건 · 카테고리별 건수 요약입니다.';
         }
         renderCats(meta);
-        buildBrands();
+        /* 2026-12-18: 카드 레코드는 data/c/*.json 조각으로 나눠져 있다 — 합쳐서 core.recs 로 */
+        if(d.recs && d.recs.length){ buildBrands(); return null; }
+        var ch = d.chunks || [];
+        if(!ch.length){ core.recs = []; buildBrands(); return null; }
+        return Promise.all(ch.map(function(c){
+          return fetch('data/' + c.f, { cache: 'force-cache' }).then(function(r){ if(!r.ok) throw new Error('chunk ' + c.f + ' ' + r.status); return r.json(); });
+        })).then(function(parts){
+          var all = [], i, j;
+          for(i=0;i<parts.length;i++){ for(j=0;j<parts[i].length;j++) all.push(parts[i][j]); }
+          core.recs = all;
+          buildBrands();
+        });
       }).catch(function(){
         $('catgrid').innerHTML = '<div class="empty-box">장비 데이터를 불러오지 못했습니다.</div>';
         $('brandMeta').textContent = '브랜드 데이터를 불러오지 못했습니다.';

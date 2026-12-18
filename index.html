@@ -1848,7 +1848,7 @@ a.pill-link:active{transform:scale(.97)}
         <button type="submit" id="searchbtn" class="searchbtn" aria-label="검색">검색</button>
       </div>
     </form>
-    <div class="search-hint"><b>14,196</b>개 모델을 모델명·제조사로 검색 — 모델명을 몰라도 장비 종류(예: 유방촬영)로 찾아볼 수 있어요.</div>
+    <div class="search-hint"><b>64,401</b>개 모델을 모델명·제조사로 검색 — 모델명을 몰라도 장비 종류(예: 유방촬영)로 찾아볼 수 있어요.</div>
   </div>
 
   <div class="chips-row"><div class="chips" id="chips" role="tablist" aria-label="카테고리"></div></div>
@@ -1955,16 +1955,32 @@ a.pill-link:active{transform:scale(.97)}
   if(!origFetch) return;
 
   var pool = [], recs = [], meta = null;
+  var recsReady = null;   /* 목록 조각(data/c/*.json) 모두 읽은 뒤 resolve */
   var SHARD = 500;
   var detailCache = {};
   var shardPromises = {};
   var THUMBS = {}; /* 매물 id -> 메디딜러 장비 사진 URL (data/thumbs.json) */
 
+  /* 2026-12-18: 장비 6만 건대 — core.json 은 meta+pool+조각 목록만(작음),
+     카드 레코드는 data/c/<n>.json 조각(2,500건 단위)을 병렬로 읽어 합친다. */
   var coreRaw = origFetch('data/core.json', {cache:'force-cache'}).then(function(r){
     if(!r.ok) throw new Error('core ' + r.status);
     return r.json();
   }).then(function(d){
-    meta = d.meta; pool = d.pool || []; recs = d.recs || [];
+    meta = d.meta; pool = d.pool || [];
+    if(d.recs){ recs = d.recs; recsReady = Promise.resolve(recs); return d; }
+    var ch = d.chunks || [];
+    recsReady = Promise.all(ch.map(function(c){
+      return origFetch('data/' + c.f, {cache:'force-cache'}).then(function(r){
+        if(!r.ok) throw new Error('chunk ' + c.f + ' ' + r.status);
+        return r.json();
+      });
+    })).then(function(parts){
+      var all = [], i, j;
+      for(i=0;i<parts.length;i++){ for(j=0;j<parts[i].length;j++) all.push(parts[i][j]); }
+      recs = all;
+      return recs;
+    });
     return d;
   });
   var thumbsPromise = origFetch('data/thumbs.json', {cache:'force-cache'}).then(function(r){
@@ -2187,12 +2203,13 @@ a.pill-link:active{transform:scale(.97)}
     try{
       if(typeof url === 'string'){
         if(url === 'api/load' || url === '/api/load'){
-          return corePromise.then(function(){ return jr(meta); });
+          /* meta 만 있으면 되므로 조각(data/c/*.json) 다 읽기 전에 바로 응답 */
+          return coreRaw.then(function(){ return jr(meta); });
         }
         if(url.indexOf('api/search') === 0 || url.indexOf('/api/search') === 0){
           var qi = url.indexOf('?');
           var params = new URLSearchParams(qi >= 0 ? url.slice(qi + 1) : '');
-          return corePromise.then(function(){ return jr(doSearch(params)); });
+          return corePromise.then(function(){ return recsReady; }).then(function(){ return jr(doSearch(params)); });
         }
         var mm = /^\/?api\/device\/(\d+)$/.exec(url);
         if(mm){
