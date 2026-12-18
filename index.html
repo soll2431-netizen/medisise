@@ -1172,6 +1172,21 @@ body{font-size:17px !important;line-height:1.6 !important}
   .chip .n{font-size:12.5px !important}
 }
 
+/* ---------- 17. 링크 배지: '메디딜러 판매중' → 그 매물(메디딜러), '허가 …' → 식약처 의료기기 안심책방 ---------- */
+a.badge-link{cursor:pointer;text-decoration:none}
+a.badge-link:hover{text-decoration:underline}
+a.badge-link:active{transform:scale(.95)}
+a.pill-link{cursor:pointer;text-decoration:none}
+a.pill-link:hover{text-decoration:underline}
+a.pill-link:active{transform:scale(.97)}
+.card-meta a.lic-link{color:var(--ink2) !important;text-decoration:underline;text-underline-offset:2px;font-weight:600;cursor:pointer}
+.card-meta a.lic-link:hover{color:var(--accent) !important}
+@media (max-width:640px){
+  .card-top a.badge-link{padding:6px 12px !important;font-size:12.5px !important}
+  .dstat a.pill-link{padding:7px 13px !important}
+  .card-meta a.lic-link{padding:4px 0}
+}
+
 </style>
 </head>
 <body>
@@ -1418,7 +1433,7 @@ body{font-size:17px !important;line-height:1.6 !important}
       offers.push(ob);
     }
     var disc = r[12] ? {y:r[12][0]} : null;
-    return {id:r[0], model:r[1], mfr:P(r[2]), cat:P(r[3]), sub:P(r[4]), inst:r[5], share:r[6], lic:r[7], md:md, used:used, new:nw, offers:offers, disc:disc};
+    return {id:r[0], model:r[1], mfr:P(r[2]), cat:P(r[3]), sub:P(r[4]), inst:r[5], share:r[6], lic:r[7], md:md, used:used, new:nw, offers:offers, disc:disc, mdUrl:r[21]||''};
   }
 
   function allIn(tokens, s){
@@ -1825,7 +1840,8 @@ body{font-size:17px !important;line-height:1.6 !important}
     var top = '<div class="card-top"><div class="catline">' + catBits.join(' · ') + '</div>';
     var md = it.md || null;
     if(md && md.n > 0){
-      top += '<span class="badge sale">판매중' + (md.n > 1 ? ' ' + md.n : '') + '</span>';
+      var _mdBadgeTxt = '판매중' + (md.n > 1 ? ' ' + md.n : '');
+      top += (it.mdUrl ? '<a class="badge sale badge-link" href="' + esc(it.mdUrl) + '" target="_blank" rel="noopener" title="메디딜러에서 이 매물 보기">' + _mdBadgeTxt + '</a>' : '<span class="badge sale">' + _mdBadgeTxt + '</span>');
     } else if(md && md.sold != null){
       top += '<span class="badge sold">판매완료</span>';
     }
@@ -1889,7 +1905,7 @@ body{font-size:17px !important;line-height:1.6 !important}
     var metaBits = [];
     if(it.inst != null) metaBits.push('설치 <b>' + fmtNum(it.inst) + '대</b>');
     if(it.share != null) metaBits.push('점유 <b>' + (Number(it.share) % 1 === 0 ? it.share : Number(it.share).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')) + '%</b>');
-    if(it.lic) metaBits.push('허가 ' + esc(it.lic));
+    if(it.lic) metaBits.push('<a class="lic-link" href="https://emedi.mfds.go.kr" target="_blank" rel="noopener" title="식약처 의료기기 허가 조회(의료기기 안심책방)">허가 ' + esc(it.lic) + '</a>');
     var meta = metaBits.length ? '<div class="card-meta"><span>' + metaBits.join('</span><span>') + '</span></div>' : '';
 
     // 업체별 시세(이니셜) — 메디***(메디칼데포)는 맨 뒤로
@@ -2193,13 +2209,17 @@ body{font-size:17px !important;line-height:1.6 !important}
     html += '<h2 class="dmodel">' + esc(data.model || '(모델명 없음)') + '</h2>';
     html += '<div class="dmfr">' + esc(data.mfr || '제조사 미상') + (data.name && data.name !== data.model ? ' · ' + esc(data.name) : '') + '</div>';
     var pills = [];
-    if(data.listings && data.listings.some(function(l){ return l.status === 'APPROVED'; })) pills.push('<span class="pill sale">메디딜러 판매중</span>');
+    if(data.listings && data.listings.some(function(l){ return l.status === 'APPROVED'; })){
+      var _apL = data.listings.filter(function(l){ return l.status === 'APPROVED'; });
+      var _mdU = (_apL[0] && (_apL[0].url || (_apL[0].id ? 'https://medidealer.co.kr/equipment/' + _apL[0].id : ''))) || '';
+      pills.push(_mdU ? '<a class="pill sale pill-link" href="' + esc(_mdU) + '" target="_blank" rel="noopener" title="메디딜러에서 이 매물 보기">메디딜러 판매중</a>' : '<span class="pill sale">메디딜러 판매중</span>');
+    }
     else if(data.listings && data.listings.length) pills.push('<span class="pill sold">판매완료 매물</span>');
     if(data.disc) pills.push('<span class="pill disc">' + esc(discLabel(data.disc).replace(/[()]/g, '')) + '</span>');
     if(data.edited_at) pills.push('<span class="pill">수정 ' + esc(String(data.edited_at).slice(5, 16)) + '</span>');
     if(data.inst != null) pills.push('<span class="pill">설치 ' + fmtNum(data.inst) + '대</span>');
     if(data.share != null) pills.push('<span class="pill">점유 ' + (Math.round(Number(data.share) * 100) / 100) + '%</span>');
-    if(data.lic) pills.push('<span class="pill">허가 ' + esc(data.lic) + '</span>');
+    if(data.lic) pills.push('<a class="pill pill-link lic-link" href="https://emedi.mfds.go.kr" target="_blank" rel="noopener" title="식약처 의료기기 허가 조회(의료기기 안심책방)">허가 ' + esc(data.lic) + '</a>');
     html += '<div class="dstat">' + pills.join('') + '</div>';
     html += '</div>';
 
