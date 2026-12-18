@@ -1431,7 +1431,7 @@ a.pill-link:active{transform:scale(.97)}
 .topnav .tn:hover{background:#f1f5f9;color:var(--accent)}
 .topnav .tn.on{color:#0284c7;font-weight:800;background:#e0f2fe}
 .topnav .tnadm{margin-left:auto;font-weight:500;font-size:13px;color:var(--muted)}
-@media (max-width:640px){.topnav .tn{padding:8px 10px;font-size:13.5px}}
+@media (max-width:640px){.topnav .tn{display:none} .topnav-in{gap:0}}
 
 /* 헤더 점 세 개 메뉴(소개·약관·개인정보·관리자) */
 .hmenu-wrap{position:relative;display:flex}
@@ -1439,9 +1439,11 @@ a.pill-link:active{transform:scale(.97)}
 .hmenu-btn:hover{background:rgba(255,255,255,.3)}
 .hmenu{position:absolute;right:0;top:34px;z-index:60;min-width:168px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,.16);padding:6px;display:flex;flex-direction:column}
 .hmenu[hidden]{display:none}
-.hmenu a{display:block;padding:9px 12px;border-radius:8px;color:var(--text);text-decoration:none;font-size:14px;font-weight:600}
+.hmenu a{display:block;padding:9px 12px;border-radius:8px;color:#0f172a;text-decoration:none;font-size:14px;font-weight:600}
 .hmenu a:hover{background:#f1f5f9;color:var(--accent)}
 .hmenu a.hmenu-adm{color:var(--muted);font-weight:500;font-size:13px}
+/* ⋯ 메뉴가 히어로 밖으로 펼쳐지도록 히어로의 overflow 클리핑 해제 */
+.hero-strip{overflow:visible}
 
 /* =====================================================================
    v11 (2026-12-18): 헤더 확대 · 검색창 강조 · 헤더 관리자 링크 · 순위 패널
