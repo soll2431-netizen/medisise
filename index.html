@@ -1954,6 +1954,8 @@ a.pill-link:active{transform:scale(.97)}
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
   if(!origFetch) return;
 
+  var DATA_V = '64401'; /* 빌드 시 장비 수로 치환 — 예전에 캐시된 core.json 을 쓰지 않도록 주소에 붙인다 */
+  function dataUrl(p){ return p + (p.indexOf('?') >= 0 ? '&' : '?') + 'v=' + DATA_V; }
   var pool = [], recs = [], meta = null;
   var recsReady = null;   /* 목록 조각(data/c/*.json) 모두 읽은 뒤 resolve */
   var SHARD = 500;
@@ -1963,7 +1965,7 @@ a.pill-link:active{transform:scale(.97)}
 
   /* 2026-12-18: 장비 6만 건대 — core.json 은 meta+pool+조각 목록만(작음),
      카드 레코드는 data/c/<n>.json 조각(2,500건 단위)을 병렬로 읽어 합친다. */
-  var coreRaw = origFetch('data/core.json', {cache:'force-cache'}).then(function(r){
+  var coreRaw = origFetch(dataUrl('data/core.json'), {cache:'force-cache'}).then(function(r){
     if(!r.ok) throw new Error('core ' + r.status);
     return r.json();
   }).then(function(d){
@@ -1971,7 +1973,7 @@ a.pill-link:active{transform:scale(.97)}
     if(d.recs){ recs = d.recs; recsReady = Promise.resolve(recs); return d; }
     var ch = d.chunks || [];
     recsReady = Promise.all(ch.map(function(c){
-      return origFetch('data/' + c.f, {cache:'force-cache'}).then(function(r){
+      return origFetch(dataUrl('data/' + c.f), {cache:'force-cache'}).then(function(r){
         if(!r.ok) throw new Error('chunk ' + c.f + ' ' + r.status);
         return r.json();
       });
@@ -1983,7 +1985,7 @@ a.pill-link:active{transform:scale(.97)}
     });
     return d;
   });
-  var thumbsPromise = origFetch('data/thumbs.json', {cache:'force-cache'}).then(function(r){
+  var thumbsPromise = origFetch(dataUrl('data/thumbs.json'), {cache:'force-cache'}).then(function(r){
     if(!r.ok) throw new Error('thumbs ' + r.status);
     return r.json();
   }).then(function(t){ THUMBS = t || {}; return THUMBS; }).catch(function(){ THUMBS = {}; return THUMBS; });
@@ -2183,7 +2185,7 @@ a.pill-link:active{transform:scale(.97)}
     var b = shardOf(id);
     var p = shardPromises[b];
     if(!p){
-      p = origFetch('data/d/' + b + '.json', {cache:'force-cache'}).then(function(r){
+      p = origFetch(dataUrl('data/d/' + b + '.json'), {cache:'force-cache'}).then(function(r){
         if(!r.ok) throw new Error('detail ' + r.status);
         return r.json();
       }).then(function(obj){

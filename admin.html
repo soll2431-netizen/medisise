@@ -426,7 +426,7 @@ body.locked .ahead, body.locked main.awrap{display:none !important}
   /* ---------- core.json: 전체 장비·카테고리·브랜드 ---------- */
   var core = null;
   function loadCore(){
-    fetch('data/core.json', { cache: 'force-cache' }).then(function(r){ if(!r.ok) throw new Error('core ' + r.status); return r.json(); })
+    fetch('data/core.json?v=' + (window.__DATA_VER__ || '') , { cache: 'no-cache' }).then(function(r){ if(!r.ok) throw new Error('core ' + r.status); return r.json(); })
       .then(function(d){
         core = d;
         var meta = d.meta || {};
@@ -440,7 +440,7 @@ body.locked .ahead, body.locked main.awrap{display:none !important}
         var ch = d.chunks || [];
         if(!ch.length){ core.recs = []; buildBrands(); return null; }
         return Promise.all(ch.map(function(c){
-          return fetch('data/' + c.f, { cache: 'force-cache' }).then(function(r){ if(!r.ok) throw new Error('chunk ' + c.f + ' ' + r.status); return r.json(); });
+          return fetch('data/' + c.f + '?v=' + Date.now(), { cache: 'no-cache' }).then(function(r){ if(!r.ok) throw new Error('chunk ' + c.f + ' ' + r.status); return r.json(); });
         })).then(function(parts){
           var all = [], i, j;
           for(i=0;i<parts.length;i++){ for(j=0;j<parts[i].length;j++) all.push(parts[i][j]); }
