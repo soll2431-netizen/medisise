@@ -1154,6 +1154,24 @@ body{font-size:17px !important;line-height:1.6 !important}
   .hero-logo-box img{border-radius:10px !important}
 }
 
+/* ---------- 16. 카테고리 칩: 6개 × 2줄 균등 배분 (빈 공간 없이 꽉 채움), 더 크게 ---------- */
+.chips{display:grid !important;grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:10px !important;width:100% !important}
+.chip{
+  display:flex !important;align-items:baseline !important;justify-content:center !important;gap:8px !important;
+  min-width:0 !important;padding:13px 10px !important;font-size:17px !important;font-weight:700 !important;
+  border-radius:14px !important;white-space:nowrap !important;overflow:hidden;
+}
+.chip .n{font-size:15px !important;font-weight:700 !important}
+@media (max-width:1000px){
+  .chips{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+  .chip{font-size:15.5px !important;padding:11px 8px !important}
+}
+@media (max-width:640px){
+  .chips{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}
+  .chip{font-size:14px !important;padding:10px 6px !important;gap:5px !important;border-radius:12px !important}
+  .chip .n{font-size:12.5px !important}
+}
+
 </style>
 </head>
 <body>
