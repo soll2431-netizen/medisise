@@ -1484,6 +1484,115 @@ a.pill-link:active{transform:scale(.97)}
 /* 헤더 오른쪽 버튼줄(메디딜러 → / 관리자) 간격을 촘촘히 */
 .hero-strip > div[style*="flex-direction:column"]{gap:4px !important}
 
+/* =====================================================================
+   v12 (2026-12-18): 관심 장비(♥) · 견적·상담 신청 · 이용 안내
+   ===================================================================== */
+
+/* ---------- 26. 관심 장비 하트 버튼 ---------- */
+.card .model .fav-btn{float:right;margin:-3px 0 0 8px}
+.fav-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  width:30px;height:30px;padding:0;border-radius:50%;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  font-size:16px;line-height:1;font-weight:700;cursor:pointer;
+  transition:transform .1s ease, background .12s ease, color .12s ease, border-color .12s ease;
+}
+.fav-btn:hover{border-color:#f43f5e;color:#f43f5e;transform:scale(1.05)}
+.fav-btn:active{transform:scale(.94)}
+.fav-btn.on{color:#f43f5e;border-color:#fda4af;background:#fff1f2}
+.fav-btn.fav-btn-lg{width:auto;height:auto;border-radius:999px;padding:6px 14px;font-size:13.5px;background:var(--surface);color:var(--ink2)}
+.fav-btn.fav-btn-lg.on{color:#e11d48;border-color:#fda4af;background:#fff1f2}
+
+/* ---------- 27. 관심 장비 칩 + 섹션 ---------- */
+.fav-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:12px 2px 0}
+.fav-toggle{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid #fecdd3;background:linear-gradient(180deg,#fff 0%,#fff1f2 100%);color:#be123c;
+  border-radius:999px;padding:7px 14px;font-size:14px;font-weight:800;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 2px 5px rgba(190,18,60,.08);
+  transition:box-shadow .12s ease, transform .1s ease;
+}
+.fav-toggle:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 4px 10px rgba(190,18,60,.14)}
+.fav-toggle:active{transform:translateY(1px)}
+.fav-toggle.on{background:linear-gradient(180deg,#fb7185 0%,#e11d48 100%);border-color:#be123c;color:#fff}
+.fav-count{display:inline-block;min-width:20px;padding:1px 7px 0;border-radius:999px;background:#fff;color:#be123c;font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:14px;font-weight:700;text-align:center;border:1px solid #fecdd3}
+.fav-toggle.on .fav-count{background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.4)}
+.fav-note{font-size:12.5px;color:var(--muted);font-weight:500}
+.fav-sec{margin:14px 0 4px;padding:14px 16px 16px;background:var(--surface);border:1px solid #fecdd3;border-radius:16px;box-shadow:0 4px 14px rgba(190,18,60,.06)}
+.fav-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;color:var(--ink2)}
+.fav-head b{font-size:16px;font-weight:800;color:var(--ink)}
+.fav-head #favSecCount{color:var(--muted);font-weight:600;font-size:13px}
+.fav-close{margin-left:auto;border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:9px;padding:4px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
+.fav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fav-empty{font-size:13.5px;color:var(--muted);padding:8px 2px;line-height:1.5}
+.fcard{position:relative;display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);cursor:pointer;text-decoration:none;color:var(--ink);transition:border-color .12s ease, box-shadow .12s ease}
+.fcard:hover{border-color:var(--accent);box-shadow:0 4px 12px rgba(37,99,235,.10)}
+.fcard-thumb{flex:none;width:54px;height:54px;border-radius:10px;overflow:hidden;background:var(--surface);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:18px;color:#f43f5e}
+.fcard-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.fcard-body{min-width:0;flex:1}
+.fcard-model{font-size:15px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcard-mfr{font-size:12px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcard-prices{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:5px;font-size:12px;font-weight:700}
+.fcard-prices .fp{font-variant-numeric:tabular-nums}
+.fcard-prices .fp.md{color:var(--md)}
+.fcard-prices .fp.new{color:var(--new)}
+.fcard-prices .fp.used{color:var(--used)}
+.fcard-prices .fp.none{color:var(--muted);font-weight:500}
+.fcard-x{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:1px solid #fecdd3;background:#fff;color:#e11d48;font-size:13px;line-height:1;cursor:pointer}
+.fcard-x:hover{background:#fff1f2}
+
+/* ---------- 28. 견적·상담 신청 ---------- */
+.consult-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:12px}
+.consult-open{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:0;border-radius:12px;padding:11px 18px;font-size:15.5px;font-weight:800;
+  background:var(--accent);color:#fff;cursor:pointer;
+  box-shadow:0 4px 12px rgba(37,99,235,.25);
+}
+.consult-open:hover{filter:brightness(.94)}
+.consult-open:active{transform:scale(.98)}
+.consult-note{font-size:13px;color:var(--muted);font-weight:500}
+#consultModal,#guideModal{z-index:9998 !important}
+.consult-card{max-width:480px !important}
+.consult-model{font-size:14px;font-weight:700;color:var(--ink2);background:var(--surface2);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;margin-bottom:12px}
+#consultForm label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:10px}
+#consultForm label .req{color:#e11d48}
+#consultForm input,#consultForm textarea{
+  display:block;width:100%;margin-top:5px;box-sizing:border-box;
+  border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;
+  font:inherit;font-size:15px;color:var(--ink);background:var(--surface);
+}
+#consultForm input:focus,#consultForm textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.16)}
+#consultForm textarea{resize:vertical;min-height:80px;line-height:1.5}
+.consult-privacy{font-size:12px;color:var(--muted);line-height:1.5;margin:2px 0 8px}
+.consult-msg{min-height:18px;font-size:12.5px;font-weight:700;color:#e11d48;margin-bottom:6px}
+.consult-submit{width:100%;height:46px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:15.5px;font-weight:800;cursor:pointer}
+.consult-submit:hover{filter:brightness(.95)}
+.cdone-h{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.cdone-pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:13px;line-height:1.55;background:var(--surface2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;margin:0 0 12px;max-height:200px;overflow:auto}
+.cdone-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.cdone-btn{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700;text-align:center}
+.cdone-btn.primary{background:#059669;border-color:#059669;color:#fff}
+.cdone-again{margin-top:8px;border:0;background:none;color:var(--accent);font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 0}
+
+/* ---------- 29. 이용 안내 ---------- */
+.guide-card{max-width:520px !important}
+.guide-body p{font-size:13.5px;line-height:1.65;color:var(--ink2);margin:0 0 10px}
+.guide-body p b{color:var(--ink);font-weight:800}
+.guide-contact{font-weight:600}
+.footnote a.guide-link{color:var(--muted) !important;font-weight:500 !important;font-size:12.5px !important}
+.footnote a.guide-link:hover{color:var(--accent) !important}
+
+@media (max-width:640px){
+  .fav-bar{margin-top:10px}
+  .fav-toggle{font-size:13.5px;padding:6px 12px}
+  .fav-sec{padding:12px}
+  .fav-grid{grid-template-columns:1fr}
+  .consult-open{width:100%;padding:12px 16px}
+  .consult-note{width:100%;text-align:center;font-size:12.5px}
+  .fav-btn.fav-btn-lg{padding:5px 12px;font-size:12.5px}
+}
+
 </style>
 </head>
 <body>
@@ -1660,7 +1769,7 @@ a.pill-link:active{transform:scale(.97)}
     </aside>
   </div>
 
-  <div class="footnote" id="footnote"><span id="fn-disclaimer"></span><br>데이터 출처: <span id="fn-sources"></span><br><a id="lnk-home" href="https://medidealer.co.kr/">메디딜러 홈페이지</a> · <a id="lnk-all" href="https://medidealer.co.kr/equipment">등록 매물 전체 보기</a></div>
+  <div class="footnote" id="footnote"><span id="fn-disclaimer"></span><br>데이터 출처: <span id="fn-sources"></span><br><a id="lnk-home" href="https://medidealer.co.kr/">메디딜러 홈페이지</a> · <a id="lnk-all" href="https://medidealer.co.kr/equipment">등록 매물 전체 보기</a> · <a class="guide-link" id="guideLink" href="#" rel="nofollow">이용 안내</a></div>
 </main>
 
 <section id="detail" class="detail" hidden aria-hidden="true">
@@ -1978,6 +2087,18 @@ a.pill-link:active{transform:scale(.97)}
     }
     return {scope: scopeName, scopeKind: useSub ? 'sub' : 'cat', by: by, total: out.length, withValue: rank, currentRank: curRank, currentPos: curPos, items: out};
   };
+
+  /* 관심 장비 섹션: id 목록으로 카드 정보(가격·사진 포함)를 돌려준다 */
+  window.medisiseItemsByIds = function(ids){
+    var map = {}, i;
+    for(i=0;i<recs.length;i++) map[recs[i][0]] = recs[i];
+    var out = [];
+    for(i=0;i<(ids||[]).length;i++){
+      var r = map[ids[i]];
+      if(r) out.push(itemFromRec(r));
+    }
+    return out;
+  };
 })();
 
 </script>
@@ -2229,7 +2350,7 @@ a.pill-link:active{transform:scale(.97)}
     }
     top += '</div>';
 
-    var model = '<div class="model">' + esc(it.model || '(모델명 없음)') + '</div>';
+    var model = '<div class="model">' + esc(it.model || '(모델명 없음)') + '<button type="button" class="fav-btn" data-fav="' + it.id + '" aria-label="관심 장비 저장" aria-pressed="false" title="관심 장비">♡</button></div>';
     var mfr = '<div class="mfr">' + esc(it.mfr || '제조사 미상') + '</div>';
 
     // three price cells
@@ -2595,9 +2716,10 @@ a.pill-link:active{transform:scale(.97)}
     if(data.inst != null) pills.push('<button type="button" class="pill pill-rank" data-rank="inst" data-did="' + esc(data.id) + '" title="같은 분류 설치대수 순위 보기">설치 ' + fmtNum(data.inst) + '대</button>');
     if(data.share != null) pills.push('<button type="button" class="pill pill-rank" data-rank="share" data-did="' + esc(data.id) + '" title="같은 분류 점유율 순위 보기">점유 ' + (Math.round(Number(data.share) * 100) / 100) + '%</button>');
     if(data.lic) pills.push('<a class="pill pill-link lic-link" href="' + esc(window.licSearchUrl(data.lic)) + '" target="_blank" rel="noopener" title="식약처 의료기기안심책방 품목·업체검색에서 허가번호 조회">허가 ' + esc(data.lic) + '</a>');
-    html += '<div class="dstat">' + pills.join('') + '</div>';
+    html += '<div class="dstat">' + pills.join('') + '<button type="button" class="fav-btn fav-btn-lg" data-fav="' + esc(data.id) + '" aria-label="관심 장비 저장" aria-pressed="false" title="관심 장비">♡ 관심 장비</button></div>';
     html += '</div>';
 
+    html += '<div class="consult-bar"><button type="button" class="consult-open" data-did="' + esc(data.id) + '" data-model="' + esc(((data.mfr ? data.mfr + ' ' : '') + (data.model || '')).trim()) + '">견적·상담 신청</button><span class="consult-note">이름·연락처만 남기면 담당자가 연락드립니다</span></div>';
     if(state.admin) html += adminPanelHtml(data);
 
     // ---- 메디딜러 판매가
@@ -3251,6 +3373,318 @@ a.pill-link:active{transform:scale(.97)}
     state.limit = 30;
     openData();
   });
+})();
+
+</script>
+<script>
+/* 메디시세 가벼운 회원 기능 (2026-12-18):
+   - 관심 장비(찜): 하트 토글, localStorage 에만 저장(로그인 없음), '관심 장비 N' 칩 + 섹션
+   - 견적·상담 신청: 상세의 버튼 → 4개 필드(이름/연락처/이메일 선택/문의 내용) → 내용을 클립보드에 복사 + 전화/카카오/메디딜러 안내
+   - 이용 안내(푸터) 모달 */
+(function(){
+  'use strict';
+  var FKEY = 'medisise_favs_v1';
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function fmtWon(v){ return (v == null) ? '—' : Number(v).toLocaleString('ko-KR') + '원'; }
+  function loadFavs(){
+    try{
+      var a = JSON.parse(localStorage.getItem(FKEY) || '[]');
+      if(!Array.isArray(a)) return [];
+      var out = [];
+      for(var i=0;i<a.length;i++){ var n = Number(a[i]); if(n && out.indexOf(n) < 0) out.push(n); }
+      return out;
+    }catch(e){ return []; }
+  }
+  function saveFavs(a){ try{ localStorage.setItem(FKEY, JSON.stringify(a)); }catch(e){} }
+  function isFav(id){ return loadFavs().indexOf(Number(id)) >= 0; }
+  function toggleFav(id){
+    id = Number(id); if(!id) return;
+    var a = loadFavs(), i = a.indexOf(id);
+    if(i >= 0) a.splice(i, 1); else a.unshift(id);
+    saveFavs(a);
+    syncHearts();
+    renderFavs();
+  }
+
+  /* ---------- 관심 장비 칩 + 섹션 ---------- */
+  function ensureBar(){
+    if(document.getElementById('favBar')) return;
+    var reshead = document.querySelector('.reshead');
+    if(!reshead || !reshead.parentNode) return;
+    var bar = document.createElement('div');
+    bar.className = 'fav-bar';
+    bar.id = 'favBar';
+    bar.innerHTML = '<button type="button" class="fav-toggle" id="favToggle" aria-expanded="false">♥ 관심 장비 <span class="fav-count" id="favCount">0</span></button>' +
+      '<span class="fav-note">이 기기에만 저장됩니다 · 로그인 없이 사용</span>';
+    reshead.parentNode.insertBefore(bar, reshead);
+
+    var sec = document.createElement('section');
+    sec.id = 'favSection';
+    sec.className = 'fav-sec';
+    sec.hidden = true;
+    sec.innerHTML = '<div class="fav-head"><b>관심 장비</b><span id="favSecCount"></span><button type="button" class="fav-close" id="favClose">닫기</button></div><div class="fav-grid" id="favGrid"></div>';
+    reshead.parentNode.insertBefore(sec, reshead);
+
+    document.getElementById('favToggle').addEventListener('click', function(){
+      var s = document.getElementById('favSection');
+      var open = s.hidden;
+      s.hidden = !open;
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      this.classList.toggle('on', open);
+      if(open) renderFavs();
+    });
+    document.getElementById('favClose').addEventListener('click', function(){
+      document.getElementById('favSection').hidden = true;
+      var t = document.getElementById('favToggle');
+      if(t){ t.setAttribute('aria-expanded', 'false'); t.classList.remove('on'); }
+    });
+  }
+
+  function renderFavs(){
+    ensureBar();
+    var favs = loadFavs();
+    var cnt = document.getElementById('favCount');
+    if(cnt) cnt.textContent = favs.length;
+    var sec = document.getElementById('favSection');
+    if(!sec) return;
+    var grid = document.getElementById('favGrid');
+    var sc = document.getElementById('favSecCount');
+    if(sc) sc.textContent = favs.length + '개';
+    if(!favs.length){
+      grid.innerHTML = '<div class="fav-empty">아직 관심 장비가 없습니다. 장비 카드나 상세 화면의 ♡ 를 눌러 저장해 보세요.</div>';
+      return;
+    }
+    var items = (window.medisiseItemsByIds ? window.medisiseItemsByIds(favs) : []);
+    if(!items.length){
+      grid.innerHTML = '<div class="fav-empty">저장한 장비 정보를 불러오지 못했습니다.</div>';
+      return;
+    }
+    grid.innerHTML = items.map(function(it){
+      var thumb = it.mdThumb ? '<img src="' + esc(it.mdThumb) + '" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent=\'♥\'">' : '♥';
+      var prices = [];
+      if(it.md && it.md.n > 0 && it.md.min != null) prices.push('<span class="fp md">메디딜러 ' + esc(fmtWon(it.md.min)) + '</span>');
+      if(it.new && it.new.v != null) prices.push('<span class="fp new">신품 ' + esc(fmtWon(it.new.v)) + '</span>');
+      if(it.used && it.used.v != null) prices.push('<span class="fp used">중고 ' + esc(fmtWon(it.used.v)) + '</span>');
+      return '<div class="fcard" role="button" tabindex="0" data-fid="' + it.id + '">' +
+        '<div class="fcard-thumb">' + thumb + '</div>' +
+        '<div class="fcard-body">' +
+          '<div class="fcard-model">' + esc(it.model || '(모델명 없음)') + '</div>' +
+          '<div class="fcard-mfr">' + esc(it.mfr || '제조사 미상') + (it.cat ? ' · ' + esc(it.cat) : '') + '</div>' +
+          '<div class="fcard-prices">' + (prices.length ? prices.join('') : '<span class="fp none">가격 미확인</span>') + '</div>' +
+        '</div>' +
+        '<button type="button" class="fcard-x" data-unfav="' + it.id + '" aria-label="관심 장비 해제" title="관심 장비 해제">♥</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* ---------- 하트 상태 동기화 ---------- */
+  function syncHearts(){
+    var favs = loadFavs();
+    var btns = document.querySelectorAll('.fav-btn');
+    for(var i=0;i<btns.length;i++){
+      var b = btns[i];
+      var id = Number(b.getAttribute('data-fav'));
+      var on = favs.indexOf(id) >= 0;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if(b.classList.contains('fav-btn-lg')){
+        b.textContent = on ? '♥ 관심 장비' : '♡ 관심 장비';
+      } else {
+        b.textContent = on ? '♥' : '♡';
+      }
+    }
+  }
+
+  function openDevice(id){
+    id = Number(id); if(!id) return;
+    var det = document.getElementById('detail');
+    if(det && !det.hidden){
+      /* 상세가 열려 있으면 popstate 핸들러가 닫도록 한 번 보낸 뒤 다시 연다 */
+      try{ window.dispatchEvent(new PopStateEvent('popstate')); }catch(e){}
+    }
+    try{ history.pushState({d: id}, '', '#d' + id); }catch(e){ location.hash = '#d' + id; }
+    try{ window.dispatchEvent(new PopStateEvent('popstate')); }catch(e){}
+  }
+
+  /* ---------- 견적·상담 신청 모달 ---------- */
+  function ensureConsultModal(){
+    if(document.getElementById('consultModal')) return;
+    var d = document.createElement('div');
+    d.id = 'consultModal';
+    d.className = 'pmodal-bg';
+    d.hidden = true;
+    d.innerHTML =
+      '<div class="pmodal consult-card" role="dialog" aria-modal="true" aria-label="견적·상담 신청">' +
+        '<div class="pmodal-hd"><h2>견적·상담 신청</h2><button type="button" class="pmodal-close" id="consultClose" aria-label="닫기">✕</button></div>' +
+        '<div class="consult-model" id="consultModel"></div>' +
+        '<form id="consultForm" autocomplete="off">' +
+          '<label>이름 <span class="req">*</span><input id="cName" type="text" maxlength="40" placeholder="홍길동" required></label>' +
+          '<label>연락처 <span class="req">*</span><input id="cPhone" type="tel" maxlength="30" placeholder="010-0000-0000" required></label>' +
+          '<label>이메일 (선택)<input id="cEmail" type="email" maxlength="80" placeholder="name@example.com"></label>' +
+          '<label>문의 내용<textarea id="cMsg" rows="3"></textarea></label>' +
+          '<div class="consult-privacy">수집 항목: 이름·연락처·이메일(선택)·문의 내용 / 이용 목적: 상담 응대</div>' +
+          '<div class="consult-msg" id="consultErr" aria-live="polite"></div>' +
+          '<button type="submit" class="consult-submit" id="consultSubmit">상담 신청하기</button>' +
+        '</form>' +
+        '<div class="consult-done" id="consultDone" hidden></div>' +
+      '</div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function(ev){ if(ev.target === d) d.hidden = true; });
+    document.getElementById('consultClose').addEventListener('click', function(){ d.hidden = true; });
+    document.getElementById('consultForm').addEventListener('submit', function(ev){
+      ev.preventDefault();
+      submitConsult();
+    });
+  }
+
+  function consultModelText(){ return document.getElementById('consultModel') ? document.getElementById('consultModel').getAttribute('data-model') : ''; }
+
+  function openConsult(model, did){
+    ensureConsultModal();
+    var d = document.getElementById('consultModal');
+    var cm = document.getElementById('consultModel');
+    if(cm){
+      cm.textContent = model ? ('문의 장비: ' + model) : '문의 장비: (상세 화면에서 선택)';
+      cm.setAttribute('data-model', model || '');
+      cm.setAttribute('data-did', did || '');
+    }
+    var msg = document.getElementById('cMsg');
+    if(msg && !msg.value.trim()) msg.value = (model ? model + ' ' : '') + '견적/상담 문의합니다.';
+    var done = document.getElementById('consultDone');
+    if(done){ done.hidden = true; }
+    var form = document.getElementById('consultForm');
+    if(form) form.hidden = false;
+    var err = document.getElementById('consultErr'); if(err) err.textContent = '';
+    d.hidden = false;
+    setTimeout(function(){ var n = document.getElementById('cName'); if(n) try{ n.focus(); }catch(e){} }, 40);
+  }
+
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function submitConsult(){
+    var name = (document.getElementById('cName').value || '').trim();
+    var phone = (document.getElementById('cPhone').value || '').trim();
+    var email = (document.getElementById('cEmail').value || '').trim();
+    var msg = (document.getElementById('cMsg').value || '').trim();
+    var err = document.getElementById('consultErr');
+    if(!name){ err.textContent = '이름을 입력해 주세요.'; document.getElementById('cName').focus(); return; }
+    if(!phone){ err.textContent = '연락처를 입력해 주세요.'; document.getElementById('cPhone').focus(); return; }
+    if(!msg){ err.textContent = '문의 내용을 입력해 주세요.'; document.getElementById('cMsg').focus(); return; }
+    var model = consultModelText();
+    var did = document.getElementById('consultModel') ? document.getElementById('consultModel').getAttribute('data-did') : '';
+    var body = '[메디시세 견적·상담 신청]\n' +
+      (model ? '장비: ' + model + '\n' : '') +
+      (did ? '장비 번호: ' + did + '\n' : '') +
+      '이름: ' + name + '\n연락처: ' + phone + '\n' +
+      (email ? '이메일: ' + email + '\n' : '') +
+      '문의 내용: ' + msg;
+    err.textContent = '';
+    copyText(body).then(function(copied){
+      var form = document.getElementById('consultForm');
+      var done = document.getElementById('consultDone');
+      if(form) form.hidden = true;
+      if(done){
+        done.hidden = false;
+        done.innerHTML = '<div class="cdone-h">' + (copied ? '상담 내용이 클립보드에 복사되었습니다' : '아래 내용을 전화·문자로 보내 주세요') + '</div>' +
+          '<pre class="cdone-pre">' + esc(body) + '</pre>' +
+          '<div class="cdone-actions">' +
+            '<a class="cdone-btn primary" href="tel:0314215737">전화 상담 031-421-5737</a>' +
+            '<a class="cdone-btn" href="https://pf.kakao.com/_pxbcBn/chat" target="_blank" rel="noopener">카카오톡 상담 →</a>' +
+            '<a class="cdone-btn" href="https://medidealer.co.kr/" target="_blank" rel="noopener">메디딜러 상담 →</a>' +
+          '</div>' +
+          '<div class="consult-privacy">이 사이트에는 별도 접수 서버가 없어, 입력 내용은 브라우저 밖으로 전송·저장되지 않습니다. 복사한 내용을 위 상담 창구로 보내 주세요.</div>' +
+          '<button type="button" class="cdone-again" id="consultAgain">다시 작성</button>';
+        var again = document.getElementById('consultAgain');
+        if(again) again.addEventListener('click', function(){ if(done) done.hidden = true; if(form) form.hidden = false; });
+      }
+    });
+  }
+
+  /* ---------- 이용 안내 모달 ---------- */
+  function openGuide(){
+    var g = document.getElementById('guideModal');
+    if(!g){
+      g = document.createElement('div');
+      g.id = 'guideModal'; g.className = 'pmodal-bg'; g.hidden = true;
+      g.innerHTML =
+        '<div class="pmodal guide-card" role="dialog" aria-modal="true" aria-label="이용 안내">' +
+          '<div class="pmodal-hd"><h2>이용 안내</h2><button type="button" class="pmodal-close" id="guideClose" aria-label="닫기">✕</button></div>' +
+          '<div class="guide-body">' +
+            '<p><b>메디시세</b>는 심평원·식약처 등 공개 자료와 메디딜러 등록 매물을 모아 보여 주는 의료기기 시세 정보 사이트입니다. 표시 금액은 부가세 포함 기준이며 실제 거래가와 다를 수 있습니다.</p>' +
+            '<p><b>관심 장비(♥)</b>는 로그인 없이 이 기기의 브라우저 저장소(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>' +
+            '<p><b>견적·상담 신청</b>에서 입력한 이름·연락처·이메일(선택)·문의 내용은 상담 응대 목적으로만 사용하며, 이 사이트는 별도 접수 서버 없이 입력 내용을 클립보드에 복사해 드립니다. 전송·저장되는 정보는 없습니다.</p>' +
+            '<p class="guide-contact">문의: <a href="tel:031-421-5737">031-421-5737</a> · <a href="https://medidealer.co.kr/" target="_blank" rel="noopener">medidealer.co.kr</a></p>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(g);
+      g.addEventListener('click', function(ev){ if(ev.target === g) g.hidden = true; });
+      document.getElementById('guideClose').addEventListener('click', function(){ g.hidden = true; });
+    }
+    g.hidden = false;
+  }
+
+  /* ---------- 전역 클릭 (캡처 단계) ---------- */
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    if(!t || !t.closest) return;
+    var fb = t.closest('.fav-btn');
+    if(fb){ ev.preventDefault(); ev.stopPropagation(); toggleFav(fb.getAttribute('data-fav')); return; }
+    var unf = t.closest('[data-unfav]');
+    if(unf){ ev.preventDefault(); ev.stopPropagation(); toggleFav(unf.getAttribute('data-unfav')); return; }
+    var fc = t.closest('.fcard');
+    if(fc){ ev.preventDefault(); ev.stopPropagation(); openDevice(fc.getAttribute('data-fid')); return; }
+    var co = t.closest('.consult-open');
+    if(co){ ev.preventDefault(); ev.stopPropagation(); openConsult(co.getAttribute('data-model') || '', co.getAttribute('data-did') || ''); return; }
+    var gl = t.closest('#guideLink');
+    if(gl){ ev.preventDefault(); ev.stopPropagation(); openGuide(); return; }
+  }, true);
+
+  /* 카드·상세가 다시 그려질 때마다 하트 상태 동기화 */
+  var scheduled = false;
+  function scheduleSync(){
+    if(scheduled) return;
+    scheduled = true;
+    (window.requestAnimationFrame || function(fn){ return setTimeout(fn, 16); })(function(){
+      scheduled = false;
+      try{ ensureBar(); syncHearts(); var favs = loadFavs(); var cnt = document.getElementById('favCount'); if(cnt) cnt.textContent = favs.length; }catch(e){}
+    });
+  }
+  try{
+    var mo = new MutationObserver(function(){ scheduleSync(); });
+    mo.observe(document.body, {childList: true, subtree: true});
+  }catch(e){}
+
+  function init(){
+    ensureBar();
+    syncHearts();
+    renderFavs();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  setTimeout(init, 800);
 })();
 
 </script>
