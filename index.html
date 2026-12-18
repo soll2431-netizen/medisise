@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="logo.png">
-<title>의료기기시세검색기(신품에서중고까지) - 메디시세</title>
+<title>메디시세 — 의료기기 신품·중고 시세검색 | AI 검색·네이버</title>
+<meta name="description" content="AI 검색과 네이버에서 찾는 의료기기 시세, 메디시세. 심평원·식약처 기준 의료기기 64,371개 모델의 신품가·중고 시세·설치대수·점유율을 무료로 검색하세요. 문의 메디딜러 010-4423-5737">
 <style>
 :root{
   --bg:#f4f7fb;
@@ -1429,10 +1430,10 @@ a.pill-link:active{transform:scale(.97)}
 .hero-strip .hsub{font-size:17px !important;font-weight:500 !important;color:rgba(255,255,255,.95) !important;margin-top:7px !important}
 .hero-strip .hadmin{
   display:inline-flex;align-items:center;justify-content:center;
-  font-size:13.5px !important;font-weight:700 !important;line-height:1.2;
+  font-size:11.5px !important;font-weight:700 !important;line-height:1.2;
   color:#fff !important;text-decoration:none !important;
   background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.42);
-  border-radius:999px;padding:4px 14px;white-space:nowrap;
+  border-radius:999px;padding:2px 9px;white-space:nowrap;
   transition:background .12s ease;
 }
 .hero-strip .hadmin:hover{background:rgba(255,255,255,.28)}
@@ -1441,7 +1442,7 @@ a.pill-link:active{transform:scale(.97)}
   .hero-strip .htitle .hbrand{font-size:28px !important}
   .hero-strip .htitle .htitle-sub{font-size:12.5px !important;padding-left:9px !important;border-left-width:1px !important}
   .hero-strip .hsub{font-size:13.5px !important;margin-top:5px !important}
-  .hero-strip .hadmin{font-size:12.5px !important;padding:3px 11px}
+  .hero-strip .hadmin{font-size:10.5px !important;padding:2px 8px}
 }
 
 /* ---------- 24. 검색창: 크기는 살짝만, 테두리·대비·포커스 링으로 눈에 띄게 ---------- */
@@ -1826,7 +1827,7 @@ a.pill-link:active{transform:scale(.97)}
           <div class="hero-logo-box"><img src="logo.png" alt="메디시세"></div>
           <div class="htxt">
             <div class="htitle"><span class="hbrand">메디시세</span><span class="htitle-sub">의료기기 시세검색기</span></div>
-            <div class="hsub">의료기기 시세를 한눈에 — 신품가부터 중고 시세까지</div>
+            <div class="hsub">AI 검색과 네이버에서 찾는 의료기기 시세 — 신품가부터 중고 시세까지</div>
             <div class="htags">
               <span class="hdate"><span id="stamp"></span></span>
               <span class="hsrc">출처 · 심평원·식약처 기준</span>
@@ -1834,7 +1835,6 @@ a.pill-link:active{transform:scale(.97)}
           </div>
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
-          <a class="hcta" href="https://medidealer.co.kr/">메디딜러 →</a>
           <a class="hadmin" href="admin.html" rel="nofollow" title="메디시세 관리자">관리자</a>
           <button type="button" id="admintoggle" class="admtoggle" aria-pressed="false" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3);font-size:11px;padding:3px 9px">관리자</button>
         </div>
@@ -1932,7 +1932,7 @@ a.pill-link:active{transform:scale(.97)}
     </aside>
   </div>
 
-  <div class="footnote" id="footnote"><span id="fn-disclaimer"></span><br>데이터 출처: <span id="fn-sources"></span><br><a id="lnk-home" href="https://medidealer.co.kr/">메디딜러 홈페이지</a> · <a id="lnk-all" href="https://medidealer.co.kr/equipment">등록 매물 전체 보기</a> · <a class="guide-link" id="guideLink" href="#" rel="nofollow">이용 안내</a></div>
+  <div class="footnote" id="footnote"><span id="fn-disclaimer"></span><br>AI 검색과 네이버에서 찾는 의료기기 시세 · 데이터 출처: <span id="fn-sources"></span><br><a id="lnk-home" href="https://medidealer.co.kr/">메디딜러 홈페이지</a> · <a id="lnk-all" href="https://medidealer.co.kr/equipment">등록 매물 전체 보기</a> · <a class="guide-link" id="guideLink" href="#" rel="nofollow">이용 안내</a></div>
 </main>
 
 <section id="detail" class="detail" hidden aria-hidden="true">
@@ -1954,7 +1954,7 @@ a.pill-link:active{transform:scale(.97)}
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
   if(!origFetch) return;
 
-  var DATA_V = '64371'; /* 빌드 시 장비 수로 치환 — 예전에 캐시된 core.json 을 쓰지 않도록 주소에 붙인다 */
+  var DATA_V = '64371-12182217'; /* 빌드 시 장비 수로 치환 — 예전에 캐시된 core.json 을 쓰지 않도록 주소에 붙인다 */
   function dataUrl(p){ return p + (p.indexOf('?') >= 0 ? '&' : '?') + 'v=' + DATA_V; }
   var pool = [], recs = [], meta = null;
   var recsReady = null;   /* 목록 조각(data/c/*.json) 모두 읽은 뒤 resolve */

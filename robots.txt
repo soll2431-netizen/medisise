@@ -1,3 +1,56 @@
+# 메디시세 (medisise.com) robots.txt
+
 User-agent: *
 Allow: /
 Disallow: /admin.html
+
+# AI 검색 크롤러 명시 허용 (차단하지 않음)
+User-agent: GPTBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin.html
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin.html
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin.html
+
+User-agent: Yeti
+Allow: /
+Disallow: /admin.html
+
+User-agent: NaverBot
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://medisise.com/sitemap.xml
