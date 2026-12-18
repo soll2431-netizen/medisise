@@ -1631,6 +1631,51 @@ a.pill-link:active{transform:scale(.97)}
   .fav-btn.fav-btn-lg{padding:5px 12px;font-size:12.5px}
 }
 
+/* =====================================================================
+   v13 (2026-12-18): 상세 '메디딜러 판매가' 매물 카드 폭 제한 · 설명 박스 내용 폭
+   ===================================================================== */
+
+/* ---------- 30. 매물 카드가 화면 폭 전체로 늘어나지 않고 내용에 맞게 제한 ---------- */
+.dsec.md .listing{max-width:600px}
+.dsec.md .listing.has-thumb{display:flex !important;gap:14px !important;align-items:flex-start !important}
+
+/* '검사비용포함' 같은 짧은 설명은 글자 길이만큼만 차지하고, 긴 문장은 카드 안에서 줄바꿈 */
+.dsec.md .l-desc{
+  display:inline-block !important;
+  width:auto !important;
+  max-width:100% !important;
+  box-sizing:border-box;
+}
+
+@media (max-width:640px){
+  .dsec.md .listing{max-width:100%}
+  .dsec.md .l-desc{max-width:100% !important}
+}
+
+/* ---------- 31. 상세 페이지 오른쪽 협력업체 안내 + 메디딜러 배너 (넓은 화면) ---------- */
+.detail .dlayout{max-width:1184px;margin:0 auto}
+.detail .dlayout.has-side{display:grid;grid-template-columns:minmax(0,860px) 300px;gap:24px;align-items:start}
+.detail .dmain{min-width:0}
+.detail .detail-side{position:sticky;top:76px;align-self:start;min-width:0;max-height:calc(100vh - 84px);overflow-y:auto;scrollbar-width:thin}
+.detail .detail-side .partners{margin:0 !important;width:100% !important;max-width:none !important}
+.detail .detail-side .md-banner{margin-top:14px !important;width:100%;box-sizing:border-box}
+
+@media (max-width:1079px){
+  .detail .dlayout,.detail .dlayout.has-side{display:block;max-width:none}
+  .detail .detail-side{display:none}
+}
+
+/* ---------- 32. 상세 상단 뒤로가기: '← 목록' 글자 대신 메디시세 로고 아이콘 ---------- */
+#back{
+  width:40px !important;height:40px !important;padding:4px !important;
+  justify-content:center !important;overflow:hidden;
+}
+#back .dback-logo{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px}
+@media (max-width:640px){
+  #back{width:36px !important;height:36px !important;padding:3px !important;border-radius:10px !important}
+  #back .dback-logo{border-radius:8px}
+}
+
 </style>
 </head>
 <body>
@@ -1812,7 +1857,7 @@ a.pill-link:active{transform:scale(.97)}
 
 <section id="detail" class="detail" hidden aria-hidden="true">
   <div class="dhead">
-    <button type="button" id="back">← 목록</button>
+    <button type="button" id="back" aria-label="목록으로 돌아가기" title="목록으로"><img class="dback-logo" src="logo.png" alt="메디시세"></button>
     <span class="dt">장비 상세</span>
     <button type="button" id="admintoggle2" class="admtoggle mini" aria-pressed="false">관리자</button>
   </div>
@@ -2737,8 +2782,16 @@ a.pill-link:active{transform:scale(.97)}
   function renderDetail(data){
     state.detailData = data;
     var html = '';
+    var _sideSrc = document.querySelector('#app .main-layout > aside');
+    var _sideHtml = '';
+    if(_sideSrc){
+      var _sideClone = _sideSrc.cloneNode(true);
+      Array.prototype.forEach.call(_sideClone.querySelectorAll('[id]'), function(el){ el.removeAttribute('id'); });
+      _sideClone.className = 'detail-side';
+      _sideHtml = _sideClone.outerHTML;
+    }
     // hero
-    html += '<div class="dwrap"><div class="dhero">';
+    html += '<div class="dwrap"><div class="dlayout' + (_sideHtml ? ' has-side' : '') + '"><div class="dmain"><div class="dhero">';
     html += '<div class="dcat">' + esc([data.cat || '기타', data.sub].filter(Boolean).join(' · ')) + '</div>';
     html += '<h2 class="dmodel">' + esc(data.model || '(모델명 없음)') + '</h2>';
     html += '<div class="dmfr">' + esc(data.mfr || '제조사 미상') + (data.name && data.name !== data.model ? ' · ' + esc(data.name) : '') + '</div>';
@@ -2952,12 +3005,12 @@ a.pill-link:active{transform:scale(.97)}
         srcs.map(function(s){ return '<li>' + esc(maskNames(s)) + '</li>'; }).join('') + '</ul></section>';
     }
     html += '<div class="footnote" style="padding-bottom:calc(20px + env(safe-area-inset-bottom))">' + esc(state.meta && state.meta.disclaimer ? state.meta.disclaimer : '') + '</div>';
-    html += '</div>';
+    html += '</div>' + _sideHtml + '</div></div>';
 
     $('dbody').innerHTML = html;
 
     // 섹션 순서(대표님 지시 2026-12-17): 신품가 → 메디딜러 매물 → 중고 시세 → 장비 정보
-    var _w = $('dbody').querySelector('.dwrap');
+    var _w = $('dbody').querySelector('.dmain');
     var _new = _w && _w.querySelector('section.dsec.new');
     var _md = _w && _w.querySelector('section.dsec.md');
     if(_new && _md) _w.insertBefore(_new, _md);
@@ -3106,11 +3159,14 @@ a.pill-link:active{transform:scale(.97)}
 <script>
 (function(){
   var m = document.getElementById('partnerModal');
-  var openBtns = [document.getElementById('partnerInfoBtn')].concat(Array.prototype.slice.call(document.querySelectorAll('.partner-open')));
-  openBtns.forEach(function(b){ if(b) b.addEventListener('click', function(){ m.hidden = false; }); });
+  if(!m) return;
+  document.addEventListener('click', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest('#partnerInfoBtn, .detail-side .partners-hd .ptit, .partner-open') : null;
+    if(t) m.hidden = false;
+  });
   var c = document.getElementById('partnerModalClose');
   if(c) c.addEventListener('click', function(){ m.hidden = true; });
-  if(m) m.addEventListener('click', function(ev){ if(ev.target === m) m.hidden = true; });
+  m.addEventListener('click', function(ev){ if(ev.target === m) m.hidden = true; });
 })();
 </script>
 
