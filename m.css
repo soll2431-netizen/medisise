@@ -1,7 +1,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#0f172a;background:#f4f7fb;line-height:1.55;font-size:15px}
 a{color:#2563eb;text-decoration:none}a:hover{text-decoration:underline}
 header.top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #e2e8f0}
-header.top .brand{font-weight:800;font-size:18px;color:#1d4ed8;letter-spacing:-.3px}header.top .back{font-size:13px;font-weight:700}
+header.top .brand{font-weight:800;font-size:18px;color:#1d4ed8;letter-spacing:-.3px;display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin:-8px -6px}header.top .back{font-size:13px;font-weight:700}
 main{max-width:860px;margin:0 auto;padding:16px 14px 30px}
 h1{font-size:24px;margin:8px 0 4px;line-height:1.25;word-break:break-word}
 .sub{margin:0 0 8px;color:#475569;font-size:14px}

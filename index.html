@@ -301,7 +301,7 @@ h1 .dash{color:var(--muted);font-weight:500}
 
 /* ---------- detail overlay ---------- */
 .detail{
-  position:fixed;inset:0;z-index:60;background:var(--bg);
+  position:fixed;inset:0;z-index:80;background:var(--bg);
   overflow-y:auto;-webkit-overflow-scrolling:touch;
   overscroll-behavior:contain;
 }
@@ -576,6 +576,9 @@ h1 .dash{color:var(--muted);font-weight:500}
   box-shadow:0 4px 12px rgba(15,23,42,.12);
 }
 .hero-logo-box img{width:100%;height:100%;border-radius:9px;display:block}
+a.hero-logo-box{text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hero-strip .htitle a.hbrand{color:inherit !important;text-decoration:none;cursor:pointer}
+.hero-logo-box{min-width:44px;min-height:44px}
 .hpill{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.3)}
 .htags{display:flex;flex-wrap:wrap;gap:5px 8px;margin-top:7px;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.94)}
 .htags span{background:rgba(255,255,255,.15);padding:2px 7px;border-radius:6px}
@@ -1680,12 +1683,12 @@ a.pill-link:active{transform:scale(.97)}
 
 /* ---------- 32. 상세 상단 뒤로가기: '← 목록' 글자 대신 메디시세 로고 아이콘 ---------- */
 #back{
-  width:40px !important;height:40px !important;padding:4px !important;
+  width:44px !important;height:44px !important;padding:4px !important;
   justify-content:center !important;overflow:hidden;
 }
 #back .dback-logo{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px}
 @media (max-width:640px){
-  #back{width:36px !important;height:36px !important;padding:3px !important;border-radius:10px !important}
+  #back{width:44px !important;height:44px !important;padding:3px !important;border-radius:10px !important}
   #back .dback-logo{border-radius:8px}
 }
 
@@ -1852,7 +1855,7 @@ body{font-size:15.5px !important;line-height:1.5 !important}
   .hero-strip .htitle{font-size:22px !important;letter-spacing:-.02em !important}
   .hero-strip .htitle .hbrand{font-size:22px !important}
   .hero-strip .htitle .htitle-sub{font-size:12px !important}
-  .hero-logo-box{width:36px !important;height:36px !important}
+  .hero-logo-box{width:44px !important;height:44px !important;min-width:44px !important;min-height:44px !important}
   .ovitem .ovn{font-size:27px !important}
   .ovitem .ovl{font-size:12px !important}
   .card .model{font-size:17px !important}
@@ -1952,7 +1955,7 @@ body{font-size:15.5px !important;line-height:1.5 !important}
 .dr{position:fixed;top:0;left:0;bottom:0;width:min(86vw,360px);background:#fff;z-index:201;transform:translateX(-102%);transition:transform .22s ease;display:flex;flex-direction:column;box-shadow:4px 0 24px rgba(15,23,42,.14)}
 .dr.open{transform:none}
 .dr-hd{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #e2e8f0}
-.dr-hd .dr-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#0f172a;text-decoration:none}
+.dr-hd .dr-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#0f172a;text-decoration:none;min-height:44px;padding:6px 0;box-sizing:border-box}
 .dr-hd img{width:32px;height:32px;border-radius:8px}
 .dr-x{border:0;background:none;font-size:24px;line-height:1;color:#334155;cursor:pointer;padding:2px 6px}
 .dr-list{overflow-y:auto;padding:6px 0 30px}
@@ -2067,9 +2070,9 @@ body{font-size:15.5px !important;line-height:1.5 !important}
     <div class="main-col">
         <div class="hero-strip">
         <div class="hero-left">
-          <div class="hero-logo-box"><img src="logo.png" alt="메디시세"></div>
+          <a class="hero-logo-box" href="/" id="homeLogo" aria-label="메디시세 첫 화면으로" title="메디시세 첫 화면으로"><img src="logo.png" alt="메디시세"></a>
           <div class="htxt">
-            <div class="htitle"><span class="hbrand">메디시세</span><span class="htitle-sub">의료기기 시세검색기</span></div>
+            <div class="htitle"><a class="hbrand" href="/" aria-label="메디시세 첫 화면으로">메디시세</a><span class="htitle-sub">의료기기 시세검색기</span></div>
             <div class="hsub">AI 검색과 네이버에서 찾는 의료기기 시세 — 신품가부터 중고 시세까지</div>
             <div class="htags">
               <span class="hdate"><span id="stamp"></span></span>
@@ -2091,6 +2094,7 @@ body{font-size:15.5px !important;line-height:1.5 !important}
             <a role="menuitem" href="https://medidealer.co.kr/" target="_blank" rel="noopener">메디딜러</a>
             <a role="menuitem" class="hmenu-adm" href="admin.html" rel="nofollow">관리자</a>
           </div>
+        </div>
       </div>
       <nav class="qtabs" aria-label="중고 시세·장비 팔기"><a class="qtab" href="/sell.html?tab=price">중고 시세 알아보기</a><a class="qtab" href="/sell.html?tab=sell">내 장비 팔기</a><a class="qtab qtab-md" href="https://medidealer.co.kr/sell" target="_blank" rel="noopener">메디딜러에 장비 팔기 ↗</a></nav>
       <div class="searchrow">
@@ -2191,7 +2195,7 @@ body{font-size:15.5px !important;line-height:1.5 !important}
 
 <section id="detail" class="detail" hidden aria-hidden="true">
   <div class="dhead">
-    <button type="button" id="back" aria-label="목록으로 돌아가기" title="목록으로"><img class="dback-logo" src="logo.png" alt="메디시세"></button>
+    <button type="button" id="back" aria-label="메디시세 첫 화면으로" title="첫 화면으로"><img class="dback-logo" src="logo.png" alt="메디시세"></button>
     <span class="dt">장비 상세</span>
     <button type="button" id="admintoggle2" class="admtoggle mini" aria-pressed="false">관리자</button>
   </div>
@@ -3511,6 +3515,7 @@ body{font-size:15.5px !important;line-height:1.5 !important}
       });
     }
   }
+  window.__medisiseCloseDetail = closeDetail;
   boot();
 })();
 </script>
@@ -4099,10 +4104,40 @@ body{font-size:15.5px !important;line-height:1.5 !important}
     g.hidden = false;
   }
 
+  /* ---------- 상단 로고 → 첫 화면 복귀 (2026-12-20) ----------
+     어떤 화면(상세·모달·서랍 메뉴)에서든 로고를 누르면 검색어·입력값·localStorage 는 그대로 두고
+     화면만 첫 화면(검색 목록 맨 위)으로 돌린다. 주소 해시는 history.replaceState 로 정리. */
+  function goFirstScreen(){
+    try{
+      if(typeof window.__medisiseCloseDetail === 'function'){ window.__medisiseCloseDetail(); }
+      else{
+        var det = document.getElementById('detail');
+        if(det && !det.hidden){ det.hidden = true; det.setAttribute('aria-hidden','true'); document.body.classList.remove('detail-open'); }
+      }
+    }catch(e){}
+    try{
+      ['partnerModal','kakaoModal','guideModal','consultModal'].forEach(function(id){
+        var m = document.getElementById(id); if(m) m.hidden = true;
+      });
+      var hm = document.getElementById('hmenu'); if(hm) hm.hidden = true;
+      var hb = document.getElementById('hmenuBtn'); if(hb) hb.setAttribute('aria-expanded','false');
+      var dr = document.getElementById('dr'), bg = document.getElementById('drBg');
+      if(dr){ dr.classList.remove('open'); dr.setAttribute('aria-hidden','true'); }
+      if(bg){ bg.classList.remove('open'); bg.hidden = true; }
+      document.body.style.overflow = '';
+    }catch(e){}
+    try{ if(location.hash) history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+  window.__medisiseGoFirstScreen = goFirstScreen;
+
   /* ---------- 전역 클릭 (캡처 단계) ---------- */
   document.addEventListener('click', function(ev){
     var t = ev.target;
     if(!t || !t.closest) return;
+    /* 상단 로고(히어로 로고·제목, 상세 상단 로고, 서랍 로고) 클릭 → 첫 화면 복귀 */
+    var lg = t.closest('.hero-logo-box, .hero-strip .htitle .hbrand, #back, .dr-logo');
+    if(lg){ ev.preventDefault(); ev.stopImmediatePropagation(); goFirstScreen(); return; }
     var fb = t.closest('.fav-btn');
     if(fb){ ev.preventDefault(); ev.stopPropagation(); toggleFav(fb.getAttribute('data-fav')); return; }
     var unf = t.closest('[data-unfav]');
@@ -4139,7 +4174,6 @@ body{font-size:15.5px !important;line-height:1.5 !important}
   else init();
   setTimeout(init, 800);
 })();
-
 </script>
 <script>
 /* 헤더 점 세 개 메뉴 토글 */
