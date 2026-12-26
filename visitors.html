@@ -94,13 +94,21 @@ footer a{color:var(--sky);text-decoration:none}
   <div class="vst"><b id="v-week">—</b><span>최근 7일</span></div>
 </div>
 
+<h2>메디딜러로 이동</h2>
+<div class="vgrid" aria-label="메디딜러 이동·클릭">
+  <div class="vst"><b id="v-mdv-today">—</b><span>이동 인원 오늘</span></div>
+  <div class="vst"><b id="v-mdv-total">—</b><span>이동 인원 전체</span></div>
+  <div class="vst"><b id="v-mdc-today">—</b><span>클릭 오늘</span></div>
+  <div class="vst"><b id="v-mdc-total">—</b><span>클릭 전체</span></div>
+</div>
+
 <h2>최근 7일 방문자</h2>
 <table class="vtable" id="dtable">
   <thead><tr><th>날짜</th><th class="num">방문자</th></tr></thead>
   <tbody><tr><td colspan="2" class="sub">불러오는 중…</td></tr></tbody>
 </table>
 
-<div class="vnote">무료 카운터(abacus.jasoncameron.dev)에서 읽어 옵니다. 이 화면은 읽기 전용이라 방문자 수가 오르지 않습니다. 첫 화면(홈)이 열릴 때마다 1씩 오르며, 값이 없으면 — 로 표시됩니다.</div>
+<div class="vnote">무료 카운터(abacus.jasoncameron.dev)에서 읽어 옵니다. 이 화면은 읽기 전용이라 방문자 수가 오르지 않습니다. 어느 페이지든 열릴 때 같은 브라우저 세션에 1번만 오르며, 값이 없으면 — 로 표시됩니다. 메디딜러 클릭은 메디딜러 링크를 누른 횟수, 이동 인원은 같은 브라우저에서 하루 1번만 세는 값입니다.</div>
 </main>
 <footer>
 <a href="https://medidealer.co.kr/">메디딜러 홈페이지</a> · <a href="/about.html">소개</a> · <a href="/qna.html">질의응답</a> · <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a>
@@ -165,6 +173,28 @@ footer a{color:var(--sky);text-decoration:none}
     }
     $('dtable').querySelector('tbody').innerHTML = rows;
   });
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  var BASE = 'https://abacus.jasoncameron.dev/get/medisise/';
+  function $(id){ return document.getElementById(id); }
+  function fmtNum(n){ return (n == null) ? '—' : Number(n).toLocaleString('ko-KR'); }
+  function ymd(d){ return String(d.getFullYear()) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2); }
+  function getCount(key){
+    return fetch(BASE + key, { cache: 'no-store' })
+      .then(function(r){ if(!r.ok) return null; return r.json().then(function(j){ return (j && typeof j.value === 'number') ? j.value : null; }); })
+      .catch(function(){ return null; });
+  }
+  var yk = ymd(new Date());
+  Promise.all([ getCount('medidealer-visit-' + yk), getCount('medidealer-visit'), getCount('medidealer-click-' + yk), getCount('medidealer-click') ])
+    .then(function(r){
+      $('v-mdv-today').textContent = fmtNum(r[0]);
+      $('v-mdv-total').textContent = fmtNum(r[1]);
+      $('v-mdc-today').textContent = fmtNum(r[2]);
+      $('v-mdc-total').textContent = fmtNum(r[3]);
+    });
 })();
 </script>
 </body>

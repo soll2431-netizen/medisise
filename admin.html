@@ -97,6 +97,8 @@ a{color:var(--accent)}
 .stat .lbl{font-size:13px;font-weight:700;color:var(--muted)}
 .stat .val{font-family:'Barlow Condensed','Pretendard',sans-serif;font-size:34px;font-weight:800;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
 .stat.today .val{color:var(--accent)} .stat.week .val{color:var(--brand2)} .stat.all .val{color:var(--ink)}
+.stat.mdclick .val{color:var(--brand2)}
+.stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .mini-note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.55}
 .dtable{width:100%;border-collapse:collapse;font-size:14px}
 .dtable th,.dtable td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2)}
@@ -177,6 +179,7 @@ a{color:var(--accent)}
   .apanel{padding:16px 15px;border-radius:14px}
   .ptitle{font-size:17px}
   .stats3{grid-template-columns:1fr;gap:10px}
+  .stats4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .stat{padding:13px 15px}
   .stat .val{font-size:28px}
   .catgrid{grid-template-columns:1fr;gap:8px}
@@ -252,7 +255,16 @@ body.locked .ahead, body.locked main.awrap{display:none !important}
       <div class="stat week"><div class="lbl">최근 7일 방문자</div><div class="val" id="d-week">—</div></div>
       <div class="stat all"><div class="lbl">전체 방문자</div><div class="val" id="d-all">—</div></div>
     </div>
-    <div class="mini-note">※ 카운터는 페이지가 열릴 때마다 1씩 오릅니다. 무료 카운터가 순방문자와 페이지뷰를 구분하지 않아 '오늘 방문자'와 '오늘 페이지뷰'는 같은 값(오늘 페이지 로드 수)입니다. 값이 없으면 — 로 표시됩니다.</div>
+    <div class="mini-note">※ 카운터는 페이지가 열릴 때 같은 브라우저 세션에 1번만 오릅니다(모든 페이지 공통). 무료 카운터가 순방문자와 페이지뷰를 구분하지 않아 '오늘 방문자'와 '오늘 페이지뷰'는 같은 값(오늘 방문 세션 수)입니다. 값이 없으면 — 로 표시됩니다.</div>
+
+    <div class="subh">메디딜러로 나가는 클릭 · 이동 인원</div>
+    <div class="stats4">
+      <div class="stat today mdclick"><div class="lbl">메디딜러 클릭(오늘)</div><div class="val" id="md-click-today">—</div></div>
+      <div class="stat all mdclick"><div class="lbl">메디딜러 클릭(전체)</div><div class="val" id="md-click-all">—</div></div>
+      <div class="stat today"><div class="lbl">메디딜러 이동 인원(오늘)</div><div class="val" id="md-visit-today">—</div></div>
+      <div class="stat all"><div class="lbl">메디딜러 이동 인원(전체)</div><div class="val" id="md-visit-all">—</div></div>
+    </div>
+    <div class="mini-note">※ 클릭은 메디딜러(medidealer.co.kr) 링크를 누른 횟수입니다. 이동 인원은 같은 브라우저에서 하루 1번만 세므로 '전체'는 브라우저별로 하루 1명씩 누적한 값입니다. 값이 없으면 — 로 표시됩니다.</div>
 
     <div class="subh">최근 7일 방문자</div>
     <div class="tblwrap">
@@ -398,11 +410,21 @@ body.locked .ahead, body.locked main.awrap{display:none !important}
       .catch(function(){ return null; });
   }
   function loadTraffic(){
+    var yk = ymd(new Date());
     var jobs = [ getCount('site') ];
     for(var i=0;i<7;i++) jobs.push(getCount(dayKey(i)));
+    jobs.push(getCount('medidealer-click'));
+    jobs.push(getCount('medidealer-click-' + yk));
+    jobs.push(getCount('medidealer-visit'));
+    jobs.push(getCount('medidealer-visit-' + yk));
     Promise.all(jobs).then(function(res){
       var total = res[0];
-      var days = res.slice(1); /* 0 = 오늘 … 6 = 6일 전 */
+      var days = res.slice(1, 8); /* 0 = 오늘 … 6 = 6일 전 */
+      var mdc = res[8], mdcToday = res[9], mdv = res[10], mdvToday = res[11];
+      if($('md-click-today')) $('md-click-today').textContent = fmtNum(mdcToday);
+      if($('md-click-all')) $('md-click-all').textContent = fmtNum(mdc);
+      if($('md-visit-today')) $('md-visit-today').textContent = fmtNum(mdvToday);
+      if($('md-visit-all')) $('md-visit-all').textContent = fmtNum(mdv);
       var anyDay = days.some(function(v){ return v != null; });
       var week = anyDay ? days.reduce(function(a,b){ return a + (b || 0); }, 0) : null;
       var today = days[0];

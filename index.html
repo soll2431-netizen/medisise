@@ -1991,6 +1991,7 @@ body{font-size:15.5px !important;line-height:1.5 !important}
 /* ⋯ 메뉴가 히어로 밖으로 펼쳐지도록 히어로의 overflow 클리핑 해제 */
 .hero-strip{overflow:visible}
 </style>
+<script src="/track.js" defer></script>
 </head>
 <body>
 <nav class="topnav" aria-label="주요 메뉴">
@@ -3561,25 +3562,13 @@ body{font-size:15.5px !important;line-height:1.5 !important}
 </script>
 
 <script>
-/* 메디시세 방문자 카운터 (abacus.jasoncameron.dev — 무료 카운터, 서버 없음)
-   - index.html: 페이지 로드 시 전체 키(site)와 오늘 키(site-YYYYMMDD)에 각 1회 hit
-   - admin.html 은 hit 하지 않고 get 만 호출한다(관리자 방문이 카운트되지 않게).
+/* 메디시세 방문자 카운터는 /track.js 로 옮겼다 (모든 페이지 공통, abacus.jasoncameron.dev — 무료 카운터, 서버 없음)
+   - 방문 hit 은 track.js 가 페이지마다 기록한다(sessionStorage 로 같은 세션 1회).
+   - admin.html·visitors.html 은 hit 하지 않고 get 만 호출한다(카운트되지 않게).
    - 카운터가 실패해도 사이트 동작에는 아무 영향이 없도록 모두 catch 한다.
    - 모바일(<720px)에서는 오른쪽 '공식 협력업체가 되면' 목록을 접어 둔다. */
 (function(){
   'use strict';
-  try{
-    var d = new Date();
-    var ymd = String(d.getFullYear()) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
-    var base = 'https://abacus.jasoncameron.dev/hit/medisise/';
-    var keys = ['site', 'site-' + ymd];
-    for (var i = 0; i < keys.length; i++) {
-      try {
-        var p = window.fetch(base + keys[i], { method: 'GET', mode: 'cors', cache: 'no-store', keepalive: true });
-        if (p && p.catch) p.catch(function(){});
-      } catch (e) {}
-    }
-  } catch (e) {}
   try{
     if (window.matchMedia && window.matchMedia('(max-width:719px)').matches) {
       var box = document.getElementById('pbfBox');
