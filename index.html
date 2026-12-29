@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="logo.png">
 <title>메디시세 — 의료기기 신품·중고 시세검색 | AI 검색·네이버</title>
-<meta name="description" content="AI 검색과 네이버에서 찾는 의료기기 시세, 메디시세. 심평원·식약처 기준 의료기기 64,413개 모델의 신품가·중고 시세·설치대수·점유율을 무료로 검색하세요. 문의 메디딜러 010-4423-5737">
+<meta name="description" content="AI 검색과 네이버에서 찾는 의료기기 시세, 메디시세. 심평원·식약처 기준 의료기기 64,441개 모델의 신품가·중고 시세·설치대수·점유율을 무료로 검색하세요. 문의 메디딜러 010-4423-5737">
 <style>
 :root{
   --bg:#f4f7fb;
@@ -301,7 +301,7 @@ h1 .dash{color:var(--muted);font-weight:500}
 
 /* ---------- detail overlay ---------- */
 .detail{
-  position:fixed;inset:0;z-index:80;background:var(--bg);
+  position:fixed;inset:0;z-index:60;background:var(--bg);
   overflow-y:auto;-webkit-overflow-scrolling:touch;
   overscroll-behavior:contain;
 }
@@ -576,9 +576,6 @@ h1 .dash{color:var(--muted);font-weight:500}
   box-shadow:0 4px 12px rgba(15,23,42,.12);
 }
 .hero-logo-box img{width:100%;height:100%;border-radius:9px;display:block}
-a.hero-logo-box{text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hero-strip .htitle a.hbrand{color:inherit !important;text-decoration:none;cursor:pointer}
-.hero-logo-box{min-width:44px;min-height:44px}
 .hpill{font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.3)}
 .htags{display:flex;flex-wrap:wrap;gap:5px 8px;margin-top:7px;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.94)}
 .htags span{background:rgba(255,255,255,.15);padding:2px 7px;border-radius:6px}
@@ -1925,6 +1922,14 @@ body{font-size:15.5px !important;line-height:1.5 !important}
   .md-b-tel{font-size:11.5px !important}
 }
 
+/* ---------- 2026-12-20: 상단 로고 클릭 → 첫 화면 복귀 (터치 영역 44px 이상) ---------- */
+a.hero-logo-box{text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hero-strip .htitle a.hbrand{color:inherit !important;text-decoration:none;cursor:pointer}
+.hero-logo-box{min-width:44px;min-height:44px}
+
+/* 2026-12-20: 상세 오버레이가 상단 메뉴줄(z-index 70) 위에 뜨도록 — 상세 상단 로고(#back)가 가려지지 않게 */
+.detail{z-index:80 !important}
+
 </style>
 <style>
 /* 2026-12-19: 탭 줄(중고 시세 알아보기 / 내 장비 팔기 / 메디딜러에 장비 팔기) + 메디딜러 매물 CTA — 새 클래스만 사용 */
@@ -2109,7 +2114,7 @@ body{font-size:15.5px !important;line-height:1.5 !important}
         <button type="submit" id="searchbtn" class="searchbtn" aria-label="검색">검색</button>
       </div>
     </form>
-    <div class="search-hint"><b>64,413</b>개 모델을 모델명·제조사로 검색 — 모델명을 몰라도 장비 종류(예: 유방촬영)로 찾아볼 수 있어요.</div>
+    <div class="search-hint"><b>64,441</b>개 모델을 모델명·제조사로 검색 — 모델명을 몰라도 장비 종류(예: 유방촬영)로 찾아볼 수 있어요.</div>
   </div>
 
   <div class="chips-row"><div class="chips" id="chips" role="tablist" aria-label="카테고리"></div></div>
@@ -2215,7 +2220,7 @@ body{font-size:15.5px !important;line-height:1.5 !important}
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
   if(!origFetch) return;
 
-  var DATA_V = '64413-12202138'; /* 빌드 시 장비 수로 치환 — 예전에 캐시된 core.json 을 쓰지 않도록 주소에 붙인다 */
+  var DATA_V = '64441-12300001'; /* 빌드 시 장비 수로 치환 — 예전에 캐시된 core.json 을 쓰지 않도록 주소에 붙인다 */
   function dataUrl(p){ return p + (p.indexOf('?') >= 0 ? '&' : '?') + 'v=' + DATA_V; }
   var pool = [], recs = [], meta = null;
   var recsReady = null;   /* 목록 조각(data/c/*.json) 모두 읽은 뒤 resolve */
@@ -4165,6 +4170,7 @@ body{font-size:15.5px !important;line-height:1.5 !important}
   else init();
   setTimeout(init, 800);
 })();
+
 </script>
 <script>
 /* 헤더 점 세 개 메뉴 토글 */
