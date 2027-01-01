@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="logo.png">
 <title>메디시세 — 의료기기 신품·중고 시세검색 | AI 검색·네이버</title>
-<meta name="description" content="AI 검색과 네이버에서 찾는 의료기기 시세, 메디시세. 심평원·식약처 기준 의료기기 64,441개 모델의 신품가·중고 시세·설치대수·점유율을 무료로 검색하세요. 문의 메디딜러 010-4423-5737">
+<meta name="description" content="AI 검색과 네이버에서 찾는 의료기기 시세, 메디시세. 심평원·식약처 기준 의료기기 64,444개 모델의 신품가·중고 시세·설치대수·점유율을 무료로 검색하세요. 문의 메디딜러 010-4423-5737">
 <style>
 :root{
   --bg:#f4f7fb;
@@ -2114,7 +2114,7 @@ a.hero-logo-box{text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:
         <button type="submit" id="searchbtn" class="searchbtn" aria-label="검색">검색</button>
       </div>
     </form>
-    <div class="search-hint"><b>64,441</b>개 모델을 모델명·제조사로 검색 — 모델명을 몰라도 장비 종류(예: 유방촬영)로 찾아볼 수 있어요.</div>
+    <div class="search-hint"><b>64,444</b>개 모델을 모델명·제조사로 검색 — 모델명을 몰라도 장비 종류(예: 유방촬영)로 찾아볼 수 있어요.</div>
   </div>
 
   <div class="chips-row"><div class="chips" id="chips" role="tablist" aria-label="카테고리"></div></div>
@@ -2220,7 +2220,7 @@ a.hero-logo-box{text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
   if(!origFetch) return;
 
-  var DATA_V = '64441-12300023'; /* 빌드 시 장비 수로 치환 — 예전에 캐시된 core.json 을 쓰지 않도록 주소에 붙인다 */
+  var DATA_V = '64444-01011259'; /* 빌드 시 장비 수로 치환 — 예전에 캐시된 core.json 을 쓰지 않도록 주소에 붙인다 */
   function dataUrl(p){ return p + (p.indexOf('?') >= 0 ? '&' : '?') + 'v=' + DATA_V; }
   var pool = [], recs = [], meta = null;
   var recsReady = null;   /* 목록 조각(data/c/*.json) 모두 읽은 뒤 resolve */
@@ -2599,6 +2599,7 @@ a.hero-logo-box{text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:
     if(!n) return '';
     var l = n.label || n.src || '';
     if(l.indexOf('실질 신품가') === 0) return '실질 신품가';
+    if(l.indexOf('대표 확인 신품가') === 0) return '대표 확인 신품가';
     if(l.indexOf('심평원 신고 신품 최저가') === 0) return '심평원 신품 최저';
     if(l.indexOf('메디칼') === 0 || l.indexOf('메디***') === 0) return '메디*** 신품기준가';
     if(l.indexOf('해외 신품가') === 0) return '해외 신품가 환산';
